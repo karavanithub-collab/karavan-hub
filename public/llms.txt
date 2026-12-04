@@ -1,12 +1,42 @@
-# Karavan IT HUB
-> AI automation and IT solutions for SMBs across North America.
-> Based in Ontario, Canada. Founded 2024.
+# Karavan IT Hub
 
-## Services
-- AI Automation & Workflow Systems
-- Custom AI Software & Chatbots
-- Web Development & Digital Transformation
-- RAG Systems for Small Business
+> Karavan IT Hub builds websites, AI and workflow automation, and custom software for owner-run small businesses, and runs security checks. Based in Niagara, Ontario, Canada. Serving businesses across Canada and the United States. Founded in 2024.
 
-## Contact
-https://karavanhub.com/contact
+## What we do
+
+- [Websites and Branding](https://www.karavanhub.com/services/websites-and-branding): a brand and website that bring calls. From $2,500, plus HST.
+- [AI and Workflow Automation](https://www.karavanhub.com/services/automation): the tools a business already pays for, connected, so details are typed once. From $2,000, plus HST.
+- [Custom Software](https://www.karavanhub.com/services/custom-software): one place to see the whole business. From $4,500, plus HST.
+- [Security Check](https://www.karavanhub.com/services/security-check): a person on our team checks logins, backups, old staff access and email settings, with a one-page report in plain words. From $495, plus HST.
+
+Custom work is quoted in writing after a free 20-minute call. Prices are in Canadian dollars. US clients get the quote in US dollars.
+
+## Who we help
+
+- [Clinics and Care Homes](https://www.karavanhub.com/who-we-help/clinics-and-care)
+- [Accounting and Tax](https://www.karavanhub.com/who-we-help/accounting-and-tax)
+- [Real Estate and Property Management](https://www.karavanhub.com/who-we-help/real-estate)
+- [Hotels, B&Bs and Tours](https://www.karavanhub.com/who-we-help/hospitality-and-tourism)
+- [Restaurants and Cafés](https://www.karavanhub.com/who-we-help/restaurants-and-cafes)
+- [Trades and Home Services](https://www.karavanhub.com/who-we-help/trades-and-home-services)
+
+## How a job runs
+
+- A free 20-minute call with a person on our team. No pitch.
+- A one-page plan within three business days.
+- The price in writing before any work starts.
+- What we build belongs to the business, and the accounts stay in its name.
+
+## Common questions
+
+- Do I have to learn new software? No. We build around how your team already works.
+- Do you use AI? Yes, where it saves you time, and we tell you exactly where. Our team tests everything before it goes live. If it ever replies to your customers, the message says it's automatic, and they can always reach a person.
+- What happens on the free call? It's 20 minutes, on the phone, with a person from our team. No pitch. You describe what eats your week, in your own words. Within three business days you get a one-page plan, yours to keep.
+- Do you work with US businesses? Yes. We're based in Niagara, Ontario, and we work with small businesses across the United States. US clients get the quote in US dollars.
+- Who owns what you build? You do. The site, the accounts, the code.
+
+## More
+
+- [Work We've Built](https://www.karavanhub.com/work)
+- [About](https://www.karavanhub.com/about)
+- [Book a Free Call](https://www.karavanhub.com/contact)

@@ -30,7 +30,7 @@
   --success: #10B981;
   --error: #EF4444;
 
-  /* Typography — Font CSS variables are set by next/font in layout.tsx */
+  /* Typography: Font CSS variables are set by next/font in layout.tsx */
   /* --font-headline, --font-body, --font-mono are defined there */
 }
 
@@ -94,7 +94,7 @@ body {
     animation: float 6s ease-in-out infinite;
   }
 
-  /* Orb Float Animation — smooth 12s drift for hero background orbs */
+  /* Orb Float Animation: smooth 12s drift for hero background orbs */
   @keyframes orbFloat {
     0%, 100% { transform: translate(0, 0) scale(1); }
     33% { transform: translate(15px, -20px) scale(1.05); }
@@ -689,7 +689,7 @@ button:focus-visible,
     0 0 50px rgba(59, 130, 246, 0.2);
 }
 
-/* ASCII Result Card Glow Effects — Trust & Results Section */
+/* ASCII Result Card Glow Effects: Trust & Results Section */
 .glow-c1 { text-shadow: 0 0 4px rgba(34, 211, 238, 1), 0 0 12px rgba(34, 211, 238, 0.8), 0 0 24px rgba(34, 211, 238, 0.4); }
 .glow-c2 { text-shadow: 0 0 4px rgba(103, 232, 249, 1), 0 0 10px rgba(103, 232, 249, 0.7), 0 0 20px rgba(103, 232, 249, 0.3); }
 .glow-c3 { text-shadow: 0 0 6px rgba(165, 243, 252, 1), 0 0 14px rgba(165, 243, 252, 0.8), 0 0 28px rgba(165, 243, 252, 0.4); }
@@ -993,3 +993,929 @@ button:focus-visible,
     font-size: 13px;
   }
 }
+
+/* ============================================
+   LIGHT WARM (homepage): design/design-handoff.md
+   Scoped under .lw so the other pages keep their styles.
+   ============================================ */
+.lw {
+  --canvas: #E9E0D6; --cream: #F6EFE7; --blush: #EBDDD0; --pale-teal: #DCEBE8; --card: #FBF7F1;
+  --teal-deep: #0F4C52; --teal: #1B6063; --teal-light: #3A8786; --teal-ink: #0F6B70; --mint: #7ADBD3;
+  --ink: #1B2B2D; --ink-muted: #55605F; --on-teal: #FBF6EE; --on-teal-soft: #DDEEEC; --on-teal-muted: #CFE6E3; --mono-on-teal: #BFE0DE;
+  --rule: #D3C6B8; --rule-teal: #B5CBC7; --peach: #F6C7B3; --mint-soft: #BFE3D0;
+  --font-display-lw: var(--font-display), Georgia, serif;
+  --font-body-lw: var(--font-body), system-ui, sans-serif;
+  --font-mono-lw: var(--font-mono), ui-monospace, monospace;
+  --font-hand-lw: var(--font-hand), cursive;
+  --radius-section: 28px; --radius-card: 22px; --radius-photo: 16px; --radius-button: 14px;
+  --gutter: 12px;
+
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body-lw);
+  font-size: 16px;
+  line-height: 1.6;
+  padding: var(--gutter);
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
+  overflow-x: hidden;
+}
+.lw *, .lw *::before, .lw *::after { box-sizing: border-box; }
+.lw :where(a, button, input, summary):focus-visible { outline: 3px solid var(--teal-ink); outline-offset: 3px; box-shadow: 0 0 0 6px #fff; }
+.lw-section { position: relative; border-radius: var(--radius-section); overflow: hidden; padding: 40px 44px; background: var(--cream); color: var(--ink); }
+.lw-section.is-teal { background: var(--teal-deep); color: var(--on-teal); }
+.lw-section.is-blush { background: var(--blush); }
+.lw-section.is-pale { background: var(--pale-teal); }
+.lw-inner { position: relative; z-index: 2; }
+.lw-display { font-family: var(--font-display-lw); font-weight: 300; margin: 0; text-wrap: balance; letter-spacing: -0.02em; line-height: 1.02; }
+.lw-h2 { font-size: clamp(40px, 5vw, 64px); }
+.lw-statement { font-size: clamp(30px, 4vw, 50px); line-height: 1.15; letter-spacing: -0.015em; max-width: 860px; }
+.lw-mono { font-family: var(--font-mono-lw); font-size: 13px; letter-spacing: 0.02em; }
+.lw-hand { font-family: var(--font-hand-lw); font-weight: 600; }
+.lw-muted { color: var(--ink-muted); }
+
+/* Hand-drawn marks */
+.lw-circle { position: relative; display: inline-block; padding: 0 10px; }
+.lw-circle svg { position: absolute; left: -10px; top: -12px; width: calc(100% + 20px); height: calc(100% + 24px); pointer-events: none; }
+.lw-underline { position: relative; display: inline-block; }
+.lw-underline svg { position: absolute; left: 0; bottom: -8px; width: 100%; height: 12px; }
+
+/* Buttons */
+.lw-btn { display: inline-block; text-align: center; background: var(--mint); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 17px; padding: 20px 28px; border-radius: 16px; border: 0; font-family: inherit; cursor: pointer; }
+.lw-btn:hover { background: #8FE3DB; }
+.lw-btn.is-small { font-size: 14px; padding: 12px 18px; border-radius: 12px; }
+.lw-btn.is-dark { background: var(--teal-deep); color: var(--cream); }
+.lw-btn.is-dark:hover { background: var(--teal); }
+
+/* Nav (one sticky nav for the page) */
+.lw-nav { position: sticky; top: calc(12px + env(safe-area-inset-top, 0px)); z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 12px; pointer-events: none; margin-bottom: calc(-56px - var(--gutter)); }
+.lw-nav > * { pointer-events: auto; }
+.lw-mark { width: 44px; height: 44px; border-radius: 12px; background: var(--cream); color: var(--ink); display: grid; place-items: center; font-family: var(--font-display-lw); font-size: 24px; font-weight: 600; text-decoration: none; margin-left: 32px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.lw-menu { background: rgba(255,252,247,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 16px; padding: 6px 6px 6px 18px; display: flex; align-items: center; gap: 22px; font-size: 15px; color: var(--ink); flex-wrap: wrap; margin-right: 32px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.lw-menu a { color: var(--ink); text-decoration: none; }
+.lw-menu a:hover { text-decoration: underline; }
+.lw-menu a.lw-btn { text-decoration: none; }
+
+/* Taped photo placeholder */
+.lw-photo { position: relative; }
+.lw-photo::before { content: ""; position: absolute; left: 50%; top: -11px; width: 84px; height: 22px; margin-left: -42px; background: rgba(220,232,226,.75); transform: rotate(-4deg); z-index: 1; }
+.lw-photo-box { border-radius: var(--radius-photo); background: linear-gradient(160deg, #DDEBE8, #BBD6D2); display: grid; place-items: center; text-align: center; padding: 12px; font-family: var(--font-mono-lw); font-size: 12px; line-height: 17px; color: var(--ink-muted); }
+
+/* Sticky note */
+.lw-note { position: absolute; color: var(--ink); font-family: var(--font-hand-lw); font-weight: 600; font-size: 26px; line-height: 27px; padding: 16px 18px; width: 190px; box-shadow: 0 8px 18px rgba(0,0,0,.28); z-index: 3; }
+
+/* Hero */
+.lw-hero { min-height: 760px; }
+.lw-hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 62% 45%, var(--teal-light) 0%, var(--teal) 45%, var(--teal-deep) 100%); }
+.lw-hero-sheen { position: absolute; inset: 0; background: radial-gradient(circle at 78% 12%, rgba(255,255,255,.2), rgba(255,255,255,0) 40%); }
+.lw-hero-copy { position: relative; z-index: 3; padding-top: 92px; max-width: 560px; }
+.lw-hero-h1 { font-size: clamp(44px, 6vw, 76px); }
+.lw-hero-lead { margin: 22px 0 0; font-size: 18px; line-height: 27px; max-width: 420px; color: var(--on-teal-soft); }
+.lw-hero-invoice { z-index: 1; position: absolute; left: 64%; top: 50%; width: 380px; height: 470px; margin: -210px 0 0 -70px; transform: rotate(-8deg); border-radius: 34px; background: linear-gradient(160deg, #F1E9DD, #D9CFBE); box-shadow: 0 40px 80px rgba(0,0,0,.35); padding: 44px 38px; }
+.lw-hero-invoice .line { height: 2px; background: rgba(60,56,48,.28); }
+.lw-hero-photo-note { position: absolute; right: 60px; top: 110px; font-size: 13px; color: var(--mono-on-teal); text-align: right; line-height: 18px; z-index: 2; }
+.lw-hero-cta { position: absolute; right: 44px; bottom: 40px; width: 300px; max-width: 50%; z-index: 4; text-align: right; }
+.lw-hero-cta .lw-mono { color: var(--mono-on-teal); margin-bottom: 10px; display: inline-block; background: var(--teal-deep); padding: 4px 8px; border-radius: 6px; }
+.lw-hero-cta .lw-btn { display: block; }
+
+/* Statement with texture */
+.lw-texture { position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 90px, rgba(255,255,255,.7) 94px 98px, rgba(255,255,255,0) 102px 210px), linear-gradient(160deg, #E9D8CB, #F8F2EB 55%, #D5E6E3); }
+.lw-tag { position: absolute; right: 34px; bottom: 34px; width: 250px; background: #FFFCF7; border: 2px dashed var(--teal-ink); border-radius: 8px; padding: 14px 16px; z-index: 3; transform: rotate(3deg); box-shadow: 0 8px 18px rgba(0,0,0,.12); }
+.lw-tag::before { content: ""; position: absolute; left: 50%; top: -11px; width: 84px; height: 22px; margin-left: -42px; background: rgba(220,232,226,.75); transform: rotate(-4deg); }
+
+/* What we fix */
+.lw-fix { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 56px; padding-top: 70px; }
+.lw-fix-row { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 24px; align-items: center; padding: 22px 0; border-top: 1px solid var(--rule); }
+.lw-fix-row .lw-photo-box { height: 92px; }
+.lw-fix-title { display: flex; gap: 10px; align-items: center; font-family: var(--font-display-lw); font-weight: 400; font-size: 30px; line-height: 1.1; }
+.lw-fix-title svg { flex: 0 0 auto; }
+.lw-fix-line { font-size: 15px; line-height: 23px; color: var(--ink-muted); margin-top: 4px; padding-left: 40px; }
+
+/* How it works */
+.lw-steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.lw-step { background: var(--card); border-radius: var(--radius-card); padding: 26px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.lw-step .lw-photo-box { aspect-ratio: 4 / 3; }
+.lw-step-title { font-family: var(--font-display-lw); font-weight: 400; font-size: 26px; line-height: 1.1; }
+.lw-step-title b { color: var(--teal-ink); font-weight: 400; margin-right: 8px; }
+.lw-arrow { position: absolute; top: 110px; z-index: 3; }
+
+/* Work we've built */
+.lw-work-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 48px; border-top: 1px solid var(--rule); padding-top: 32px; }
+.lw-work-item { font-family: var(--font-display-lw); font-weight: 300; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.25; min-width: 0; }
+.lw-work-item small { display: block; font-family: var(--font-body-lw); font-size: 15px; line-height: 23px; color: var(--ink-muted); margin-top: 6px; }
+.lw-quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; border-top: 1px solid var(--rule); padding-top: 32px; }
+.lw-quote { font-family: var(--font-display-lw); font-weight: 300; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.25; min-width: 0; }
+
+/* About + pricing */
+.lw-about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; min-height: 640px; }
+.lw-about .lw-photo-box { aspect-ratio: 4 / 5; background: linear-gradient(160deg, #F1E1D6, #E2C8B8); }
+.lw-price { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 24px; }
+.lw-price td { padding: 16px 12px; border-top: 1px solid var(--rule-teal); }
+.lw-price td:first-child { padding-left: 0; }
+.lw-price td:last-child { padding-right: 0; text-align: right; }
+
+/* FAQ */
+.lw-faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 56px; padding-top: 70px; }
+.lw-faq details { border-top: 1px solid var(--rule); padding: 16px 0; }
+.lw-faq summary { cursor: pointer; font-family: var(--font-display-lw); font-weight: 400; font-size: 24px; line-height: 1.2; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.lw-faq summary::-webkit-details-marker { display: none; }
+.lw-faq summary::after { content: "+"; color: var(--teal-ink); font-family: var(--font-body-lw); }
+.lw-faq details[open] summary::after { content: "–"; }
+.lw-faq p { margin: 8px 0 0; font-size: 16px; line-height: 25px; color: var(--ink-muted); max-width: 520px; }
+
+/* Call */
+.lw-call { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; align-items: center; min-height: 640px; }
+.lw-call h2 { font-size: clamp(40px, 5.4vw, 72px); line-height: 1; }
+.lw-form { display: flex; flex-direction: column; gap: 12px; }
+.lw-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--on-teal-muted); }
+.lw-form input { font: inherit; padding: 13px 14px; border: 1px solid #3F8A8C; border-radius: 12px; background: #FFFCF7; color: var(--ink); }
+.lw-form .lw-btn { align-self: flex-start; }
+.lw-form-status { font-size: 14px; color: var(--on-teal-soft); }
+
+@media (max-width: 1180px) {
+  .lw-hero-invoice { width: 300px; height: 370px; margin-top: -230px; left: 60%; }
+  .lw-note { font-size: 22px; line-height: 23px; width: 160px; }
+}
+@media (max-width: 900px) {
+  .lw-section { padding: 32px 24px; }
+  .lw-fix, .lw-faq, .lw-about, .lw-call { grid-template-columns: 1fr; gap: 28px; }
+  .lw-steps, .lw-work-list, .lw-quotes { grid-template-columns: 1fr; }
+  .lw-arrow { display: none; }
+  .lw-hero { min-height: 0; }
+  .lw-hero-copy { padding-top: 80px; }
+  .lw-hero-invoice, .lw-note, .lw-hero-photo-note { display: none; }
+  .lw-hero-cta { position: relative; right: auto; bottom: auto; z-index: 3; width: auto; max-width: none; text-align: left; margin-top: 40px; }
+  .lw-section { min-height: 0 !important; }
+  .lw-inner { min-height: 0 !important; padding: 56px 24px !important; }
+  .lw-section > [style*="min-height"] { min-height: 0 !important; }
+  .lw-mark { margin-left: 8px; }
+  .lw-menu { margin-right: 8px; gap: 14px; padding: 6px 6px 6px 12px; font-size: 14px; }
+  .lw-menu a:not(.lw-btn) { display: none; }
+  .lw-fix-row { grid-template-columns: 1fr; }
+  .lw-fix-row .lw-photo { max-width: 160px; }
+  .lw-tag { position: static; transform: none; margin-top: 24px; width: auto; max-width: 250px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lw-btn { transition: background .15s; }
+}
+
+/* ---------- v2 additions (the seven-section wireframe at /v2) ---------- */
+/* The "pop" accent. Default mint; ?accent=coral|lilac switches it on the page root. */
+.lw { --pop: var(--mint); --pop-ink: #1B2B2D; --pop-text-on-teal: var(--mint); --pop-text-on-cream: var(--teal-ink); }
+.lw[data-accent="coral"] { --pop: #F4A58A; --pop-text-on-teal: #F9C4AE; --pop-text-on-cream: #C8603C; }
+.lw[data-accent="lilac"] { --pop: #C9B8F0; --pop-text-on-teal: #D9CCF7; --pop-text-on-cream: #6E52B8; }
+.lw.is-v2 .lw-btn { background: var(--pop); color: var(--pop-ink); }
+.lw.is-v2 .lw-btn:hover { filter: brightness(1.05); }
+.lw.is-v2 .lw-circle svg, .lw.is-v2 .lw-underline svg { stroke: var(--pop-text-on-cream); }
+.lw.is-v2 .is-teal .lw-circle svg, .lw.is-v2 .is-teal .lw-underline svg { stroke: var(--pop-text-on-teal); }
+.lw.is-v2 .lw-note:first-of-type { background: var(--pop); }
+.lw-pop-text { font-style: italic; color: var(--pop-text-on-cream); }
+.is-teal .lw-pop-text { color: var(--pop-text-on-teal); }
+.lw-step-title b.lw-pop-text { font-style: normal; }
+/* v2 ground: warmer cream, brown-black ink (the four inspiration sites: no pure white, no blue-black) */
+.lw.is-v2 { --canvas: #EAE1D6; --cream: #FAF4EC; --ink: #26211E; --ink-muted: #5B5550; --rule: #D9CCBD; }
+
+/* Preview switches */
+.lw-switch { position: fixed; left: 12px; bottom: 12px; z-index: 40; display: flex; gap: 8px; align-items: center; background: rgba(27,43,45,.92); color: #DDEEEC; padding: 8px 12px; border-radius: 10px; font-size: 12px; }
+.lw-switch a { color: #DDEEEC; text-decoration: none; padding: 2px 8px; border-radius: 6px; border: 1px solid transparent; }
+.lw-switch a[aria-current="true"] { border-color: var(--pop); color: #fff; }
+.lw-switch span { opacity: .6; }
+
+/* Polaroid */
+.lw-polaroid { margin: 0; background: #FFFCF7; padding: 10px 10px 12px; border-radius: 6px; box-shadow: 3px 4px 0 rgba(27,43,45,.10), 0 10px 24px rgba(27,43,45,.14); display: inline-flex; flex-direction: column; gap: 8px; max-width: 100%; }
+.lw-polaroid-img { width: 100%; overflow: hidden; border-radius: 3px; background: linear-gradient(160deg, #DDEBE8, #BBD6D2); display: grid; place-items: center; }
+.lw-polaroid-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lw-polaroid-img svg { width: 70%; height: 70%; }
+.lw-polaroid-cap { font-size: 20px; line-height: 1.1; color: var(--ink); }
+
+/* v2 service rows: number instead of the check */
+.lw-fix-row.is-v2 { grid-template-columns: 160px minmax(0, 1fr); align-items: start; }
+.lw-fix-row.is-v2 .lw-polaroid { width: 150px; }
+.lw-num { color: var(--pop-text-on-cream); font-weight: 500; min-width: 30px; }
+.lw-picker { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 14px; }
+.lw-picker-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.lw-picker-item { display: block; padding: 14px 16px; border: 1.5px dashed var(--teal-ink); border-radius: 12px; color: var(--ink); text-decoration: none; font-size: 15px; line-height: 1.3; background: #FFFCF7; }
+.lw-picker-item:hover { background: var(--pale-teal); }
+
+/* v2 process cards hold a polaroid */
+.lw-step .lw-polaroid { width: 100%; }
+
+/* v2 about: work list and quotes below the grid */
+.lw-worklist-v2 { display: flex; flex-direction: column; gap: 24px; margin-top: 48px; }
+.lw-worklist-v2 .lw-work-list, .lw-worklist-v2 .lw-quotes { border-top-color: var(--rule-teal); }
+
+/* Right now line */
+.lw-rightnow { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-muted); }
+.lw-rightnow.is-on-teal { color: var(--mono-on-teal); }
+.lw-rightnow-hand { text-transform: none; letter-spacing: 0; font-size: 20px; color: var(--pop-text-on-cream); }
+.is-on-teal .lw-rightnow-hand, .is-teal .lw-rightnow-hand { color: var(--pop-text-on-teal); }
+.lw-hero-rightnow { position: absolute; left: 44px; bottom: 40px; z-index: 3; max-width: 55%; }
+
+/* Centred hero */
+.lw-hero.is-centred { min-height: 720px; display: grid; place-items: center; text-align: center; }
+.lw-hero-centre { position: relative; z-index: 3; max-width: 820px; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 80px 0 40px; }
+.lw-kicker { color: var(--mono-on-teal); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+.lw-hero.is-centred .lw-hero-h1 { font-size: clamp(42px, 5.6vw, 72px); }
+.lw-hero-lead.is-centred { max-width: 560px; text-align: center; margin-top: 0; }
+.lw-hero-action { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.lw-promise { color: var(--mono-on-teal); }
+.lw-hero.is-centred .lw-rightnow { justify-content: center; }
+
+/* Phone menu (details-based, no JS) */
+.lw-menu-mobile { display: none; position: relative; }
+.lw-menu-mobile summary { list-style: none; cursor: pointer; padding: 10px 12px; border-radius: 10px; font-weight: 500; }
+.lw-menu-mobile summary::-webkit-details-marker { display: none; }
+.lw-menu-sheet { position: absolute; right: 0; top: calc(100% + 8px); background: #FFFCF7; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; min-width: 200px; box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+.lw-menu-sheet a { padding: 10px 12px; border-radius: 8px; }
+.lw-menu-sheet a:hover { background: var(--pale-teal); }
+
+@media (max-width: 900px) {
+  .lw-menu-mobile { display: block; }
+  .lw-fix-row.is-v2 { grid-template-columns: 1fr; }
+  .lw-picker-grid { grid-template-columns: 1fr; }
+  .lw-hero-rightnow { position: relative; left: auto; bottom: auto; max-width: none; margin-top: 16px; }
+  .lw-hero-centre { padding-top: 72px; }
+  .lw-switch { left: 8px; bottom: 8px; flex-wrap: wrap; }
+}
+
+/* /compare: two frames side by side, stacked on a phone */
+.lw-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; height: calc(100vh - 60px); }
+.lw-compare iframe { width: 100%; height: 100%; border: 1px solid var(--rule); border-radius: 16px; background: #fff; }
+@media (max-width: 900px) { .lw-compare { grid-template-columns: 1fr; height: auto; } .lw-compare iframe { height: 80vh; } }
+
+/* v2 footer and trust strip */
+.lw-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: 8px 20px 4px; font-size: 14px; color: var(--ink-muted); }
+.lw-footer a { color: var(--ink-muted); text-decoration: none; margin-right: 16px; }
+.lw-footer a:hover { text-decoration: underline; }
+.lw-trust { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.18); font-size: 14px; line-height: 1.5; color: var(--on-teal-muted); max-width: 440px; }
+
+/* ---------- Inner pages: sector pages, service pages and their indexes (Nov 2026) ----------
+   New classes only (lw-p-*, lw-tier*, lw-tap*). No rule above this line is changed,
+   so / and /v2 look exactly as they did. Colours and fonts are the ones already set on .lw. */
+
+/* Page hero: teal, text only */
+.lw-p-hero { padding-top: 124px; padding-bottom: 60px; }
+.lw-p-hero-in { position: relative; z-index: 3; max-width: 900px; display: flex; flex-direction: column; gap: 20px; }
+.lw-p-crumb { color: var(--mono-on-teal); }
+.lw-p-crumb a { color: var(--mono-on-teal); text-underline-offset: 3px; }
+.lw-p-h1 { font-size: clamp(36px, 4.8vw, 62px); line-height: 1.05; }
+.lw-p-label { margin: 0; color: var(--mono-on-teal); line-height: 1.6; }
+.lw-p-lead { margin: 0; font-size: 18px; line-height: 28px; max-width: 620px; color: var(--on-teal-soft); }
+.lw-p-action { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 12px; }
+.lw-p-action.is-on-cream .lw-promise { color: var(--ink-muted); }
+
+/* Heading on the left, words on the right */
+.lw-p-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 56px; padding: 36px 0; }
+.lw-p-h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; }
+.lw-p-body { min-width: 0; }
+.lw-p-body p { margin: 0 0 16px; font-size: 17px; line-height: 27px; max-width: 640px; }
+.lw-p-body > :last-child { margin-bottom: 0; }
+.lw-p-body a { color: var(--teal-ink); text-underline-offset: 3px; }
+.lw-p-body a.lw-btn { color: var(--pop-ink); }
+.lw-p-body p.lw-p-small { font-size: 15px; line-height: 23px; color: var(--ink-muted); }
+
+/* What owners say: one line each, ruled */
+.lw-p-said { list-style: none; margin: 8px 0 24px; padding: 0; border-bottom: 1px solid var(--rule); }
+.lw-p-said li { font-family: var(--font-display-lw); font-weight: 300; font-size: clamp(20px, 2.1vw, 25px); line-height: 1.25; letter-spacing: -0.01em; padding: 16px 0; border-top: 1px solid var(--rule); max-width: 700px; }
+
+/* Problem, then the fix, then which service it is */
+.lw-p-rows { border-bottom: 1px solid var(--rule); margin-bottom: 28px; }
+.lw-p-row { padding: 22px 0; border-top: 1px solid var(--rule); }
+.lw-p-row h3 { font-family: var(--font-display-lw); font-weight: 400; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 8px; }
+.lw-p-body .lw-p-row p { font-size: 16px; line-height: 25px; color: var(--ink-muted); margin: 0 0 8px; }
+.lw-p-body .lw-p-row p.lw-p-tags { font-size: 13px; line-height: 20px; margin: 0; }
+.lw-p-body p.lw-p-after { font-family: var(--font-display-lw); font-weight: 300; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.25; letter-spacing: -0.01em; margin-top: 28px; }
+.lw-p-body p.lw-p-aside { font-family: var(--font-hand-lw); font-weight: 600; font-size: 27px; line-height: 1.15; color: var(--pop-text-on-cream); transform: rotate(-1deg); transform-origin: left center; margin-top: 22px; }
+
+/* Work we've built, under the founder lines */
+.lw-p-work { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--rule-teal); }
+
+/* Price list */
+.lw-p-cost { list-style: none; margin: 8px 0 20px; padding: 0; border-bottom: 1px solid var(--rule); max-width: 700px; }
+.lw-p-cost li { padding: 14px 0; border-top: 1px solid var(--rule); font-size: 16px; line-height: 25px; color: var(--ink-muted); }
+.lw-p-cost strong { color: var(--ink); font-weight: 600; }
+
+/* A placeholder: words that are still missing. Dashed so nobody mistakes it for finished copy. */
+.lw-p-missing { display: inline-block; font-family: var(--font-mono-lw); font-size: 13px; line-height: 20px; letter-spacing: 0; color: #55605F; background: #FFFCF7; border: 1.5px dashed var(--teal-ink); border-radius: 10px; padding: 8px 12px; max-width: 100%; }
+
+/* List of the six sectors (the index page and the homepage band) */
+.lw-p-index { list-style: none; margin: 0 0 20px; padding: 0; border-bottom: 1px solid var(--rule); }
+.lw-p-index a { display: block; padding: 18px 0; border-top: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.is-pale .lw-p-index, .is-pale .lw-p-index a { border-color: var(--rule-teal); }
+.lw-p-index-name { display: block; font-family: var(--font-display-lw); font-weight: 400; font-size: clamp(24px, 2.6vw, 30px); line-height: 1.1; letter-spacing: -0.01em; }
+.lw-p-index a:hover .lw-p-index-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.lw-p-index-line { display: block; margin-top: 4px; font-size: 16px; line-height: 24px; color: var(--ink-muted); }
+.lw-p-inline { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; margin: 0; padding: 0; font-size: 17px; line-height: 27px; }
+
+/* The four services on the overview */
+.lw-p-svc { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; padding: 26px 0; border-top: 1px solid var(--rule); }
+.lw-p-svc:last-child { border-bottom: 1px solid var(--rule); }
+.lw-p-svc .lw-num { padding-top: 10px; }
+.lw-p-svc h2 { font-family: var(--font-display-lw); font-weight: 400; font-size: clamp(26px, 3vw, 36px); line-height: 1.1; letter-spacing: -0.015em; margin: 0; }
+.lw-p-svc h2 a { color: var(--ink); text-decoration: none; }
+.lw-p-svc h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.lw-p-svc p { margin: 0 0 8px; font-size: 17px; line-height: 27px; max-width: 640px; }
+.lw-p-svc p.lw-mono { font-size: 13px; line-height: 20px; margin: 6px 0 10px; }
+.lw-p-svc a { color: var(--teal-ink); text-underline-offset: 3px; }
+
+/* The three options: three columns with rules between, no cards */
+.lw-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 28px 0 24px; }
+.lw-tier { padding: 26px 28px 26px 0; min-width: 0; }
+.lw-tier + .lw-tier { padding-left: 28px; border-left: 1px solid var(--rule); }
+.lw-tier:last-child { padding-right: 0; }
+.lw-tier h3 { font-family: var(--font-display-lw); font-weight: 400; font-size: 32px; line-height: 1.05; letter-spacing: -0.015em; margin: 0; }
+.lw-tier-price { font-family: var(--font-mono-lw); font-size: 14px; color: var(--pop-text-on-cream); margin: 6px 0 6px; }
+.lw-tier dl { margin: 0; }
+.lw-tier dt { font-size: 13px; font-weight: 600; color: var(--ink-muted); margin-top: 14px; }
+.lw-tier dd { margin: 2px 0 0; font-size: 15px; line-height: 23px; }
+
+/* Smaller sections on a service page: two columns of ruled blocks */
+.lw-p-blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; padding: 20px 0; }
+.lw-p-block { padding: 24px 0; border-top: 1px solid var(--rule); min-width: 0; }
+.lw-p-block h2, .lw-p-block h3 { font-family: var(--font-display-lw); font-weight: 400; font-size: 26px; line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 10px; }
+.lw-p-block p, .lw-p-block li { font-size: 16px; line-height: 25px; color: var(--ink-muted); margin: 0 0 8px; }
+.lw-p-block ul, .lw-p-block ol { margin: 0; padding-left: 20px; }
+.lw-p-block dl { margin: 0; }
+.lw-p-block dt { font-weight: 600; color: var(--ink); font-size: 16px; line-height: 25px; }
+.lw-p-block dd { margin: 0 0 8px; font-size: 16px; line-height: 25px; color: var(--ink-muted); }
+.is-blush .lw-p-block { border-top-color: var(--rule); }
+
+/* FAQ on the inner pages reuses .lw-faq with a smaller heading */
+.lw-faq.lw-p-faq { padding-top: 36px; padding-bottom: 36px; }
+
+/* The tap form (decision d28): three taps, two fields */
+.lw-call.lw-p-call h2 { font-size: clamp(34px, 4.2vw, 56px); line-height: 1.04; }
+.lw-p-call-lines { display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 25px; color: var(--on-teal-muted); max-width: 460px; }
+.lw-p-call-lines p { margin: 0; }
+.lw-form.lw-tapform { gap: 16px; }
+.lw-tap-set { border: 0; margin: 0; padding: 0; min-width: 0; }
+.lw-tap-set legend { padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 500; color: var(--on-teal); }
+.lw-tap-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.lw-form label.lw-tap { position: relative; display: block; font-size: 15px; color: var(--on-teal); cursor: pointer; }
+.lw-form .lw-tap input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+.lw-tap span { display: block; padding: 11px 14px; border: 1px solid #3F8A8C; border-radius: 12px; line-height: 20px; }
+.lw-tap:hover span { border-color: var(--pop); }
+.lw-tap input:checked + span { background: #FFFCF7; border-color: #FFFCF7; color: #1B2B2D; }
+.lw-tap input:focus-visible + span { outline: 3px solid var(--pop); outline-offset: 3px; }
+.lw-tapform .lw-promise { margin-top: -6px; }
+.lw-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+@media (max-width: 900px) {
+  .lw-p-hero { padding-top: 96px; padding-bottom: 40px; }
+  .lw-p-split { grid-template-columns: 1fr; gap: 22px; padding: 16px 0; }
+  .lw-tiers { grid-template-columns: 1fr; }
+  .lw-tier { padding: 22px 0; }
+  .lw-tier + .lw-tier { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .lw-p-blocks { grid-template-columns: 1fr; padding: 8px 0; }
+  .lw-p-svc { grid-template-columns: 1fr; gap: 0; }
+  .lw-p-svc .lw-num { padding-top: 0; }
+  .lw-faq.lw-p-faq { padding-top: 16px; padding-bottom: 16px; }
+  /* The phone menu's links on the new pages (the older rule that hides nav links also hides the sheet's links). */
+  .lw.is-site .lw-menu .lw-menu-sheet a:not(.lw-btn) { display: block; }
+}
+
+/* Inner pages: text links are underlined (the site's base styles strip underlines and list marks). */
+.lw-p-body a, .lw-p-crumb a, .lw-p-svc a { text-decoration: underline; text-decoration-thickness: 1px; }
+.lw-p-body a.lw-btn, .lw-p-body .lw-p-index a, .lw-p-svc h2 a { text-decoration: none; }
+.lw-p-block ul { list-style: disc; }
+.lw-p-block ol { list-style: decimal; }
+
+/* ---------- /v3 homepage (21 Nov 2026) ----------
+   New classes only (lw3-*), or rules that start with ".lw.is-v3" (the class V3Shell puts on the /v3 root).
+   No rule above this line is changed, so / and /v2 look exactly as they did. No new fonts or colours. */
+
+/* Hero: a long headline is set smaller; the button and its risk line sit under the words. */
+.lw3-h1.is-long { font-size: clamp(34px, 4.3vw, 56px); line-height: 1.05; }
+.lw-hero.is-centred .lw3-h1.is-long { font-size: clamp(34px, 4.3vw, 56px); }
+.lw3-hero-copy { padding-bottom: 8px; }
+.lw3-hero-copy.is-long { max-width: min(600px, 47%); }
+.lw-hero-lead.lw3-lead { max-width: 440px; }
+.lw-hero-lead.lw3-lead + .lw3-lead { margin-top: 14px; }
+.lw-hero.is-centred.lw3-hero .lw-hero-lead + .lw-hero-lead { margin-top: -8px; }
+.lw3-hero-action { margin-top: 28px; }
+.lw3-hero .lw-rightnow { margin-top: 26px; max-width: 520px; }
+
+/* Statement: the second, smaller line under the big one */
+.lw3-statement { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; padding: 40px 44px 110px; }
+.lw3-statement-second { margin: 0; font-size: 18px; line-height: 28px; color: var(--ink-muted); max-width: 560px; }
+
+/* What we fix: the heading's second sentence, the label and price line of each row, the lines under the four */
+.lw3-h2-sub { display: block; margin-top: 16px; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -0.01em; }
+.lw.is-v3 .lw-fix-title a { color: inherit; text-decoration: none; }
+.lw.is-v3 .lw-fix-title a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.lw3-fix-label { margin-top: 6px; padding-left: 40px; font-size: 12px; line-height: 18px; }
+.lw3-fix-price { margin-top: 8px; padding-left: 40px; font-size: 15px; line-height: 23px; }
+.lw3-fix-price a, .lw3-under a { color: var(--teal-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.lw3-under { border-top: 1px solid var(--rule); padding-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+.lw3-under p { margin: 0; font-size: 16px; line-height: 25px; color: var(--ink-muted); max-width: 640px; }
+.lw3-under p.lw3-under-lead { font-family: var(--font-display-lw); font-weight: 400; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); margin-top: 8px; }
+
+/* The after picture between "Who we help" and "How it goes" */
+.lw3-after { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; padding-top: 84px; padding-bottom: 84px; }
+.lw3-after-hand { font-size: 30px; line-height: 1; color: var(--pop-text-on-cream); transform: rotate(-2deg); }
+.lw3-after .lw-statement { font-size: clamp(26px, 3.2vw, 40px); line-height: 1.22; }
+
+/* Who you'll deal with: the words beside the photo */
+.lw3-about-words { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.lw3-about-words p { margin: 0; font-size: 16px; line-height: 25px; color: var(--ink-muted); max-width: 520px; }
+.lw3-about-words p.lw3-founder { font-family: var(--font-display-lw); font-weight: 300; font-size: clamp(21px, 2.2vw, 27px); line-height: 1.28; letter-spacing: -0.01em; color: var(--ink); max-width: 560px; }
+.lw3-about-words strong { color: var(--ink); font-weight: 600; }
+
+/* The call: a longer heading than /v2's, and the reply line under the button */
+.lw-call.lw3-call h2 { font-size: clamp(34px, 4.4vw, 58px); line-height: 1.04; }
+.lw3-call .lw-promise { margin-top: -4px; }
+.lw3-reply { font-size: 14px; line-height: 20px; color: var(--on-teal-muted); }
+
+@media (max-width: 900px) {
+  /* The phone menu on /v3. The older rule that hides the nav links under 900px also hid the links inside
+     the opened menu sheet, so the menu opened empty. Same fix as the inner pages (.lw.is-site), for /v3 only. */
+  .lw.is-v3 .lw-menu .lw-menu-sheet a:not(.lw-btn) { display: block; }
+  .lw3-hero-copy, .lw3-hero-copy.is-long { max-width: none; }
+  .lw-hero-lead.lw3-lead { max-width: 560px; }
+  /* The "Free call" note under the statement was painted under the texture on a phone. On /v3 it shows. */
+  .lw.is-v3 .lw-tag { position: relative; margin: 0 24px 32px; }
+  .lw3-after { padding-top: 56px; padding-bottom: 56px; }
+}
+
+/* /photos preview (26 Nov): the "clean" picture style for decision 4. Only active under [data-photos="clean"]. */
+.lw-photo-switch { position: fixed; z-index: 60; right: 12px; bottom: 12px; display: flex; gap: 6px; align-items: center; background: #1B2B2D; color: #F5EEE6; font-size: 12px; padding: 8px 10px; border-radius: 10px; }
+.lw-photo-switch a { color: #F5EEE6; padding: 3px 8px; border-radius: 6px; text-decoration: none; }
+.lw-photo-switch a[aria-current="true"] { background: #C9B8F0; color: #1B2B2D; }
+[data-photos="clean"] .lw-polaroid { transform: none !important; background: transparent; padding: 0; box-shadow: none; border-radius: 0; gap: 6px; }
+[data-photos="clean"] .lw-polaroid-img { border-radius: 14px; }
+[data-photos="clean"] .lw-polaroid-cap { color: var(--pop-text-on-cream, #6E52B8); font-size: 19px; padding-left: 2px; }
+
+/* 26 Nov: the decided look (DESIGN.md). Clean photos (d34), the launch wordmark (d33), the rebuilt /v3 homepage. */
+.lw-snap { margin: 0; display: flex; flex-direction: column; gap: 8px; max-width: 100%; }
+.lw-snap-img { width: 100%; overflow: hidden; border-radius: var(--radius-photo); background: var(--pale-teal); }
+.lw-snap-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lw-snap-cap { font-size: 20px; line-height: 1.1; color: var(--pop-text-on-cream); padding-left: 2px; }
+.is-teal .lw-snap-cap { color: var(--pop-text-on-teal); }
+.lw-fix-row.is-v2 .lw-snap { width: 150px; }
+.lw-step .lw-snap { width: 100%; }
+.lw-fix-link { color: inherit; text-decoration: none; }
+.lw-fix-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--pop-text-on-cream); }
+
+.lw-wordmark { display: inline-flex; align-items: center; gap: 10px; margin-left: 32px; padding: 6px 16px 6px 6px; border-radius: 16px; background: rgba(255,252,247,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0,0,0,.08); text-decoration: none; color: var(--ink); }
+.lw-wordmark-k { width: 38px; height: 38px; border-radius: 10px; background: var(--teal-deep); color: var(--cream); display: grid; place-items: center; font-family: var(--font-display-lw); font-size: 23px; font-weight: 400; line-height: 1; }
+.lw-wordmark-name { font-family: var(--font-display-lw); font-size: 21px; font-weight: 400; letter-spacing: -0.01em; white-space: nowrap; }
+.lw-wordmark-name i { color: var(--pop-text-on-cream); }
+@media (max-width: 760px) {
+  .lw-wordmark { margin-left: 8px; padding-right: 12px; gap: 8px; }
+  .lw-wordmark-k { width: 34px; height: 34px; font-size: 21px; }
+  .lw-wordmark-name { font-size: 17px; }
+}
+
+/* Selection and caret take the palette, not browser blue. */
+.lw.is-site ::selection { background: var(--pop); color: var(--ink); }
+.lw.is-site input { caret-color: var(--teal-ink); }
+/* Small phones: the wordmark and the menu share one row; the nav button moves into the menu sheet
+   (the hero's big button is on the first screen anyway). */
+.lw-sheet-cta { display: none; }
+@media (max-width: 480px) {
+  .lw .lw-menu > .lw-btn.is-small { display: none; }
+  .lw .lw-menu .lw-menu-sheet .lw-sheet-cta { display: block; margin-top: 8px; text-align: center; }
+  .lw-wordmark-name { font-size: 16px; }
+}
+/* d34 on every new page: any leftover polaroid (the About photo slot) shows in the clean style. Not on /v2. */
+.lw.is-site .lw-polaroid { transform: none !important; background: transparent; padding: 0; box-shadow: none; border-radius: 0; gap: 8px; }
+.lw.is-site .lw-polaroid-img { border-radius: var(--radius-photo); }
+.lw.is-site .lw-polaroid-cap { color: var(--pop-text-on-cream); }
+
+/* 26 Nov critique fixes (/impeccable critique). Scoped to the new pages; /v2 is untouched. */
+/* 1. The nav sticks: overflow-x: hidden made .lw the scroll container, so the sticky nav scrolled away. */
+.lw.is-site { overflow-x: clip; }
+/* Phones: a "Book a free call" bar once the hero button has scrolled away (StickyBook). */
+.lw-stickybook { display: none; }
+@media (max-width: 480px) {
+  .lw-stickybook { display: block; position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding: 16px 20px; font-size: 17px; box-shadow: 0 8px 24px rgba(27,43,45,.28); transform: translateY(0); opacity: 1; transition: transform .25s cubic-bezier(.2,.8,.2,1), opacity .2s; }
+  .lw-stickybook[data-show="false"] { transform: translateY(140%); opacity: 0; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) { .lw-stickybook { transition: none; } }
+/* 2. The form: 17px fields (no iPhone zoom, easier for older eyes), 15px labels, errors next to the field. */
+.lw.is-site .lw-form label { font-size: 15px; }
+.lw.is-site .lw-form input:not([type="radio"]) { font-size: 17px; }
+.lw-home-form .lw-tap-set { margin: 2px 0; }
+.lw-field-error { font-size: 15px; color: #FFD9CF; }
+.lw-form input[aria-invalid="true"] { border-color: #F6C7B3; box-shadow: 0 0 0 2px #F6C7B3; }
+.lw-form-failed { font-size: 16px; line-height: 1.5; }
+/* 3. Laptop widths: keep the hero props clear of the headline. */
+@media (min-width: 901px) and (max-width: 1280px) {
+  .lw.is-home .lw-hero-copy { max-width: min(560px, 47%); }
+  .lw.is-home .lw-hero-h1 { font-size: clamp(44px, 5.2vw, 64px); }
+  .lw.is-home .lw-hero-invoice { left: 70%; width: 300px; height: 370px; margin-top: -230px; }
+  .lw.is-home .lw-hero-photo-note { display: none; }
+}
+
+/* 26 Nov, round 2 of the critique fixes (small ones). New pages only; /v2 is untouched. */
+/* One pale-teal panel per page (DESIGN.md): the homepage "Who we help" band sits on cream; About keeps pale teal. */
+.lw.is-home #who { background: var(--cream); }
+/* Headings fill the empty left column while their rows scroll past (desktop). */
+.lw.is-home #fix { overflow: clip; }
+@media (min-width: 901px) { .lw.is-home .lw-fix > div:first-child { position: sticky; top: 96px; align-self: start; } }
+/* Service titles look tappable on a phone, not only on hover. */
+.lw.is-site .lw-fix-link { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; text-decoration-color: color-mix(in srgb, var(--pop-text-on-cream) 40%, transparent); }
+.lw.is-site .lw-fix-link:hover { text-decoration-color: var(--pop-text-on-cream); }
+/* The picker is a set of choices, so solid borders (dashed is the placeholder style). */
+.lw.is-site .lw-picker-item { border-style: solid; border-width: 1px; font-size: 16px; }
+.lw.is-site .lw-picker-item:hover { border-color: var(--pop-text-on-cream); }
+/* Easier reading for older eyes: 16px row text, 14px price lines. */
+.lw.is-home .lw-fix-line { font-size: 16px; line-height: 25px; }
+.lw.is-home .lw-fix-row .lw-mono { font-size: 14px; }
+/* The "Right now" line in sentence case, not capitals. */
+.lw.is-site .lw-rightnow { text-transform: none; letter-spacing: 0.01em; font-size: 14px; }
+/* No single word left alone on a paragraph's last line. */
+.lw.is-site p { text-wrap: pretty; }
+/* The hero photo note readable on the lighter middle of the teal. */
+.lw.is-home .lw-hero-photo-note { color: var(--on-teal-soft); }
+/* Footer links big enough to tap. */
+.lw.is-site .lw-footer a { display: inline-block; padding: 8px 0; }
+
+/* 26 Nov, round 3 (critique run 2). New pages only; /v2 untouched. */
+/* The "Free call · 20 minutes · no pitch" tag was painted under the texture on phones. */
+@media (max-width: 900px) { .lw.is-site .lw-tag { position: relative; right: auto; bottom: auto; margin: 0 24px 32px; } }
+/* The reassurance line and the work details in easy-to-read type for older eyes. */
+.lw.is-home .lw-hero-cta .lw-mono, .lw.is-site .lw-promise { font-family: var(--font-body-lw); font-size: 16px; letter-spacing: 0; line-height: 1.45; }
+.lw.is-site .lw-work-item small { font-size: 16px; line-height: 25px; font-weight: 400; }
+/* FAQ questions big enough to tap. */
+.lw.is-site .lw-faq summary { min-height: 44px; align-items: center; }
+/* Price table headings. */
+.lw.is-site .lw-price th { text-align: left; font-family: var(--font-body-lw); font-weight: 500; font-size: 14px; color: var(--ink-muted); padding: 0 12px 8px; }
+.lw.is-site .lw-price th:first-child { padding-left: 0; }
+.lw.is-site .lw-price th:last-child { text-align: right; padding-right: 0; }
+.lw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Tap-to-call and tap-to-email links on teal. */
+.lw-contact-link { color: inherit; text-decoration: underline; text-underline-offset: 4px; display: inline-block; padding: 8px 0; }
+/* Laptop widths: the first sticky note no longer covers the invoice heading. */
+@media (min-width: 901px) and (max-width: 1280px) { .lw.is-home .lw-note-a { left: 50% !important; top: 40% !important; } }
+
+/* 26 Nov, round 4 (critique run 3). New pages only; /v2 untouched. */
+/* Phones keep the North Star: the two sticky notes sit under the headline instead of disappearing. */
+@media (max-width: 900px) {
+  .lw.is-home .lw-hero { display: flex; flex-direction: column; }
+  .lw.is-home .lw-hero-copy { order: 1; }
+  .lw.is-home .lw-hero .lw-note { order: 2; display: block; position: relative; left: auto !important; right: auto !important; top: auto !important; width: auto; max-width: 230px; align-self: flex-start; font-size: 21px; line-height: 23px; padding: 10px 14px; z-index: 3; }
+  .lw.is-home .lw-hero .lw-note-a { margin-top: 28px; transform: rotate(-3deg) !important; }
+  .lw.is-home .lw-hero .lw-note-b { margin: -4px 0 0 56px; transform: rotate(2.5deg) !important; }
+  .lw.is-home .lw-hero-cta { order: 3; }
+  .lw.is-home .lw-hero-rightnow { order: 4; }
+}
+/* The form: a bridge line, the optional field marked, and the left column no longer jumps on errors. */
+.lw-form-bridge { margin: 0 0 4px; font-size: 16px; line-height: 1.5; color: var(--on-teal); }
+.lw-optional { color: var(--on-teal-muted); font-weight: 400; }
+.lw.is-home .lw-call { align-items: start; }
+/* Readable price and time lines (normal font, not typewriter). */
+.lw.is-home .lw-fix-row > div > .lw-mono.lw-muted { font-family: var(--font-body-lw); font-size: 15px; letter-spacing: 0; line-height: 1.5; }
+/* Clearer unselected Call me / Email me pill on teal (3:1 or better). */
+.lw.is-site .lw-tap span { border-color: #6FA9A8; }
+/* A field with an error keeps a visible focus halo. */
+.lw.is-site .lw-form input[aria-invalid="true"]:focus-visible { box-shadow: 0 0 0 2px #F6C7B3, 0 0 0 6px #fff; }
+/* Sub-headings for screen readers, styled as before. */
+.lw.is-site h3.lw-fix-title, .lw.is-site h3.lw-step-title { margin: 0; }
+/* 44px tap targets in the footer and the phone menu. */
+.lw.is-site .lw-footer a { padding: 12px 0; }
+.lw.is-site .lw-menu-sheet a:not(.lw-btn) { min-height: 44px; display: flex; align-items: center; }
+/* The "Free call" tag: a solid border (dashed is the placeholder style). */
+.lw.is-site .lw-tag { border-style: solid; border-width: 1.5px; }
+
+/* 26 Nov, round 5 (Nyah's three yeses). New pages only; /v2 untouched. */
+/* Hero button under the intro, in the copy column. */
+.lw.is-home .lw-hero-cta.is-under { position: static; width: auto; max-width: none; text-align: left; margin-top: 30px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.lw.is-home .lw-hero-cta.is-under .lw-mono { margin-bottom: 0; }
+.lw.is-home .lw-hero-cta.is-under .lw-btn { display: inline-block; min-width: 260px; }
+@media (min-width: 901px) { .lw.is-home .lw-hero { min-height: 820px; } .lw.is-home .lw-hero-copy { padding-bottom: 130px; } }
+@media (max-width: 900px) { .lw.is-home .lw-hero-cta.is-under .lw-btn { display: block; width: 100%; } }
+/* What we fix: the picker leads, the shared terms close. */
+.lw.is-home .lw-picker.is-first { margin-top: 0; padding-top: 0; border-top: 0; margin-bottom: 18px; }
+.lw-fix-terms { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.55; color: var(--ink-muted); max-width: 60ch; }
+.lw-fix-terms a { color: var(--ink); text-decoration-color: var(--pop-text-on-cream); text-underline-offset: 4px; }
+/* Laptops: headline, intro and button all fit in the first screen (checked at 1366x650 visible). */
+@media (min-width: 1281px) { .lw.is-home .lw-hero-h1 { font-size: clamp(44px, 5vw, 68px); } }
+@media (min-width: 901px) { .lw.is-home .lw-hero-copy { padding-top: 76px; } .lw.is-home .lw-hero-cta.is-under { margin-top: 24px; } }
+/* Phones: each row's photo sits beside its text instead of above it, so "What we fix" is about a third shorter. */
+@media (max-width: 760px) {
+  .lw.is-home .lw-fix-row.is-v2 { grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: start; padding: 18px 0; }
+  .lw.is-home .lw-fix-row.is-v2 .lw-snap { width: 92px; gap: 4px; }
+  .lw.is-home .lw-fix-row .lw-snap-cap { font-size: 15px; line-height: 1.1; }
+  .lw.is-home .lw-fix-line { padding-left: 0; }
+  .lw.is-home .lw-fix-title { font-size: 24px; flex-wrap: wrap; gap: 4px 10px; }
+}
+
+/* 26 Nov, round 6 (critique run 4, last round). New pages only; /v2 untouched. */
+/* The "Free call" card is a real link now. */
+.lw-tag-link { display: block; color: var(--ink); text-decoration: none; transition: box-shadow .2s, transform .2s; }
+.lw-tag-link:hover { box-shadow: 0 12px 26px rgba(0,0,0,.18); }
+@media (prefers-reduced-motion: reduce) { .lw-tag-link { transition: none; } }
+/* Older readers: bigger captions on phones, 15px labels, row text in full ink. */
+@media (max-width: 760px) {
+  .lw.is-home .lw-fix-row.is-v2 { grid-template-columns: 104px minmax(0, 1fr); }
+  .lw.is-home .lw-fix-row.is-v2 .lw-snap { width: 104px; }
+  .lw.is-home .lw-fix-row .lw-snap-cap { font-size: 18px; }
+}
+.lw.is-site .lw-rightnow, .lw.is-site .lw-contact-line, .lw.is-site .lw-work-label { font-size: 15px; }
+.lw.is-home .lw-fix-line { color: var(--ink); }
+/* "Work we've built" is a real heading now, styled as before; Hewad Kabob leads. */
+.lw.is-site h2.lw-work-label { margin: 0; font-weight: 400; }
+.lw.is-site .lw-work-item.is-named { font-weight: 400; }
+.lw.is-site .lw-work-item.is-named::first-line { color: var(--ink); }
+
+/* ---------- Inner pages, Impeccable critique 27 Nov (design review + detector). New inner pages only. ---------- */
+/* A button's jump to a section stops below the sticky nav. */
+.lw.is-site:not(.is-home) .lw-section[id] { scroll-margin-top: 76px; }
+/* Hero words clear AA: the glow sits in the top-right corner, away from the text. */
+.lw-p-hero .lw-hero-bg { background: radial-gradient(ellipse at 85% 10%, var(--teal) 0%, var(--teal-deep) 65%); }
+.lw-p-hero .lw-hero-sheen { display: none; }
+.lw.is-site .lw-p-crumb, .lw.is-site .lw-p-crumb a, .lw.is-site .lw-p-label { color: var(--on-teal-soft); }
+.lw.is-site .lw-p-lead { color: var(--on-teal); }
+/* Quote lines and the closing serif line: more air between lines. */
+.lw.is-site .lw-p-said li, .lw.is-site .lw-p-body p.lw-p-after { line-height: 1.35; }
+/* Reading width: no line longer than about 68 characters. */
+.lw.is-site .lw-p-body .lw-p-row p, .lw.is-site .lw-p-body p.lw-p-small, .lw.is-site .lw-p-cost { max-width: 68ch; }
+/* Headings break evenly; list lines never leave one word alone. */
+.lw.is-site .lw-p-row h3, .lw.is-site .lw-p-block h2, .lw.is-site .lw-p-block h3 { text-wrap: balance; }
+.lw.is-site li, .lw.is-site dd { text-wrap: pretty; }
+/* Older eyes: nothing an owner needs is under 15px, and prices read in the body face. */
+.lw.is-site .lw-tier dt { font-size: 15px; }
+.lw.is-site .lw-tier dd { font-size: 16px; line-height: 25px; }
+.lw.is-site .lw-tier-price { font-family: var(--font-body-lw); font-size: 16px; font-weight: 500; }
+.lw.is-site .lw-p-body .lw-p-row p.lw-p-tags, .lw.is-site .lw-p-label, .lw.is-site .lw-p-svc p.lw-mono { font-family: var(--font-body-lw); font-size: 15px; line-height: 23px; letter-spacing: 0; }
+.lw.is-site .lw-p-tags a, .lw.is-site .lw-p-inline a { display: inline-block; padding: 12px 0; }
+@media (max-width: 900px) { .lw.is-site .lw-tier h3 { font-size: 26px; } }
+/* Phones: the hero button stays in the first screen; the second paragraph and the small lines follow it. */
+@media (max-width: 600px) {
+  .lw.is-site .lw-p-hero-in .lw-p-lead ~ .lw-p-lead, .lw.is-site .lw-p-hero-in .lw-p-label { order: 1; }
+}
+/* Footer: what we do and where, on every page (27 Nov). */
+.lw-footer-about { flex-basis: 100%; margin: 0 0 6px; font-size: 15px; line-height: 24px; color: var(--ink-muted); }
+.lw-footer-about strong { color: var(--ink); font-weight: 600; }
+
+/* Services page: what each service covers, each one swiped with a lilac marker (Nyah, 27 Nov).
+   The stroke is a slanted, slightly uneven block behind the words, so it reads as a pen, not a button.
+   Used only here. */
+.lw.is-site .lw-p-svc-list { list-style: none; margin: 14px 0 16px; padding: 0 0 0 6px; display: flex; flex-wrap: wrap; gap: 8px 24px; max-width: 640px; }
+.lw.is-site .lw-p-svc-list li { font-size: 17px; line-height: 28px; font-weight: 500; color: var(--ink); }
+.lw.is-site .lw-p-svc-list span { position: relative; z-index: 0; display: inline-block; }
+/* The stroke: a chisel-tip swipe with uneven edges and slanted ends, drawn as a mask so the colour stays a token.
+   It sits over the body of the words; the tops of the tall letters stand clear, as with a real highlighter. */
+.lw.is-site .lw-p-svc-list span::before { content: ''; position: absolute; z-index: -1; inset: 24% -8px 0% -7px; background: var(--pop);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M5 9 C32 4 66 8 104 5 S168 3 198 7 L194 33 C160 38 124 33 84 37 S28 34 2 37 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M5 9 C32 4 66 8 104 5 S168 3 198 7 L194 33 C160 38 124 33 84 37 S28 34 2 37 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  transform: rotate(-0.9deg); }
+.lw.is-site .lw-p-svc-list li:nth-child(even) span::before { inset: 28% -7px -3% -9px; transform: rotate(0.7deg) scaleX(-1); }
+.lw.is-site .lw-p-svc-list li:nth-child(3n) span::before { inset: 22% -9px 3% -6px; transform: rotate(-0.3deg) scaleY(-1); }
+
+/* Service pages: "The details" (Impeccable fix 8, 28 Nov). One heading on the left, three blocks open, the rest fold open on a tap. */
+.lw.is-site .lw-p-details .lw-p-block:first-child { border-top: 0; padding-top: 0; }
+.lw.is-site .lw-p-details .lw-p-block p, .lw.is-site .lw-p-details .lw-p-block li { color: var(--ink); font-size: 17px; line-height: 27px; max-width: 68ch; }
+.lw.is-site .lw-p-details .lw-p-block li { margin-bottom: 6px; }
+.lw.is-site .lw-p-more { margin-top: 4px; border-bottom: 1px solid var(--rule); }
+.lw.is-site .lw-p-more details { border-top: 1px solid var(--rule); }
+.lw.is-site .lw-p-more summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; padding: 12px 0; font-family: var(--font-display-lw); font-weight: 400; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
+.lw.is-site .lw-p-more summary::-webkit-details-marker { display: none; }
+.lw.is-site .lw-p-more summary::after { content: "+"; color: var(--teal-ink); font-family: var(--font-body-lw); font-size: 24px; }
+.lw.is-site .lw-p-more details[open] summary::after { content: "–"; }
+.lw.is-site .lw-p-more summary:hover { color: var(--teal-ink); }
+.lw.is-site .lw-p-fold { padding: 0 0 20px; }
+.lw.is-site .lw-p-fold p, .lw.is-site .lw-p-fold li, .lw.is-site .lw-p-fold dd { font-size: 16px; line-height: 25px; color: var(--ink-muted); margin: 0 0 8px; max-width: 68ch; }
+.lw.is-site .lw-p-fold ul, .lw.is-site .lw-p-fold ol { margin: 0; padding-left: 20px; list-style: disc; }
+.lw.is-site .lw-p-fold dl { margin: 0; }
+.lw.is-site .lw-p-fold dt { font-weight: 600; color: var(--ink); font-size: 16px; line-height: 25px; }
+.lw.is-site .lw-p-fold > :last-child { margin-bottom: 0; }
+
+/* Picture spots (28 Nov): dashed lilac boxes that show where a picture or sketch will go. None ships. */
+.lw.is-site .lw-p-spot { margin: 0; min-width: 0; display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center; padding: 18px; border: 2px dashed var(--pop-text-on-cream); border-radius: var(--radius-photo); background: color-mix(in srgb, var(--pop) 18%, var(--card)); color: var(--ink); }
+.lw.is-site .lw-p-spot b { font-size: 28px; line-height: 1.1; color: var(--pop-text-on-cream); }
+.lw.is-site .lw-p-spot span { font-size: 15px; line-height: 22px; max-width: 32ch; }
+.lw.is-site .lw-p-spot.is-on-teal { border-color: var(--pop); background: color-mix(in srgb, var(--on-teal) 9%, transparent); color: var(--on-teal); }
+.lw.is-site .lw-p-spot.is-on-teal b { color: var(--pop-text-on-teal); }
+/* Where each spot sits. Wide screens: beside the words. Phones: stacked, the hero picture under the button. */
+.lw.is-site .lw-p-hero-grid { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px; align-items: center; }
+.lw.is-site .lw-p-svc.has-spot { grid-template-columns: 44px minmax(0, 1fr) 260px; }
+.lw.is-site .lw-p-svc.has-spot .lw-p-spot { margin-left: 32px; align-self: start; }
+.lw.is-site .lw-p-split.has-spot > .lw-p-body { grid-row: span 2; }
+.lw.is-site .lw-p-split.has-spot > .lw-p-spot { align-self: start; }
+@media (max-width: 900px) {
+  .lw.is-site .lw-p-hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .lw.is-site .lw-p-svc.has-spot { grid-template-columns: 1fr; }
+  .lw.is-site .lw-p-svc.has-spot .lw-p-spot { order: -1; margin: 0 0 18px; aspect-ratio: 16 / 9 !important; }
+  .lw.is-site .lw-p-split.has-spot > .lw-p-body { grid-row: auto; }
+  .lw.is-site .lw-p-hero-grid .lw-p-spot { aspect-ratio: 16 / 9 !important; }
+}
+
+/* Example screens (28 Nov): a drawn screen of what the work looks like, on a lilac paper tile. Each is labelled as an example. */
+.lw.is-site .lw-ex { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+/* The tile is a painted picture (EveningHills in Examples.tsx); the screen and the result card float over it. */
+.lw.is-site .lw-ex-tile { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius-photo); padding: 72px 30px 44px; color: var(--ink); background: #F3C4AE; }
+.lw.is-site .lw-ex-art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.lw.is-site .lw-ex-screen { position: relative; background: #FFFCF7; border-radius: 18px; padding: 12px 14px 18px; margin-right: 22px; box-shadow: 0 22px 44px -14px rgba(27,43,45,.55), 0 3px 10px rgba(27,43,45,.14); }
+.lw.is-site .lw-ex-head { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; line-height: 20px; color: var(--ink-muted); padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.lw.is-site .lw-ex-thread { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.lw.is-site .lw-ex-msg { max-width: 86%; padding: 9px 13px; border-radius: 17px; font-size: 15px; line-height: 21px; text-wrap: pretty; }
+.lw.is-site .lw-ex-msg.is-them { align-self: flex-start; background: var(--blush); border-bottom-left-radius: 5px; }
+.lw.is-site .lw-ex-msg.is-us { align-self: flex-end; background: var(--teal-deep); color: var(--on-teal); border-bottom-right-radius: 5px; }
+.lw.is-site .lw-ex-done { position: relative; list-style: none; width: fit-content; max-width: 100%; margin: -12px 0 0 auto; padding: 12px 16px 12px 14px; display: grid; gap: 4px; background: #FFFCF7; border-radius: 14px; box-shadow: 0 16px 32px -12px rgba(27,43,45,.5), 0 2px 8px rgba(27,43,45,.12); }
+.lw.is-site .lw-ex-done li { display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 22px; font-weight: 500; }
+.lw.is-site .lw-ex-done svg { flex: none; width: 17px; height: 17px; color: var(--pop-text-on-cream); }
+.lw.is-site .lw-ex-cap { font-size: 22px; line-height: 1.1; color: var(--pop-text-on-cream); padding-left: 4px; transform: rotate(-1deg); transform-origin: left center; }
+.lw.is-site .lw-ex.is-on-teal .lw-ex-cap { color: var(--pop-text-on-teal); }
+/* Where an example sits: the same places as the picture spots. */
+.lw.is-site .lw-p-svc.has-spot { grid-template-columns: 44px minmax(0, 1fr) 360px; }
+.lw.is-site .lw-p-svc.has-spot .lw-ex-tile { padding: 52px 20px 30px; }
+.lw.is-site .lw-p-svc.has-spot .lw-ex-screen { margin-right: 14px; }
+.lw.is-site .lw-p-svc.has-spot .lw-ex-done li { white-space: nowrap; }
+.lw.is-site .lw-p-svc.has-spot > .lw-ex { margin-left: 32px; align-self: start; }
+.lw.is-site .lw-p-hero-grid > .lw-ex { max-width: 440px; justify-self: end; width: 100%; }
+@media (max-width: 900px) {
+  .lw.is-site .lw-p-svc.has-spot { grid-template-columns: 1fr; }
+  .lw.is-site .lw-p-svc.has-spot > .lw-ex { order: -1; margin: 0 0 18px; max-width: 420px; }
+  .lw.is-site .lw-p-hero-grid > .lw-ex { justify-self: start; }
+}
+@media (max-width: 600px) { .lw.is-site .lw-ex-tile { padding: 60px 18px 34px; } .lw.is-site .lw-ex-screen { margin-right: 12px; } }
+
+/* Example screens, the other three (28 Nov). Shared small parts first. */
+.lw.is-site .lw-ex-rows { list-style: none; margin: 0; padding: 0; display: grid; }
+.lw.is-site .lw-ex-rows li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 0; font-size: 15px; line-height: 21px; }
+.lw.is-site .lw-ex-rows li + li { border-top: 1px solid var(--rule); }
+.lw.is-site .lw-ex-rows.is-report li { grid-template-columns: minmax(0, 1fr) auto; }
+.lw.is-site .lw-ex-time { font-variant-numeric: tabular-nums; color: var(--ink-muted); font-size: 13px; min-width: 38px; }
+.lw.is-site .lw-ex-job { font-weight: 500; min-width: 0; }
+.lw.is-site .lw-ex-job small { display: block; font-weight: 400; font-size: 13px; line-height: 19px; color: var(--ink-muted); }
+.lw.is-site .lw-ex-tag { font-size: 13px; line-height: 18px; font-weight: 500; padding: 3px 9px; border-radius: 8px; white-space: nowrap; color: var(--ink); }
+.lw.is-site .lw-ex-tag.is-lilac { background: color-mix(in srgb, var(--pop) 55%, #FFFCF7); }
+.lw.is-site .lw-ex-tag.is-cream { background: var(--blush); }
+.lw.is-site .lw-ex-tag.is-peach { background: var(--peach); }
+.lw.is-site .lw-ex-roles { display: flex; gap: 6px; margin-bottom: 6px; }
+.lw.is-site .lw-ex-roles span { font-size: 13px; line-height: 18px; padding: 4px 10px; border-radius: 9px; border: 1px solid var(--rule); color: var(--ink-muted); }
+.lw.is-site .lw-ex-roles span.is-on { background: var(--teal-deep); border-color: var(--teal-deep); color: var(--on-teal); }
+/* The website example: a phone with a small site on it. */
+.lw.is-site .lw-ex-screen.is-phone { width: min(236px, 100%); margin: 0 0 0 6px; padding: 12px 14px 16px; border: 6px solid var(--ink); border-radius: 30px; display: flex; flex-direction: column; gap: 10px; }
+.lw.is-site .lw-ex-site-top { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; font-weight: 500; }
+.lw.is-site .lw-ex-site-mark { width: 22px; height: 22px; border-radius: 7px; background: var(--teal-deep); color: var(--on-teal); display: grid; place-items: center; font-family: var(--font-display-lw); font-size: 14px; }
+.lw.is-site .lw-ex-site-pic { height: 66px; border-radius: 12px; background: linear-gradient(135deg, var(--peach), color-mix(in srgb, var(--pop) 70%, var(--peach))); }
+.lw.is-site .lw-ex-site-h { margin: 0; font-family: var(--font-display-lw); font-weight: 400; font-size: 22px; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
+.lw.is-site .lw-ex-site-btn { display: block; text-align: center; background: var(--teal-deep); color: var(--on-teal); font-weight: 500; font-size: 15px; line-height: 22px; padding: 9px 12px; border-radius: 12px; }
+.lw.is-site .lw-ex-site-sub { margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-muted); text-align: center; }
+.lw.is-site .lw-ex-screen.is-phone + .lw-ex-done { margin-top: -22px; }
+
+/* "How it runs" as a drawn strip (28 Nov): four line drawings with a handwritten label each, joined by small arrows. */
+.lw.is-site .lw-p-details .lw-p-steps { list-style: none; margin: 6px 0 20px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 26px; max-width: 520px; }
+.lw.is-site .lw-p-details .lw-p-steps li { position: relative; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; font-size: 21px; line-height: 1.05; color: var(--pop-text-on-cream); max-width: none; }
+.lw.is-site .lw-p-steps-pic { width: 68px; height: 68px; display: block; }
+.lw.is-site .lw-p-steps-arrow { position: absolute; left: -26px; top: 24px; width: 26px; height: 20px; color: var(--pop-text-on-cream); }
+@media (max-width: 600px) {
+  .lw.is-site .lw-p-details .lw-p-steps { gap: 0 18px; }
+  .lw.is-site .lw-p-details .lw-p-steps li { font-size: 18px; }
+  .lw.is-site .lw-p-steps-pic { width: 52px; height: 52px; }
+  .lw.is-site .lw-p-steps-arrow { left: -19px; top: 18px; width: 20px; height: 16px; }
+}
+
+/* Before and after sketches on the service pages (28 Nov): two line drawings, a hand-drawn arrow, a handwritten label each. */
+.lw.is-site .lw-p-ba { margin: 0; align-self: start; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; padding: 22px 18px 18px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius-photo); max-width: 440px; transform: rotate(-0.6deg); }
+.lw.is-site .lw-p-ba-side { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: 22px; line-height: 1.05; color: var(--pop-text-on-cream); min-width: 0; }
+.lw.is-site .lw-p-ba-side svg { width: 100%; max-width: 150px; height: auto; }
+.lw.is-site .lw-p-ba-arrow { width: 40px; height: 22px; margin-bottom: 26px; }
+.lw.is-site .lw-p-split.has-spot > .lw-p-ba { align-self: start; }
+/* The Services page picture: the painting on its own. */
+.lw.is-site .lw-p-scene { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius-photo); aspect-ratio: 4 / 3; width: 100%; max-width: 520px; justify-self: end; background: #F3C4AE; box-shadow: 0 22px 44px -18px rgba(0,0,0,.45); }
+/* The cup and notebook beside "Not sure where to start?" */
+.lw.is-site .lw-p-callsketch { width: 150px; height: 150px; align-self: start; transform: rotate(-3deg); }
+@media (max-width: 900px) {
+  .lw.is-site .lw-p-scene { justify-self: start; aspect-ratio: 16 / 9; }
+  .lw.is-site .lw-p-callsketch { width: 110px; height: 110px; }
+}
+@media (max-width: 600px) {
+  .lw.is-site .lw-p-ba { padding: 18px 12px 14px; gap: 6px; }
+  .lw.is-site .lw-p-ba-side { font-size: 19px; }
+  .lw.is-site .lw-p-ba-arrow { width: 28px; }
+}
+
+/* The three options as one price sheet (28 Nov, Nyah: "shouldn't that section stand out?", then "looks like we're screaming").
+   Quiet version: one sheet of soft paper, hairlines only, a small hand drawing above each option name.
+   The price is the same size as the reading text, in lilac ink. What stays from the louder try: every line reads straight across.
+   On wide screens the line names sit once, down the left; on phones each option is its own block with its names shown. */
+.lw.is-site .lw-tiers.is-sheet {
+  background: #FFFDF8; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden;
+  margin: 30px 0 28px; max-width: 1240px;
+}
+.lw.is-site .is-sheet .lw-tier-labels { display: none; }
+.lw.is-site .is-sheet .lw-tier, .lw.is-site .is-sheet .lw-tier + .lw-tier, .lw.is-site .is-sheet .lw-tier:last-child { padding: 0; }
+.lw.is-site .is-sheet .lw-tier h3 { padding: 22px 26px 0; font-size: 32px; display: flex; flex-direction: column; gap: 6px; }
+.lw.is-site .is-sheet .lw-tier h3 svg { width: 58px; height: 58px; margin-left: -8px; }
+.lw.is-site .is-sheet .lw-tier-price { margin: 0; padding: 6px 26px 20px; font-size: 17px; line-height: 26px; font-weight: 500; color: var(--pop-text-on-cream); font-variant-numeric: lining-nums; }
+.lw.is-site .is-sheet .lw-tier-price small { font-size: 1em; }
+.lw.is-site .is-sheet .lw-tier dl { padding: 4px 26px 20px; border-top: 1px solid var(--rule); }
+@media (max-width: 1039px) {
+  .lw.is-site .is-sheet .lw-tier + .lw-tier { border-left: 1px solid var(--rule); }
+}
+@media (max-width: 900px) {
+  .lw.is-site .is-sheet .lw-tier + .lw-tier { border-left: 0; border-top: 1px solid var(--rule); }
+  .lw.is-site .is-sheet .lw-tier h3 { font-size: 28px; padding: 16px 20px 0; flex-direction: row; align-items: center; gap: 10px; }
+  .lw.is-site .is-sheet .lw-tier h3 svg { width: 48px; height: 48px; margin-left: -6px; }
+  .lw.is-site .is-sheet .lw-tier-price { padding: 2px 20px 16px; }
+  .lw.is-site .is-sheet .lw-tier dl { padding: 2px 20px 18px; }
+}
+@media (min-width: 1040px) {
+  @supports (grid-template-rows: subgrid) {
+    .lw.is-site .lw-tiers.is-sheet { grid-template-columns: minmax(150px, 0.46fr) repeat(3, minmax(0, 1fr)); }
+    .lw.is-site .is-sheet .lw-tier-labels,
+    .lw.is-site .is-sheet .lw-tier { display: grid; grid-template-rows: subgrid; grid-row: 1 / span var(--tier-all); }
+    .lw.is-site .is-sheet .lw-tier, .lw.is-site .is-sheet .lw-tier + .lw-tier { border-left: 1px solid var(--rule); }
+    .lw.is-site .is-sheet .lw-tier dl { display: grid; grid-template-rows: subgrid; grid-row: span var(--tier-rows); padding: 0; border-top: 0; }
+    .lw.is-site .is-sheet .lw-tier dl > div { border-top: 1px solid var(--rule); padding: 15px 26px 16px; }
+    .lw.is-site .is-sheet .lw-tier dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .lw.is-site .is-sheet .lw-tier dd { margin: 0; }
+    .lw.is-site .is-sheet .lw-tier-labels span { padding: 15px 16px 16px 28px; font-size: 15px; line-height: 25px; font-weight: 600; color: var(--ink-muted); border-top: 1px solid var(--rule); }
+    .lw.is-site .is-sheet .lw-tier-labels span:nth-child(-n+2) { border-top: 0; padding-top: 0; padding-bottom: 0; }
+  }
+}
+
+/* Hopping between the four services (28 Nov, Nyah: "how easy is it to switch to the other services?").
+   Top of each service page: one row of plain links, the page you are on marked with a lilac line.
+   Near the bottom: the other three, each with the owner's problem in one line. Text links only; the one button stays the one button. */
+.lw.is-site .lw-p-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; margin: 0 0 20px; font-size: 15px; line-height: 23px; color: var(--on-teal-soft); }
+.lw.is-site .lw-p-switch a { color: var(--on-teal-soft); text-decoration: none; padding: 11px 0; }
+.lw.is-site .lw-p-switch a:hover { color: var(--on-teal); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.lw.is-site .lw-p-switch a[aria-current="page"] { color: var(--on-teal); font-weight: 600; text-decoration: underline; text-decoration-color: var(--pop); text-decoration-thickness: 2.5px; text-underline-offset: 7px; }
+.lw.is-site .lw-p-switch span { opacity: 0.6; margin: 0 -10px; }
+@media (max-width: 760px) {
+  .lw.is-site .lw-p-switch { margin-bottom: 8px; }
+  .lw.is-site .lw-p-switch a:not(.is-all), .lw.is-site .lw-p-switch span { display: none; }
+  .lw.is-site .lw-p-switch a.is-all { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+}
+.lw.is-site .lw-p-others { list-style: none; margin: 0; padding: 0; }
+.lw.is-site .lw-p-others li { border-top: 1px solid var(--rule); padding: 20px 0 22px; }
+.lw.is-site .lw-p-others li:first-child { border-top: 0; padding-top: 0; }
+.lw.is-site .lw-p-others li:last-child { padding-bottom: 0; }
+.lw.is-site .lw-p-others a { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-display-lw); font-size: 28px; line-height: 1.15; letter-spacing: -0.015em; color: var(--ink); text-decoration: none; }
+.lw.is-site .lw-p-others a svg { width: 26px; height: 20px; flex: none; color: var(--pop-text-on-cream); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.lw.is-site .lw-p-others a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.lw.is-site .lw-p-others a:hover svg { transform: translateX(5px); }
+.lw.is-site .lw-p-others p { margin: 6px 0 0; font-size: 17px; line-height: 27px; color: var(--ink-muted); max-width: 60ch; }
+@media (max-width: 900px) { .lw.is-site .lw-p-others a { font-size: 24px; } }
+@media (prefers-reduced-motion: reduce) { .lw.is-site .lw-p-others a svg { transition: none; } }
+
+/* The other three services, each with its own small painted picture (28 Nov, Nyah: "space for some other visual elements"). */
+.lw.is-site .lw-p-others li { display: grid; grid-template-columns: 132px minmax(0, 1fr); column-gap: 24px; align-items: center; }
+.lw.is-site .lw-p-others li > .lw-p-others-pic { grid-row: span 2; width: 132px; max-width: none; aspect-ratio: 4 / 3; justify-self: start; border-radius: 12px; box-shadow: 0 10px 22px -14px rgba(38, 33, 30, 0.45); }
+.lw.is-site .lw-p-others li > a { align-self: end; justify-self: start; }
+.lw.is-site .lw-p-others li > p { align-self: start; }
+@media (max-width: 600px) {
+  .lw.is-site .lw-p-others li { grid-template-columns: 84px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  .lw.is-site .lw-p-others li > .lw-p-others-pic { width: 84px; aspect-ratio: 1; }
+}
+
+/* "What's Included, and What Isn't" as two lists with hand-drawn ticks and crosses (28 Nov). Teal tick, soft grey cross: a check-up, never an alarm. */
+.lw.is-site .lw-p-inc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 44px; margin-top: 8px; max-width: 820px; }
+.lw.is-site .lw-p-inc h4 { margin: 0 0 6px; font-family: var(--font-body-lw); font-size: 15px; line-height: 23px; font-weight: 600; color: var(--ink-muted); }
+.lw.is-site .lw-p-inc ul { list-style: none; margin: 0; padding: 0; }
+.lw.is-site .lw-p-inc li { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 12px; padding: 7px 0; font-size: 16px; line-height: 25px; }
+.lw.is-site .lw-p-inc li svg { width: 21px; height: 21px; margin-top: 2px; }
+.lw.is-site .lw-p-inc .is-yes svg { color: var(--teal-ink); }
+.lw.is-site .lw-p-inc .is-no svg { color: var(--ink-muted); }
+.lw.is-site .lw-p-inc li span { display: block; }
+.lw.is-site .lw-p-inc li span::first-letter { text-transform: uppercase; }
+.lw.is-site .lw-p-inc .lw-p-inc-note { margin: 6px 0 0 34px; font-size: 15px; line-height: 24px; color: var(--ink-muted); }
+@media (max-width: 700px) { .lw.is-site .lw-p-inc { grid-template-columns: 1fr; } }
+
+/* 28 Nov, after Nyah's conversion check: the trades strip under the top of a service page, the founding offer beside
+   the prices, and three promises beside the form. */
+.lw.is-site .lw-p-builtfor { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 26px; padding: 14px 44px; }
+.lw.is-site .lw-p-builtfor h2 { margin: 0; font-family: var(--font-body-lw); font-size: 15px; line-height: 23px; font-weight: 600; color: var(--ink-muted); }
+.lw.is-site .lw-p-builtfor .lw-p-inline { font-size: 16px; gap: 0 22px; }
+.lw.is-site .lw-p-builtfor a { color: var(--teal-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+@media (max-width: 900px) { .lw.is-site .lw-p-builtfor { padding: 14px 24px; } }
+/* The currency line beside the prices (2 Dec): small and quiet, read once. */
+.lw.is-site p.lw-p-priceline { margin: 0 0 16px; font-size: 15px; line-height: 23px; max-width: 68ch; }
+.lw.is-site p.lw-p-priceline.is-end { padding-top: 22px; border-top: 1px solid var(--rule); }
+.lw.is-site .lw-p-body p.lw-p-founding { max-width: 68ch; padding: 14px 18px; border: 1px dashed var(--pop-text-on-cream); border-radius: 12px; background: color-mix(in srgb, var(--pop) 14%, transparent); }
+.lw.is-site .lw-p-call-promises { list-style: none; margin: 6px 0 0; padding: 18px 0 0; border-top: 1px solid color-mix(in srgb, var(--on-teal) 22%, transparent); display: flex; flex-direction: column; gap: 10px; max-width: 460px; font-size: 16px; line-height: 25px; color: var(--on-teal); }
+.lw.is-site .lw-p-call-promises li { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 12px; }
+.lw.is-site .lw-p-call-promises svg { width: 21px; height: 21px; margin-top: 2px; color: var(--pop-text-on-teal); }
+
+/* The serving line under the top button on the services pages (28 Nov). Quieter than the promise above it. */
+.lw.is-site .lw-p-serving { font-size: 14.5px; line-height: 1.5; color: var(--on-teal-soft); max-width: 46ch; padding-top: 10px; margin-top: 4px; border-top: 1px solid color-mix(in srgb, var(--on-teal) 22%, transparent); }
+
+/* "Which Option Is Right for Me?", open under the price sheet (28 Nov). Ruled lines, the industry name small at the right. */
+.lw.is-site .lw-p-pick { max-width: 860px; margin: 28px 0 26px; }
+.lw.is-site .lw-p-pick h3 { font-family: var(--font-display-lw); font-weight: 400; font-size: clamp(24px, 2.6vw, 30px); line-height: 1.12; letter-spacing: -0.01em; margin: 0 0 8px; }
+.lw.is-site .lw-p-pick > p { margin: 0; color: var(--ink-muted); }
+.lw.is-site .lw-p-pick ul { list-style: none; margin: 16px 0; padding: 0; border-top: 1px solid var(--rule); }
+.lw.is-site .lw-p-pick li { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 2px 28px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 26px; }
+.lw.is-site .lw-p-pick li strong { font-weight: 600; color: var(--teal-ink); }
+.lw.is-site .lw-p-pick li small { font-size: 13.5px; line-height: 20px; color: var(--ink-muted); text-align: right; }
+@media (max-width: 700px) {
+  .lw.is-site .lw-p-pick li { grid-template-columns: minmax(0, 1fr); }
+  .lw.is-site .lw-p-pick li small { text-align: left; }
+}
+
+/* A second work example under the first on a service page (28 Nov): a ruled line above, same words size. */
+.lw.is-site .lw-p-body p.lw-p-work-also { padding-top: 16px; border-top: 1px solid var(--rule); }
+
+/* Homepage, 1 Dec: painted pictures stand in for stock photos (the same paintings the inner pages use). */
+.lw .lw-home-art { position: relative; isolation: isolate; }
+.lw .lw-home-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.lw.is-home .lw-fix-row > div > .lw-mono.lw-muted { margin-top: 8px; }
+.lw.is-home .lw-hero-cta.is-under .lw-p-serving { background: none; padding: 10px 0 0; border-radius: 0; }

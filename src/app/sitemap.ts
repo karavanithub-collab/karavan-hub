@@ -1,80 +1,29 @@
-import { MetadataRoute } from 'next';
+import { MetadataRoute } from 'next'
+import { ROUTES, SITE_URL } from '@/content/site'
+import { services, servicePath } from '@/content/services'
+import { sectors, sectorPath } from '@/content/sectors'
 
-const now = new Date().toISOString();
+// Built from the same lists the pages are built from, so a new service or trade page is added here by itself.
+// A real date, changed by hand when pages change. A date that moves on every build teaches Google to ignore it.
+const LAST_CHANGED = '2026-12-02'
+const page = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({
+  url: `${SITE_URL}${path}`,
+  lastModified: LAST_CHANGED,
+  changeFrequency: 'monthly',
+  priority,
+})
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: 'https://www.karavanhub.com',
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: 'https://www.karavanhub.com/ai-solutions',
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: 'https://www.karavanhub.com/it-solutions',
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: 'https://www.karavanhub.com/about',
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://www.karavanhub.com/contact',
-      lastModified: now,
-      changeFrequency: 'yearly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://www.karavanhub.com/case-studies',
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://www.karavanhub.com/insights',
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://www.karavanhub.com/insights/llm-personal-admin',
-      lastModified: '2026-07-10T00:00:00.000Z',
-      changeFrequency: 'monthly',
-      priority: 0.65,
-    },
-    {
-      url: 'https://www.karavanhub.com/insights/auto-reply-automation',
-      lastModified: '2026-02-03T00:00:00.000Z',
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: 'https://www.karavanhub.com/ai-agents',
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.85,
-    },
-    {
-      url: 'https://www.karavanhub.com/rag-systems',
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.85,
-    },
-    {
-      url: 'https://www.karavanhub.com/custom-chatbots',
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.85,
-    },
-  ];
+    page('', 1),
+    page(ROUTES.services, 0.9),
+    ...services.map((s) => page(servicePath(s.slug), 0.9)),
+    page(ROUTES.whoWeHelp, 0.8),
+    ...sectors.map((s) => page(sectorPath(s.slug), 0.8)),
+    page(ROUTES.work, 0.7),
+    page(ROUTES.about, 0.7),
+    page(ROUTES.contact, 0.7),
+    page(ROUTES.privacy, 0.2),
+    page(ROUTES.terms, 0.2),
+  ]
 }

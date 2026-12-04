@@ -4,7 +4,7 @@ import { ImageResponse } from 'next/og'
 // Replaces the twelve og:image / twitter:image files that never existed (task w08).
 // Next.js serves it at /opengraph-image and adds the meta tags on every page.
 
-export const alt = 'Karavan IT Hub: websites, automation and software for small businesses in Niagara, Ontario'
+export const alt = 'Karavan IT Hub: websites, automation and software for small businesses'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -19,8 +19,8 @@ export default function Image() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '72px 80px',
-          background: 'linear-gradient(135deg, #0B1220 0%, #10213A 100%)',
-          color: '#FFFFFF',
+          background: '#0F4C52',
+          color: '#FBF6EE',
           fontFamily: 'sans-serif',
         }}
       >
@@ -30,7 +30,8 @@ export default function Image() {
               width: 56,
               height: 56,
               borderRadius: 14,
-              background: '#2563EB',
+              background: '#C9B8F0',
+              color: '#1B2B2D',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -45,15 +46,15 @@ export default function Image() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
           <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2, maxWidth: 980 }}>
-            We build the technology. You get your time back.
+            We Make Your Business Easier to Run
           </div>
           <div style={{ fontSize: 30, color: 'rgba(255,255,255,0.78)', lineHeight: 1.3, maxWidth: 980 }}>
-            Websites, automation and custom software for small businesses.
+            Websites, AI and workflow automation, and custom software for small businesses.
           </div>
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 26, color: 'rgba(255,255,255,0.7)' }}>
-          <div>Pelham, Ontario · Niagara Region</div>
+          <div>Based in Niagara, Ontario · Serving Canada and the United States</div>
           <div>karavanhub.com</div>
         </div>
       </div>

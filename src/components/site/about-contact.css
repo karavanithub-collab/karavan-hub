@@ -1,0 +1,73 @@
+/* /about and /contact only. Everything is scoped under .lw and uses the colours and fonts already set there.
+   Kept out of globals.css on purpose; the two pages import this file. New classes only (lw-ac-*). */
+
+/* The photo slot on /about: an empty polaroid whose handwritten caption names the photo to take. */
+.lw .lw-ac-polaroid { width: 100%; max-width: 400px; justify-self: center; }
+.lw .lw-ac-polaroid .lw-polaroid-cap { font-size: 22px; line-height: 1.15; color: var(--ink-muted); }
+
+/* The words beside the photo. */
+.lw .lw-ac-who { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+
+/* Work we've built: a full-width list under the team lines. */
+.lw .lw-ac-work { display: flex; flex-direction: column; gap: 24px; padding: 12px 0 36px; }
+.lw .lw-ac-work .lw-work-list { margin: 0; padding-left: 0; list-style: none; }
+.lw .lw-ac-work-note { margin: 0; font-size: 15px; line-height: 23px; color: var(--ink-muted); max-width: 640px; }
+
+/* The step number in front of a row heading on /contact. */
+.lw .lw-ac-n { display: inline-block; min-width: 34px; font-family: var(--font-mono-lw); font-size: 14px; font-weight: 500; letter-spacing: 0.02em; color: var(--pop-text-on-cream); vertical-align: middle; }
+
+/* Rows used as a list: no marks, no indent. */
+.lw ol.lw-p-rows { list-style: none; padding-left: 0; margin-top: 0; }
+
+@media (max-width: 900px) {
+  .lw .lw-ac-polaroid { max-width: 320px; justify-self: start; }
+  .lw .lw-ac-work { padding: 4px 0 16px; }
+}
+
+/* The painted stand-in beside "Who You'll Deal With", until Nyah's photo arrives (29 Nov). */
+.lw .lw-ac-art { position: relative; isolation: isolate; }
+
+/* About, 29 Nov rewrite. The pairs: what we do, then what you keep, one pair per ruled line. */
+.lw .lw-ac-pairs { list-style: none; margin: 0 0 22px; padding: 0; border-top: 1px solid var(--rule); max-width: 640px; }
+.lw .lw-ac-pairs li { padding: 16px 0; border-bottom: 1px solid var(--rule); font-family: var(--font-display-lw); font-size: clamp(21px, 2.1vw, 26px); line-height: 1.25; letter-spacing: -0.01em; }
+.lw .lw-ac-pairs li span { color: var(--ink-muted); }
+.lw .lw-ac-pairs li strong { font-weight: 500; color: var(--teal-ink); }
+
+/* What the engineers build in: a small labelled list for technical readers. */
+.lw .lw-ac-tech { margin-top: 28px; padding: 22px 24px 20px; background: #FFFCF7; border: 1px solid var(--rule); border-radius: 14px; max-width: 680px; }
+.lw .lw-p-body p.lw-ac-tech-label { margin: 0; font-size: 27px; line-height: 1.1; color: var(--pop-text-on-cream); transform: rotate(-1.5deg); transform-origin: left center; }
+.lw .lw-ac-tech-h { margin: 6px 0 14px; font-size: 19px; line-height: 26px; font-weight: 600; }
+.lw .lw-ac-tech dl { margin: 0; display: grid; }
+.lw .lw-ac-tech-row { display: grid; gap: 6px; padding: 12px 0; border-top: 1px solid var(--rule); }
+.lw .lw-ac-tech dt { font-size: 15px; line-height: 22px; font-weight: 600; }
+.lw .lw-ac-tech dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 0; font-family: var(--font-mono-lw); font-size: 14px; line-height: 22px; }
+.lw .lw-ac-tech dd span { white-space: nowrap; }
+.lw .lw-ac-tech dd span:not(:last-child)::after { content: '·'; margin: 0 10px; color: var(--ink-muted); }
+@media (min-width: 720px) { .lw .lw-ac-tech-row { grid-template-columns: 210px 1fr; gap: 16px; align-items: baseline; } }
+
+/* The proof strip under the top of About: plain lines, then one link. */
+.lw.is-site .lw-ac-proof li { padding: 12px 0; }
+.lw.is-site .lw-ac-proof li + li::before { content: '·'; margin-right: 22px; color: var(--ink-muted); }
+.lw.is-site .lw-ac-proof .lw-p-inline { gap: 0 22px; }
+
+/* The Work page: each case as two or three labelled lines (the problem, what we built, the result). */
+.lw .lw-wk-facts { margin: 14px 0 0; display: grid; gap: 10px; max-width: 640px; }
+.lw .lw-wk-facts > div { display: grid; gap: 2px; }
+.lw .lw-wk-facts dt { font-family: var(--font-mono-lw); font-size: 12.5px; line-height: 18px; color: var(--ink-muted); }
+.lw .lw-wk-facts dd { margin: 0; font-size: 16.5px; line-height: 25px; }
+.lw .lw-wk-facts .is-result dd { font-weight: 600; }
+@media (min-width: 720px) { .lw .lw-wk-facts > div { grid-template-columns: 130px 1fr; gap: 14px; align-items: baseline; } }
+.lw .lw-wk-case { padding: 22px 0; border-top: 1px solid var(--rule); }
+.lw .lw-wk-case:first-child { border-top: 0; padding-top: 0; }
+.lw .lw-wk-case h3 { margin: 0; font-size: 20px; line-height: 27px; font-weight: 600; }
+.lw .lw-p-body p.lw-wk-kind { margin: 2px 0 0; font-size: 14.5px; line-height: 21px; color: var(--ink-muted); }
+.lw.is-site .lw-p-svc.has-spot .lw-wk-pic { margin: 0 0 0 32px; align-self: start; min-width: 0; }
+@media (max-width: 899px) { .lw.is-site .lw-p-svc.has-spot .lw-wk-pic { order: -1; margin: 0 0 18px; } }
+
+/* Work page, 30 Nov: a line drawing beside each unnamed case, and the result as a handwritten before-and-after note. */
+.lw .lw-wk-case { display: grid; gap: 10px; }
+.lw .lw-wk-doodle { width: 64px; height: 64px; }
+@media (min-width: 720px) { .lw .lw-wk-case { grid-template-columns: 84px minmax(0, 1fr); gap: 20px; align-items: start; } .lw .lw-wk-doodle { width: 84px; height: 84px; margin-top: -6px; } }
+.lw .lw-p-body p.lw-wk-change, .lw .lw-wk-change { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 16px 0 0; font-size: 30px; line-height: 1.05; color: var(--pop-text-on-cream); transform: rotate(-1.5deg); transform-origin: left center; }
+.lw .lw-wk-change svg { width: 44px; height: 24px; flex: none; }
+.lw .lw-wk-change .is-before { color: var(--ink-muted); text-decoration: line-through; text-decoration-thickness: 2px; }

@@ -1,0 +1,319 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { Arrow, Circled, Underlined } from './marks'
+import { CTA } from './Hero'
+import { Painting, serviceScene } from '@/components/site/Examples'
+import { services, serviceNames, servicePath, servicesOverview } from '@/content/services'
+import { about } from '@/content/about'
+import { homeFaqs } from '@/content/home-faq'
+import { ROUTES, BOOK_HREF, PHONE, EMAIL, TEAM_PROMISE, TEAM_BLOCK, SERVING_LINE, PRICE_LINE } from '@/content/site'
+
+// The homepage that ships (built 26 Nov from Nyah's approved /v2 page; brought in line on 1 Dec with every decision made since):
+//   name Karavan IT Hub (d05) · lilac pop (d20) · the four services as the "What We Fix" rows (d13) · the "Who We Help" band (d19)
+//   capitals on headlines (d45) · the site speaks as "our team", no "Hi, I'm Nyah" (d46) · prices out of brackets (d14)
+//   painted pictures in place of stock photos, no placeholder in [brackets], no number we can't back, the call is "on the phone"
+//   the service rows, prices, team lines and work list are read from the same files the inner pages use, so they can never disagree.
+// /v2 keeps its own files and is never changed. DESIGN.md (project folder) records the look.
+
+// A painted picture (the same paintings the inner pages use) standing in until real photos arrive. Optional handwritten caption.
+type Scene = Parameters<typeof Painting>[0]['scene']
+export function Art({ scene, caption, ratio = '4 / 3' }: { scene: Scene; caption?: string; ratio?: string }) {
+  return (
+    <figure className="lw-snap">
+      <div className="lw-snap-img lw-home-art" style={{ aspectRatio: ratio }}>
+        <Painting scene={scene} />
+      </div>
+      {caption && <figcaption className="lw-hand lw-snap-cap">{caption}</figcaption>}
+    </figure>
+  )
+}
+
+// Phone and email as tap-to-call / tap-to-email links once they are filled in (src/content/site.ts).
+// Shows nothing while both are empty, so no placeholder can reach a visitor.
+export const hasContact = Boolean(PHONE || EMAIL)
+export function ContactLinks() {
+  if (!hasContact) return null
+  return (
+    <>
+      {PHONE && <a href={`tel:${PHONE.replace(/[^\d+]/g, '')}`} className="lw-contact-link">{PHONE}</a>}
+      {PHONE && EMAIL && ' · '}
+      {EMAIL && <a href={`mailto:${EMAIL}`} className="lw-contact-link">{EMAIL}</a>}
+    </>
+  )
+}
+
+// 1. Hero. The headline is the one Nyah kept on 28 Oct, with capitals (d45). The paragraph names what we build, AI included,
+// then the three results the Services page leads with. Team promise and the one serving line sit under the button.
+export function HeroHome() {
+  return (
+    <section id="top" className="lw-section is-teal lw-hero">
+      <div className="lw-hero-bg" aria-hidden="true" />
+      <div className="lw-hero-sheen" aria-hidden="true" />
+
+      {/* Props: a tilted invoice and two sticky notes. Replaced by a real photo when there is one. */}
+      <div className="lw-hero-invoice" aria-hidden="true">
+        <div className="lw-mono" style={{ color: '#6A645A', fontSize: 12 }}>Invoice #4471</div>
+        <div style={{ marginTop: 28, display: 'grid', gap: 18 }}>
+          {[92, 80, 88, 60, 84, 70].map((w) => (
+            <div key={w} className="line" style={{ width: `${w}%` }} />
+          ))}
+        </div>
+      </div>
+      <div className="lw-note lw-note-a" aria-hidden="true" style={{ left: '55%', top: '30%', transform: 'rotate(-6deg)', background: 'var(--peach)', textDecoration: 'line-through', textDecorationThickness: 2 }}>
+        typed in twice, again
+      </div>
+      <div className="lw-note lw-note-b" aria-hidden="true" style={{ right: '7%', top: '56%', transform: 'rotate(4deg)', background: 'var(--peach)' }}>
+        we&apos;ll do the typing
+      </div>
+
+      <div className="lw-hero-copy">
+        <h1 className="lw-display lw-hero-h1">
+          The Slow Part of Your Week, <Circled>Handled.</Circled>
+        </h1>
+        <p className="lw-hero-lead">
+          Karavan IT Hub builds websites, custom software and AI automation for small businesses. We take on the work that eats your week: the calls you miss, the details you type twice, the numbers you can&apos;t see in one place.
+        </p>
+        <div className="lw-hero-cta is-under">
+          <a href={BOOK_HREF} className="lw-btn">{CTA}</a>
+          <span className="lw-mono">{TEAM_PROMISE}</span>
+          <span className="lw-p-serving">{SERVING_LINE}</span>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// 2. The one statement. 'A' is the line Nyah chose on 26 Nov; 'now' was the 23 Oct line and 'B' the other draft (all three critique runs
+// flagged that a wary owner reads about AI second); preview with /v3?statement=A or B. AI stays answered in the FAQ.
+export type StatementPick = 'now' | 'A' | 'B'
+export function StatementHome({ pick = 'A' }: { pick?: StatementPick }) {
+  return (
+    <section className="lw-section" style={{ minHeight: 420, padding: 0 }}>
+      <div className="lw-texture" aria-hidden="true" />
+      <div className="lw-inner" style={{ minHeight: 420, display: 'grid', placeItems: 'center', textAlign: 'center', padding: '40px 44px' }}>
+        <p className="lw-display lw-statement" style={{ lineHeight: 1.2 }}>
+          {pick === 'A' ? (
+            <>Every piece we build is checked by <Circled><i>a real person</i></Circled> before it reaches you.</>
+          ) : pick === 'B' ? (
+            <>You&apos;ll always know who built it, and <Circled><i>who to call</i></Circled> when something needs changing.</>
+          ) : (
+            <>In this age of AI, we still use AI. <Circled><i>A real person</i></Circled> checks every piece before it reaches you.</>
+          )}
+        </p>
+      </div>
+      {/* It looks like something to tap, so it is: it opens the booking (or the form until Calendly is in). */}
+      <a href={BOOK_HREF} className="lw-tag lw-tag-link">
+        <span className="lw-hand" style={{ display: 'block', fontSize: 30, lineHeight: 1 }}>Free call</span>
+        <span className="lw-mono lw-muted" style={{ display: 'block', marginTop: 4 }}>20 minutes · no pitch</span>
+      </a>
+    </section>
+  )
+}
+
+// 3. What we fix: the four services (d13), each with the headline and the short paragraph Nyah approved on its own page,
+// then the consulting door (the approved "Not Sure Where to Start?" words from the Services page).
+const fromPrice = (slug: string) => services.find((s) => s.slug === slug)?.tiers.find((t) => t.price)?.price
+
+const fixes: { n: string; title: string; line: string; meta: string; href: string; scene: Scene }[] = [
+  ...services.map((s, i) => ({
+    n: `0${i + 1}`,
+    title: s.h1,
+    line: s.card,
+    meta: `${serviceNames[s.slug]} · from ${fromPrice(s.slug)}`,
+    href: servicePath(s.slug),
+    scene: serviceScene[s.slug] as Scene,
+  })),
+  {
+    n: '05',
+    title: servicesOverview.notSure.h,
+    line: 'You know something needs fixing, but not what to do first or what it should cost. Start with the free call. Within three business days you get a one-page plan, yours to keep.',
+    meta: `${servicesOverview.notSure.label} · the call is free`,
+    href: '#call',
+    scene: 'dawn',
+  },
+]
+
+const picker = [
+  { q: 'My phone rings when I can’t answer it', to: servicePath('automation') },
+  { q: 'I retype the same thing into three places', to: servicePath('automation') },
+  { q: 'My website doesn’t bring anyone in', to: servicePath('websites-and-branding') },
+  { q: 'I don’t know what’s worth automating', to: '#call' },
+]
+
+export function FixHome() {
+  return (
+    <section id="fix" className="lw-section" style={{ minHeight: 760 }}>
+      <div className="lw-fix">
+        <div>
+          <h2 className="lw-display lw-h2"><Underlined>What We Fix.</Underlined></h2>
+          <div className="lw-hand" style={{ fontSize: 28, color: 'var(--pop-text-on-cream)', transform: 'rotate(-3deg)', marginTop: 14, display: 'inline-block' }}>the slow stuff →</div>
+        </div>
+        <div>
+          {/* 26 Nov (Nyah): the owner's problems come first, as the way in; the rows follow. */}
+          <div className="lw-picker is-first">
+            <div className="lw-display" style={{ fontSize: 24, fontWeight: 400 }}>Pick the Job That Eats Your Week</div>
+            <div className="lw-picker-grid">
+              {picker.map((p) => <Link key={p.q} href={p.to} className="lw-picker-item">{p.q}</Link>)}
+            </div>
+          </div>
+          {fixes.map((f) => (
+            <div key={f.n} className="lw-fix-row is-v2">
+              <Art scene={f.scene} />
+              <div>
+                <h3 className="lw-fix-title">
+                  <span className="lw-mono lw-num">{f.n}</span>
+                  <Link href={f.href} className="lw-fix-link">{f.title}</Link>
+                </h3>
+                <div className="lw-fix-line">{f.line}</div>
+                <div className="lw-mono lw-muted">{f.meta}</div>
+              </div>
+            </div>
+          ))}
+          {/* The terms every row shares, said once. */}
+          <p className="lw-fix-terms">
+            Every job comes with a price in writing before we start and plain-words training. After launch, you can keep us on a care plan, month to month. <a href="#price">See starting prices</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// 5. How it goes. Words only (no stock photos). Step 2's "progress every week" and step 3's sign-off are the promises the service pages make.
+const steps = [
+  { n: '1', title: 'Tell Us the Slow Part', line: 'A free 20-minute call, on the phone. You describe what eats your week, in your own words.' },
+  { n: '2', title: 'We Build It', line: 'You get a one-page plan and the price in writing first. Then our engineers build it, and you see progress every week.' },
+  { n: '3', title: 'Check It, Make It Yours', line: 'You review it, we adjust it, and we show your team how to use it. Nothing goes live until you sign off.' },
+]
+
+export function StepsHome() {
+  return (
+    <section id="how" className="lw-section is-blush">
+      <div style={{ paddingTop: 70, paddingBottom: 70 }}>
+        <h2 className="lw-display lw-h2" style={{ marginBottom: 40 }}><Underlined>How It Goes.</Underlined></h2>
+        <div className="lw-steps">
+          {steps.map((s) => (
+            <div key={s.n} className="lw-step">
+              <h3 className="lw-step-title"><b className="lw-pop-text">{s.n}</b>{' '}{s.title}</h3>
+              <div style={{ fontSize: 16, lineHeight: '25px', color: 'var(--ink-muted)' }}>{s.line}</div>
+            </div>
+          ))}
+          <Arrow left="calc(33.33% - 34px)" />
+          <Arrow left="calc(66.66% - 34px)" />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// 6. Trust, together: who you deal with, the starting prices, the work.
+// Team voice (d46): the lines are TEAM_BLOCK, the same ones the service and trade pages carry.
+// Prices are read from the service files (d14). The work list is the About page's approved list.
+// Client quotes, word for word, with the person's yes. Example: { text: 'They answered every call.', who: 'Name · Business · Town' }
+const quotes: { text: string; who: string }[] = []
+
+export function AboutHome() {
+  return (
+    <section id="about" className="lw-section is-pale" style={{ minHeight: 720 }}>
+      <div className="lw-about">
+        <Art scene="morning" caption={about.why.picture} ratio="4 / 5" />
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+          <h2 className="lw-display" style={{ fontSize: 'clamp(34px, 4.4vw, 56px)', lineHeight: 1.04 }}>
+            You Get <Circled><span style={{ whiteSpace: 'nowrap' }}>a Price in Writing</span></Circled> Before We Start.
+          </h2>
+          <p className="lw-muted" style={{ margin: 0, fontSize: 16, lineHeight: '25px', maxWidth: 480 }}>
+            {TEAM_BLOCK.paras[0]} Our engineers do the building.{' '}
+            <Link href={ROUTES.about} className="lw-contact-link">{TEAM_BLOCK.link}</Link>
+          </p>
+          <div style={{ overflowX: 'auto' }}>
+            <table id="price" className="lw-price">
+              <thead>
+                <tr><th scope="col"><span className="lw-sr">Service</span></th><th scope="col">From</th></tr>
+              </thead>
+              <tbody>
+                {services.map((s) => (
+                  <tr key={s.slug}><td><Link href={servicePath(s.slug)} className="lw-fix-link">{serviceNames[s.slug]}</Link></td><td>{fromPrice(s.slug)}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="lw-muted" style={{ margin: 0, fontSize: 15, lineHeight: '23px' }}>
+            {PRICE_LINE}<br />
+            All prices plus HST. Each service has three options. <Link href={ROUTES.services} className="lw-contact-link">See the options</Link>
+          </p>
+        </div>
+      </div>
+
+      <div className="lw-worklist-v2">
+        <h2 className="lw-mono lw-muted lw-work-label">{about.work.h2}</h2>
+        <div className="lw-work-list">
+          {about.work.items.map((w: { what: string; how: string; link?: { label: string; href: string } }, i: number) => (
+            <div key={w.what} className={`lw-work-item${i === 0 ? ' is-named' : ''}`}>{w.what}<small>{w.how}{w.link && <>{' '}<a className="lw-contact-link" href={w.link.href} target="_blank" rel="noopener noreferrer">{w.link.label}</a></>}</small></div>
+          ))}
+        </div>
+        <p className="lw-muted" style={{ margin: '22px 0 0', fontSize: 16 }}>
+          <Link href={ROUTES.work} className="lw-contact-link">See what changed for each business</Link>
+        </p>
+        {/* Real client quotes only (PRODUCT.md: never invent one). The block shows itself once one is added here. */}
+        {quotes.length > 0 && (
+          <div className="lw-quotes">
+            {quotes.map((q) => (
+              <div key={q.text} className="lw-quote">&ldquo;{q.text}&rdquo;<div className="lw-mono lw-muted" style={{ marginTop: 12 }}>{q.who}</div></div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+// 7. Questions. The list lives in src/content/home-faq.ts so the page and the FAQ data for Google read the same words.
+const faqs = homeFaqs
+
+export function FaqHome() {
+  return (
+    <section id="faq" className="lw-section" style={{ minHeight: 640 }}>
+      <div className="lw-faq">
+        <h2 className="lw-display lw-h2">
+          Questions <Underlined>Owners Ask.</Underlined>
+        </h2>
+        <div>
+          {faqs.map((f) => (
+            <details key={f.q}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// 8. The call is the same tap form every inner page uses (CallTap, team voice); it is placed in src/app/v3/page.tsx.
+
+// Phones only: once the hero's button has scrolled away, a small "Book a free call" bar sits at the bottom
+// of the screen, and it steps aside while the form is on screen.
+export function StickyBook() {
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    const hero = document.getElementById('top')
+    const call = document.getElementById('call')
+    if (!hero || !call || typeof IntersectionObserver === 'undefined') return
+    const seen = { hero: true, call: false }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.target === hero) seen.hero = e.isIntersecting; else seen.call = e.isIntersecting })
+      setShow(!seen.hero && !seen.call)
+    })
+    io.observe(hero)
+    io.observe(call)
+    return () => io.disconnect()
+  }, [])
+  return (
+    <a href={BOOK_HREF} className="lw-btn lw-stickybook" data-show={show} aria-hidden={!show} tabIndex={show ? 0 : -1}>
+      {CTA}
+    </a>
+  )
+}
