@@ -31,17 +31,17 @@ const nextConfig = {
       // Case studies: the Work page did not exist when the map was written; it is where the work lives now
       { source: '/case-studies', destination: '/work', permanent: true },
 
-      // Insights: no blog on the new site
-      { source: '/insights', destination: '/', permanent: true },
-      { source: '/insights/:slug', destination: automation, permanent: true },
+      // Insights: back on the site since 4 Dec 2026 (src/app/insights), at the old addresses, so nothing redirects here any more.
 
       // Free fix: retired, the free call replaces it
       { source: '/free-fix', destination: '/contact', permanent: true },
       { source: '/free-fix/thanks', destination: '/contact', permanent: true },
 
       // Legacy paths from before 2026, pointed straight at the final page (no chains)
-      { source: '/blog', destination: '/', permanent: true },
-      { source: '/blog/:slug', destination: automation, permanent: true },
+      // The second old article is held (not rewritten onto the site yet): same redirect as before 4 Dec.
+      { source: '/insights/llm-personal-admin', destination: '/services/automation', permanent: true },
+      { source: '/blog', destination: '/insights', permanent: true },
+      { source: '/blog/:slug', destination: '/insights', permanent: true },
       { source: '/company', destination: '/about', permanent: true },
       { source: '/portfolio', destination: '/work', permanent: true },
 

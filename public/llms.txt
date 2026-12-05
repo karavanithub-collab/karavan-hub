@@ -35,6 +35,10 @@ Custom work is quoted in writing after a free 20-minute call. Prices are in Cana
 - Do you work with US businesses? Yes. We're based in Niagara, Ontario, and we work with small businesses across the United States. US clients get the quote in US dollars.
 - Who owns what you build? You do. The site, the accounts, the code.
 
+## Insights
+
+- [Text Back the Calls You Miss](https://www.karavanhub.com/insights/auto-reply-automation): what an automatic missed-call text should say, with three examples, and when a business does not need one.
+
 ## More
 
 - [Work We've Built](https://www.karavanhub.com/work)

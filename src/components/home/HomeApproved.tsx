@@ -1,4 +1,5 @@
 'use client'
+import type React from 'react'
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
@@ -19,7 +20,23 @@ import { ROUTES, BOOK_HREF, PHONE, EMAIL, TEAM_PROMISE, TEAM_BLOCK, SERVING_LINE
 
 // A painted picture (the same paintings the inner pages use) standing in until real photos arrive. Optional handwritten caption.
 type Scene = Parameters<typeof Painting>[0]['scene']
-export function Art({ scene, caption, ratio = '4 / 3' }: { scene: Scene; caption?: string; ratio?: string }) {
+// Pictures setting (4 Dec; on the real homepage since 5 Dec, Nyah: "Yes, do it"; the /polaroids preview page is gone): "polaroid" puts each picture back in the tilted polaroid frame
+// of the design Nyah approved on 23 Oct. The live homepage still uses "painted" until she says otherwise.
+export type Pictures = 'painted' | 'polaroid'
+// Photos for the polaroid frames, by place: a service's slug, 'plan', 'step1' to 'step3', 'about'. A place with no photo keeps its painting.
+export type Photos = Partial<Record<string, string>>
+export function Art({ scene, caption, ratio = '4 / 3', polaroid = false, tilt = -2, src }: { scene: Scene; caption?: string; ratio?: string; polaroid?: boolean; tilt?: number; src?: string }) {
+  if (polaroid) {
+    return (
+      <figure className="lw-pola" style={{ transform: `rotate(${tilt}deg)` }}>
+        <div className="lw-pola-img" style={{ aspectRatio: ratio }}>
+          {/* The caption under the frame says what the picture is, so the picture itself is skipped by screen readers. */}
+          {src ? <img src={src} alt="" loading="lazy" /> : <Painting scene={scene} />}
+        </div>
+        {caption && <figcaption className="lw-hand lw-pola-cap">{caption}</figcaption>}
+      </figure>
+    )
+  }
   return (
     <figure className="lw-snap">
       <div className="lw-snap-img lw-home-art" style={{ aspectRatio: ratio }}>
@@ -46,14 +63,17 @@ export function ContactLinks() {
 
 // 1. Hero. The headline is the one Nyah kept on 28 Oct, with capitals (d45). The paragraph names what we build, AI included,
 // then the three results the Services page leads with. Team promise and the one serving line sit under the button.
-export function HeroHome() {
+// photo: the homepage passes one (src/app/page.tsx, since 5 Dec). It replaces the drawn invoice with one large polaroid; the two notes stay.
+// photoRatio and photoStyle shape and crop that photo (for example a square frame showing only the desk).
+export function HeroHome({ photo, photoRatio, photoStyle }: { photo?: string; photoRatio?: string; photoStyle?: React.CSSProperties } = {}) {
   return (
-    <section id="top" className="lw-section is-teal lw-hero">
+    <section id="top" className={`lw-section is-teal lw-hero${photo ? ' has-photo' : ''}`}>
       <div className="lw-hero-bg" aria-hidden="true" />
       <div className="lw-hero-sheen" aria-hidden="true" />
 
       {/* Props: a tilted invoice and two sticky notes. Replaced by a real photo when there is one. */}
-      <div className="lw-hero-invoice" aria-hidden="true">
+      {/* With a photo, the invoice becomes the sheet of paper under it (is-under), so the frame lifts off the teal. */}
+      <div className={`lw-hero-invoice${photo ? ' is-under' : ''}`} aria-hidden="true">
         <div className="lw-mono" style={{ color: '#6A645A', fontSize: 12 }}>Invoice #4471</div>
         <div style={{ marginTop: 28, display: 'grid', gap: 18 }}>
           {[92, 80, 88, 60, 84, 70].map((w) => (
@@ -61,6 +81,11 @@ export function HeroHome() {
           ))}
         </div>
       </div>
+      {photo && (
+        <figure className="lw-pola lw-hero-pola" aria-hidden="true">
+          <div className="lw-pola-img" style={photoRatio ? { aspectRatio: photoRatio } : undefined}><img src={photo} alt="" style={photoStyle} /></div>
+        </figure>
+      )}
       <div className="lw-note lw-note-a" aria-hidden="true" style={{ left: '55%', top: '30%', transform: 'rotate(-6deg)', background: 'var(--peach)', textDecoration: 'line-through', textDecorationThickness: 2 }}>
         typed in twice, again
       </div>
@@ -116,22 +141,38 @@ export function StatementHome({ pick = 'A' }: { pick?: StatementPick }) {
 // then the consulting door (the approved "Not Sure Where to Start?" words from the Services page).
 const fromPrice = (slug: string) => services.find((s) => s.slug === slug)?.tiers.find((t) => t.price)?.price
 
-const fixes: { n: string; title: string; line: string; meta: string; href: string; scene: Scene }[] = [
+const fixCaps: Record<string, string> = {
+  'websites-and-branding': 'a site that books the job',
+  automation: 'the three apps that never talked',
+  'custom-software': 'Tuesday 8 am, one look',
+  'security-check': 'who still has a key?', // Arthur's draft, not yet read by Nyah
+}
+const fixTilts = [-1.6, 1.2, -1.2, 1.6, -1.4]
+
+const fixes: { n: string; title: string; line: string; meta: string; name: string; price: string; href: string; scene: Scene; cap: string; key: string }[] = [
   ...services.map((s, i) => ({
     n: `0${i + 1}`,
     title: s.h1,
     line: s.card,
     meta: `${serviceNames[s.slug]} · from ${fromPrice(s.slug)}`,
+    name: serviceNames[s.slug],
+    price: `from ${fromPrice(s.slug)}`,
     href: servicePath(s.slug),
     scene: serviceScene[s.slug] as Scene,
+    cap: fixCaps[s.slug] ?? '',
+    key: s.slug,
   })),
   {
     n: '05',
     title: servicesOverview.notSure.h,
     line: 'You know something needs fixing, but not what to do first or what it should cost. Start with the free call. Within three business days you get a one-page plan, yours to keep.',
     meta: `${servicesOverview.notSure.label} · the call is free`,
+    name: servicesOverview.notSure.label,
+    price: 'the call is free',
     href: '#call',
     scene: 'dawn',
+    cap: 'the plan, before any money changes hands',
+    key: 'plan',
   },
 ]
 
@@ -142,7 +183,7 @@ const picker = [
   { q: 'I don’t know what’s worth automating', to: '#call' },
 ]
 
-export function FixHome() {
+export function FixHome({ pictures = 'painted', photos = {} }: { pictures?: Pictures; photos?: Photos }) {
   return (
     <section id="fix" className="lw-section" style={{ minHeight: 760 }}>
       <div className="lw-fix">
@@ -158,16 +199,21 @@ export function FixHome() {
               {picker.map((p) => <Link key={p.q} href={p.to} className="lw-picker-item">{p.q}</Link>)}
             </div>
           </div>
-          {fixes.map((f) => (
-            <div key={f.n} className="lw-fix-row is-v2">
-              <Art scene={f.scene} />
+          {fixes.map((f, i) => (
+            <div key={f.n} className={`lw-fix-row is-v2${pictures === 'polaroid' ? ' has-pola' : ''}`}>
+              {pictures === 'polaroid' ? <Art scene={f.scene} caption={f.cap} polaroid tilt={fixTilts[i]} src={photos[f.key]} /> : <Art scene={f.scene} />}
               <div>
                 <h3 className="lw-fix-title">
                   <span className="lw-mono lw-num">{f.n}</span>
                   <Link href={f.href} className="lw-fix-link">{f.title}</Link>
                 </h3>
                 <div className="lw-fix-line">{f.line}</div>
-                <div className="lw-mono lw-muted">{f.meta}</div>
+                {/* Polaroid look (the homepage, since 5 Dec): the service's name under a lilac marker stroke, the price in plain type beside it (DESIGN.md: handwriting never carries a price). Same words as the live line. */}
+                {pictures === 'polaroid' ? (
+                  <div className="lw-fix-svc"><span className="lw-fix-svc-name">{f.name}</span><span className="lw-fix-svc-price">{f.price}</span></div>
+                ) : (
+                  <div className="lw-mono lw-muted">{f.meta}</div>
+                )}
               </div>
             </div>
           ))}
@@ -182,13 +228,15 @@ export function FixHome() {
 }
 
 // 5. How it goes. Words only (no stock photos). Step 2's "progress every week" and step 3's sign-off are the promises the service pages make.
-const steps = [
-  { n: '1', title: 'Tell Us the Slow Part', line: 'A free 20-minute call, on the phone. You describe what eats your week, in your own words.' },
-  { n: '2', title: 'We Build It', line: 'You get a one-page plan and the price in writing first. Then our engineers build it, and you see progress every week.' },
-  { n: '3', title: 'Check It, Make It Yours', line: 'You review it, we adjust it, and we show your team how to use it. Nothing goes live until you sign off.' },
+// scene, cap and tilt are only used by the polaroid look. "week two, first look" is the approved caption;
+// the other two are Arthur's drafts (the approved ones hinted at meeting in person, which the site no longer does).
+const steps: { n: string; title: string; line: string; scene: Scene; cap: string; tilt: number }[] = [
+  { n: '1', title: 'Tell Us the Slow Part', line: 'A free 20-minute call, on the phone. You describe what eats your week, in your own words.', scene: 'morning', cap: 'the call, 20 minutes', tilt: 0 },
+  { n: '2', title: 'We Build It', line: 'You get a one-page plan and the price in writing first. Then our engineers build it, and you see progress every week.', scene: 'midday', cap: 'week two, first look', tilt: 0 },
+  { n: '3', title: 'Check It, Make It Yours', line: 'You review it, we adjust it, and we show your team how to use it. Nothing goes live until you sign off.', scene: 'evening', cap: 'sign-off day', tilt: 0 },
 ]
 
-export function StepsHome() {
+export function StepsHome({ pictures = 'painted', photos = {} }: { pictures?: Pictures; photos?: Photos }) {
   return (
     <section id="how" className="lw-section is-blush">
       <div style={{ paddingTop: 70, paddingBottom: 70 }}>
@@ -196,6 +244,7 @@ export function StepsHome() {
         <div className="lw-steps">
           {steps.map((s) => (
             <div key={s.n} className="lw-step">
+              {pictures === 'polaroid' && <Art scene={s.scene} caption={s.cap} polaroid tilt={s.tilt} src={photos[`step${s.n}`]} />}
               <h3 className="lw-step-title"><b className="lw-pop-text">{s.n}</b>{' '}{s.title}</h3>
               <div style={{ fontSize: 16, lineHeight: '25px', color: 'var(--ink-muted)' }}>{s.line}</div>
             </div>
@@ -214,11 +263,11 @@ export function StepsHome() {
 // Client quotes, word for word, with the person's yes. Example: { text: 'They answered every call.', who: 'Name · Business · Town' }
 const quotes: { text: string; who: string }[] = []
 
-export function AboutHome() {
+export function AboutHome({ pictures = 'painted', photos = {} }: { pictures?: Pictures; photos?: Photos }) {
   return (
     <section id="about" className="lw-section is-pale" style={{ minHeight: 720 }}>
       <div className="lw-about">
-        <Art scene="morning" caption={about.why.picture} ratio="4 / 5" />
+        <Art scene="morning" caption={about.why.picture} ratio="4 / 5" polaroid={pictures === 'polaroid'} tilt={0} src={pictures === 'polaroid' ? photos.about : undefined} />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
           <h2 className="lw-display" style={{ fontSize: 'clamp(34px, 4.4vw, 56px)', lineHeight: 1.04 }}>
             You Get <Circled><span style={{ whiteSpace: 'nowrap' }}>a Price in Writing</span></Circled> Before We Start.
@@ -272,13 +321,22 @@ export function AboutHome() {
 // 7. Questions. The list lives in src/content/home-faq.ts so the page and the FAQ data for Google read the same words.
 const faqs = homeFaqs
 
-export function FaqHome() {
+export function FaqHome({ mark = false }: { mark?: boolean } = {}) {
+  const heading = (
+    <h2 className="lw-display lw-h2">
+      Questions <Underlined>Owners Ask.</Underlined>
+    </h2>
+  )
   return (
     <section id="faq" className="lw-section" style={{ minHeight: 640 }}>
       <div className="lw-faq">
-        <h2 className="lw-display lw-h2">
-          Questions <Underlined>Owners Ask.</Underlined>
-        </h2>
+        {/* mark: the homepage asks for it (since 5 Dec). A large handwritten question mark under the heading; decoration, no words. */}
+        {mark ? (
+          <div>
+            {heading}
+            <div className="lw-hand lw-faq-mark" aria-hidden="true">?</div>
+          </div>
+        ) : heading}
         <div>
           {faqs.map((f) => (
             <details key={f.q}>

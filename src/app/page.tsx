@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { SiteNav, SiteFooter } from '@/components/site/Chrome'
 import { WhoWeHelp } from '@/components/site/WhoWeHelp'
 import { CallTap } from '@/components/site/CallTap'
-import { HeroHome, StatementHome, FixHome, StepsHome, AboutHome, FaqHome, StickyBook } from '@/components/home/HomeApproved'
+import { HeroHome, StatementHome, FixHome, StepsHome, AboutHome, FaqHome, StickyBook, type Photos } from '@/components/home/HomeApproved'
 import { SERVING_LINE } from '@/content/site'
 import { JsonLd, websiteLd, faqLd } from '@/components/site/JsonLd'
 import { homeFaqs } from '@/content/home-faq'
@@ -21,17 +21,40 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', locale: 'en_CA', siteName: 'Karavan IT Hub', url: '/' },
 }
 
+// The polaroids (5 Dec 2026; Nyah: "Yes, do it"): ten photos in the polaroid frame of the design she approved on 23 Oct.
+// Every one is a free Unsplash photo with no people in view, saved into public/images/home/ (the site loads no outside
+// picture hosts). Where each came from: design/polaroid-preview-2026-12-04/photo-sources.md (in the project folder).
+const H = '/images/home'
+// The hero: the desk photo Nyah picked on 4 Dec, shown square and cropped to the desk, so the framed photo of two people
+// and the wall art above it stay out of the picture.
+const HERO = {
+  photo: `${H}/hero-desk.jpg`,
+  photoRatio: '1 / 1',
+  photoStyle: { objectPosition: '50% 100%', transform: 'scale(1.22)', transformOrigin: '70% 100%' },
+}
+const photos: Photos = {
+  'websites-and-branding': `${H}/websites-laptop.jpg`, // a laptop showing a website, a mug beside it
+  automation: `${H}/automation-desk-from-above.jpg`, // laptop, phone and notebook from above
+  'custom-software': `${H}/custom-software-quiet-room.jpg`, // a quiet room in warm light
+  'security-check': `${H}/security-key.jpg`, // one key on warm wood
+  plan: `${H}/plan-blank-page.jpg`, // a blank page and a pen
+  step1: `${H}/step-1-phone.jpg`, // a phone beside a laptop
+  step2: `${H}/step-2-laptop-table.jpg`, // a laptop on a wooden table at home
+  step3: `${H}/step-3-dining-room.jpg`, // an empty dining room, teal booths, copper lamps
+  about: `${H}/niagara-falls.jpg`, // Niagara Falls with the tour boat
+}
+
 export default function Home() {
   return (
     <div className="lw is-v2 is-site is-home" data-accent="lilac">
       <SiteNav />
-      <HeroHome />
+      <HeroHome {...HERO} />
       <StatementHome pick="A" />
-      <FixHome />
+      <FixHome pictures="polaroid" photos={photos} />
       <WhoWeHelp />
-      <StepsHome />
-      <AboutHome />
-      <FaqHome />
+      <StepsHome pictures="polaroid" photos={photos} />
+      <AboutHome pictures="polaroid" photos={photos} />
+      <FaqHome mark />
       <CallTap heading="Tell Us the Slow Part of Your Week." />
       <SiteFooter />
       <StickyBook />

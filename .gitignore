@@ -32,3 +32,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 4 Dec: Nyah's placeholder photos stay on this Mac (where they came from is not checked). The homepage photos that ARE
+# checked live in /public/images/home/. The /polaroids preview page was deleted on 5 Dec; its line stays in case it returns.
+/public/preview-photos/
+/src/app/polaroids/

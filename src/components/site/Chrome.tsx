@@ -45,6 +45,8 @@ export function SiteFooter() {
       <div>
         <Link href={HOME}>Home</Link>
         {links.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
+        {/* Insights sits in the footer first (4 Dec); the top menu is a separate yes from Nyah. */}
+        <Link href={ROUTES.insights}>Insights</Link>
         {/* A plain text link in the footer only. The nav keeps the one button. */}
         <Link href={ROUTES.contact}>Contact</Link>
         <Link href={ROUTES.privacy}>Privacy</Link>

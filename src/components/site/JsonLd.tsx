@@ -1,6 +1,7 @@
 import { SITE_URL, SITE_DESCRIPTION } from '@/content/site'
 import type { Service } from '@/content/services/types'
 import { services, serviceNames, servicePath } from '@/content/services'
+import { articlePath, type Article } from '@/content/insights'
 
 // Structured data: the facts about the business in the form Google and AI tools read.
 // Rules that hold here too: no street address (decision D6), no phone until the business line exists,
@@ -100,5 +101,22 @@ export function breadcrumbLd(trail: [string, string][]) {
       name,
       item: `${SITE_URL}${path}`,
     })),
+  }
+}
+
+// An Insights article. The author is the business ("our team" voice, d46); no person is named.
+export function articleLd(a: Article) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: a.h1,
+    description: a.seo.description,
+    datePublished: a.published,
+    dateModified: a.updated,
+    mainEntityOfPage: `${SITE_URL}${articlePath(a.slug)}`,
+    ...(a.cover ? { image: `${SITE_URL}${a.cover.src}` } : {}),
+    author: { '@id': BUSINESS_ID },
+    publisher: { '@id': BUSINESS_ID },
+    inLanguage: 'en-CA',
   }
 }

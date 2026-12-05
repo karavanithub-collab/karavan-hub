@@ -8,6 +8,7 @@ export const ROUTES = {
   whoWeHelp: '/who-we-help',
   about: '/about',
   work: '/work',
+  insights: '/insights',
   contact: '/contact',
   privacy: '/privacy-policy',
   terms: '/terms-of-service',

@@ -1,0 +1,92 @@
+/* Insights (4 Dec 2026): the article layout and the Insights page. Scoped under .lw, new class names only (lw-in-*),
+   colours and fonts from the shared set. Imported by the two Insights pages, kept out of globals.css on purpose. */
+
+/* The line under the lead: who wrote it, how long it takes, when it was last changed. */
+.lw .lw-in-meta { margin: 6px 0 0; font-size: 15px; line-height: 22px; color: var(--on-teal-soft); font-variant-numeric: tabular-nums; }
+
+/* The way back to the list: tall enough for a thumb. */
+.lw .lw-in-crumb a { display: inline-block; padding: 5px 0; }
+
+/* The page: a short list of the article's parts on the left, the reading column on the right. Same grid as the other inner pages. */
+/* The section must not clip, or the list of parts cannot stay beside the text while the reader scrolls. */
+.lw .lw-section.lw-in-section { overflow: visible; }
+.lw .lw-in-wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 56px; padding: 36px 0 48px; }
+.lw .lw-in-parts { position: sticky; top: 104px; align-self: start; }
+.lw .lw-in-parts p { margin: 0 0 10px; font-size: 15px; line-height: 22px; font-weight: 600; color: var(--ink); }
+.lw .lw-in-parts ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); max-width: 320px; }
+.lw .lw-in-parts li { border-bottom: 1px solid var(--rule); }
+.lw .lw-in-parts a { display: block; padding: 11px 0; font-size: 16px; line-height: 22px; color: var(--ink-muted); text-decoration: none; }
+.lw .lw-in-parts a:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* The reading column: about 68 characters a line. */
+.lw .lw-in-body { min-width: 0; max-width: 660px; }
+.lw .lw-in-body > p { margin: 0 0 18px; font-size: 18px; line-height: 30px; color: var(--ink); }
+.lw .lw-in-body > h2 { margin: 48px 0 14px; font-weight: 400; font-size: clamp(27px, 3vw, 34px); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; scroll-margin-top: 96px; }
+.lw .lw-in-body > h2:first-child { margin-top: 0; }
+.lw .lw-in-body a { color: var(--teal-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.lw .lw-in-body a:hover { text-decoration-thickness: 2px; }
+
+/* Plain lists: a small lilac mark, ruled apart. */
+.lw .lw-in-list { list-style: none; margin: 0 0 22px; padding: 0; border-top: 1px solid var(--rule); }
+.lw .lw-in-list li { position: relative; padding: 14px 0 14px 26px; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 27px; }
+.lw .lw-in-list li::before { content: ''; position: absolute; left: 2px; top: 24px; width: 10px; height: 10px; border-radius: 50%; background: var(--pop); }
+
+/* Numbered points: the number in the display face, the point's name in bold, the rest in plain text. */
+.lw .lw-in-steps { list-style: none; counter-reset: step; margin: 0 0 22px; padding: 0; border-top: 1px solid var(--rule); }
+.lw .lw-in-steps li { counter-increment: step; position: relative; padding: 14px 0 14px 44px; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 27px; }
+.lw .lw-in-steps li::before { content: counter(step); position: absolute; left: 2px; top: 12px; font-family: var(--font-display-lw); font-size: 26px; line-height: 30px; color: var(--pop-text-on-cream); font-variant-numeric: lining-nums; }
+.lw .lw-in-steps strong { font-weight: 600; }
+
+/* An example text message: a handwritten label, then the message as a sent bubble. */
+.lw .lw-in-text, .lw .lw-in-ask { margin: 26px 0; display: flex; flex-direction: column; gap: 8px; }
+.lw .lw-in-text figcaption, .lw .lw-in-ask figcaption { font-size: 25px; line-height: 1.1; color: var(--pop-text-on-cream); transform: rotate(-1.5deg); transform-origin: left center; }
+.lw .lw-in-text p { margin: 0; align-self: flex-start; max-width: 560px; padding: 14px 18px; border-radius: 20px; border-bottom-left-radius: 6px; background: var(--teal-deep); color: var(--on-teal); font-size: 16.5px; line-height: 25px; box-shadow: 0 14px 28px -16px rgba(27,43,45,.55); }
+.lw .lw-in-text .lw-in-blank { text-decoration-color: var(--pop-text-on-teal); }
+/* What the reader types: a sheet of paper, full border. */
+.lw .lw-in-ask p { margin: 0; padding: 18px 20px; background: #FFFCF7; border: 1px solid var(--rule); border-radius: 14px; font-size: 16.5px; line-height: 26px; color: var(--ink); box-shadow: 0 10px 22px -16px rgba(27,43,45,.4); }
+
+/* A blank the reader fills in: underlined with a dashed line, never in brackets. */
+.lw .lw-in-blank { text-decoration: underline dashed; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: var(--pop-text-on-cream); }
+
+/* One handwritten line. */
+.lw .lw-in-body > p.lw-in-hand { margin: 26px 0 26px 8px; font-size: 29px; line-height: 1.12; color: var(--pop-text-on-cream); transform: rotate(-1.2deg); transform-origin: left center; max-width: 520px; }
+
+/* The sources, small, under a rule. */
+.lw .lw-in-sources { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.lw .lw-in-sources h2 { margin: 0 0 8px; font-family: var(--font-body-lw); font-size: 15px; line-height: 22px; font-weight: 600; letter-spacing: 0; }
+.lw .lw-in-sources ul { margin: 0 0 10px; padding-left: 18px; }
+.lw .lw-in-sources li, .lw .lw-in-sources p { margin: 0 0 6px; font-size: 15px; line-height: 23px; color: var(--ink-muted); }
+.lw .lw-in-sources a { color: var(--ink-muted); }
+
+
+/* The picture at the top of an article: the width of the reading column, so it stays sharp. */
+.lw .lw-in-cover { margin: 0 0 34px; border-radius: var(--radius-photo); overflow: hidden; background: var(--pale-teal); }
+.lw .lw-in-cover img { display: block; width: 100%; height: auto; }
+
+/* The Insights page: the newest article large, picture beside the words; older ones below, two across. No box around a card:
+   the picture and the words are the card. */
+.lw .lw-in-cards { padding: 36px 0 48px; display: grid; gap: 56px; }
+.lw .lw-in-card { display: grid; gap: 20px; color: var(--ink); text-decoration: none; align-content: start; }
+.lw .lw-in-card.is-lead { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
+.lw .lw-in-card-pic { display: block; aspect-ratio: 5 / 3; border-radius: var(--radius-photo); overflow: hidden; background: var(--pale-teal); }
+.lw .lw-in-card-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lw .lw-in-card-words { display: grid; gap: 12px; align-content: start; }
+.lw .lw-in-card-name { font-weight: 400; font-size: 27px; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+.lw .lw-in-card.is-lead .lw-in-card-name { font-size: clamp(32px, 3.4vw, 44px); line-height: 1.06; }
+.lw .lw-in-card-line { font-size: 17px; line-height: 27px; color: var(--ink-muted); max-width: 46ch; }
+.lw .lw-in-card.is-lead .lw-in-card-line { font-size: 18px; line-height: 29px; }
+.lw .lw-in-card small { font-size: 14.5px; line-height: 21px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.lw .lw-in-card:hover .lw-in-card-name, .lw .lw-in-card:focus-visible .lw-in-card-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.lw .lw-in-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 40px; }
+
+@media (max-width: 900px) {
+  .lw .lw-in-wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 12px 0 28px; }
+  /* A three-minute read on a phone starts with its first line, not with a list of its parts. */
+  .lw .lw-in-parts { display: none; }
+  .lw .lw-in-body > h2 { margin-top: 40px; scroll-margin-top: 84px; }
+  .lw .lw-in-body > p.lw-in-hand { font-size: 26px; margin-left: 2px; }
+  .lw .lw-in-cover { margin-bottom: 26px; }
+  .lw .lw-in-cards { padding: 12px 0 28px; gap: 40px; }
+  .lw .lw-in-card.is-lead { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .lw .lw-in-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+}
