@@ -2007,14 +2007,15 @@ button:focus-visible,
 /* 5 Dec, ONE PICTURE SYSTEM for the homepage (Nyah: "more cohesive like a brand"; Impeccable, 4 Dec: "picture sizes have no pattern").
    A proposal on this Mac, waiting for her yes. The rules:
    1. One frame. Every polaroid photo is square (set in Art, HomeApproved.tsx), with the same paper edge and the caption in the same place.
-   2. Two sizes. The large one at the top of the page; one standard size (300px on a computer) everywhere else.
+   2. Two sizes. The large one at the top of the page; one standard size (300px on a computer) everywhere else,
+      except the large Niagara picture in the price section, which stays as it was.
    3. One colour. The same warm film tone over every photo, so ten photos from ten cameras read as one roll of film.
    4. Tilt. A loose snapshot tilts a little; a picture inside a card sits straight. */
 .lw .lw-pola-img img { filter: saturate(.84) contrast(.94) brightness(1.03) sepia(.10); }
 .lw .lw-pola-img::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(165deg, rgba(243,196,174,.22), rgba(243,196,174,.07)); mix-blend-mode: multiply; pointer-events: none; }
 /* The standard frame. */
-.lw.is-home .lw-fix-row.is-v2 .lw-pola, .lw.is-home .lw-step .lw-pola, .lw.is-home .lw-about .lw-pola { padding: 12px 12px 14px; gap: 9px; }
-.lw.is-home .lw-fix-row .lw-pola-cap, .lw.is-home .lw-step .lw-pola-cap, .lw.is-home .lw-about .lw-pola-cap { font-size: 23px; }
+.lw.is-home .lw-fix-row.is-v2 .lw-pola, .lw.is-home .lw-step .lw-pola { padding: 12px 12px 14px; gap: 9px; }
+.lw.is-home .lw-fix-row .lw-pola-cap, .lw.is-home .lw-step .lw-pola-cap { font-size: 23px; }
 .lw.is-home .lw-step .lw-pola { max-width: 340px; }
 /* What We Fix: the picker sits under the heading in one column. */
 .lw.is-home .lw-fix-side .lw-picker.is-first { margin: 30px 0 0; }
@@ -2033,13 +2034,11 @@ button:focus-visible,
   .lw.is-home .lw-fix-row.is-v2.has-pola { grid-template-columns: 228px minmax(0, 1fr); gap: 28px; }
   .lw.is-home .lw-fix-row.is-v2 .lw-pola { width: 220px; }
 }
-/* The price section: words and prices first, the snapshot beside them at the standard size. */
-.lw.is-home .lw-about { grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; min-height: 0; }
-.lw.is-home .lw-about > div { max-width: 720px; }
-.lw.is-home .lw-about > .lw-pola { order: 2; width: 300px; justify-self: center; }
+/* The price section is NOT part of the system (Nyah, 5 Dec: "that picture and the way it was presented was perfect"):
+   the large Niagara picture stays on the left, in its own shape and its own colour, as it went live in commit c47f4bd. */
+.lw .lw-pola-img.is-as-shot img { filter: none; }
+.lw .lw-pola-img.is-as-shot::after { content: none; }
 @media (max-width: 900px) {
-  .lw.is-home .lw-about { grid-template-columns: minmax(0, 1fr); gap: 30px; }
-  .lw.is-home .lw-about > .lw-pola { width: min(268px, 84%); justify-self: start; margin-left: 6px; }
   .lw.is-home .lw-step .lw-pola { max-width: 300px; }
 }
 /* The picture system on a tablet: What We Fix keeps a readable picture, and each step is a picture beside its words. */

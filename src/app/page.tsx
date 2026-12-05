@@ -22,7 +22,8 @@ export const metadata: Metadata = {
 }
 
 // The polaroids (5 Dec 2026; Nyah: "Yes, do it"): ten photos in the polaroid frame of the design she approved on 23 Oct.
-// Three were swapped the same day for better ones (Nyah: "Yes, save them"): step 2, step 3 and Niagara.
+// Two were swapped the same day for better ones (Nyah: "Yes, save them"): step 2 and step 3. Niagara was swapped too and
+// put back within the hour, at her word.
 // Every one is a free Unsplash photo with no people in view, saved into public/images/home/ (the site loads no outside
 // picture hosts). Where each came from: design/polaroid-preview-2026-12-04/photo-sources.md (in the project folder).
 const H = '/images/home'
@@ -39,7 +40,7 @@ const photos: Photos = {
   step1: `${H}/step-1-phone.jpg`, // a phone beside a laptop
   step2: `${H}/step-2-phone-on-paper.jpg`, // a phone on a rolled sheet of paper, on warm wood
   step3: `${H}/step-3-open-sign.jpg`, // a wooden "open" sign in a shop window
-  about: `${H}/niagara-autumn.jpg`, // Niagara in autumn, no boat, no people
+  about: `${H}/niagara-falls.jpg`, // Niagara Falls with the tour boat. Nyah, 5 Dec: "that picture ... was perfect". Leave it.
 }
 
 export default function Home() {

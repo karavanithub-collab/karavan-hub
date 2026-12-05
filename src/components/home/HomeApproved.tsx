@@ -25,12 +25,13 @@ type Scene = Parameters<typeof Painting>[0]['scene']
 export type Pictures = 'painted' | 'polaroid'
 // Photos for the polaroid frames, by place: a service's slug, 'plan', 'step1' to 'step3', 'about'. A place with no photo keeps its painting.
 export type Photos = Partial<Record<string, string>>
-export function Art({ scene, caption, ratio = '4 / 3', polaroid = false, tilt = -2, src, pos }: { scene: Scene; caption?: string; ratio?: string; polaroid?: boolean; tilt?: number; src?: string; pos?: string }) {
+export function Art({ scene, caption, ratio = '4 / 3', polaroid = false, tilt = -2, src, pos, asShot = false }: { scene: Scene; caption?: string; ratio?: string; polaroid?: boolean; tilt?: number; src?: string; pos?: string; asShot?: boolean }) {
   if (polaroid) {
     return (
       <figure className="lw-pola" style={{ transform: `rotate(${tilt}deg)` }}>
-        {/* The picture system (5 Dec): every polaroid photo is square, whatever shape the file is. */}
-        <div className="lw-pola-img" style={{ aspectRatio: '1 / 1' }}>
+        {/* The picture system (5 Dec): every snapshot photo is square, whatever shape the file is.
+            asShot is the one exception, the large Niagara picture in the price section, which keeps its own shape and colour. */}
+        <div className={`lw-pola-img${asShot ? ' is-as-shot' : ''}`} style={{ aspectRatio: asShot ? ratio : '1 / 1' }}>
           {/* The caption under the frame says what the picture is, so the picture itself is skipped by screen readers. */}
           {src ? <img src={src} alt="" loading="lazy" style={pos ? { objectPosition: pos } : undefined} /> : <Painting scene={scene} />}
         </div>
@@ -270,9 +271,10 @@ const quotes: { text: string; who: string }[] = []
 
 export function AboutHome({ pictures = 'painted', photos = {} }: { pictures?: Pictures; photos?: Photos }) {
   return (
-    <section id="about" className="lw-section is-pale">
+    <section id="about" className="lw-section is-pale" style={{ minHeight: 720 }}>
       <div className="lw-about">
-        <Art scene="morning" caption={about.why.picture} ratio="4 / 5" polaroid={pictures === 'polaroid'} tilt={0} src={pictures === 'polaroid' ? photos.about : undefined} />
+        {/* Nyah, 5 Dec: "that picture and the way it was presented was perfect". Large, on the left, its own shape and colour: leave it. */}
+        <Art scene="morning" caption={about.why.picture} ratio="4 / 5" polaroid={pictures === 'polaroid'} tilt={0} asShot src={pictures === 'polaroid' ? photos.about : undefined} />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
           <h2 className="lw-display" style={{ fontSize: 'clamp(34px, 4.4vw, 56px)', lineHeight: 1.04 }}>
             You Get <Circled><span style={{ whiteSpace: 'nowrap' }}>a Price in Writing</span></Circled> Before We Start.
