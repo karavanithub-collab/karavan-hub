@@ -2003,3 +2003,83 @@ button:focus-visible,
   .lw.is-home #who { scroll-margin-top: 36px; }
   .lw.is-home #price { scroll-margin-top: 84px; }
 }
+
+/* 5 Dec, ONE PICTURE SYSTEM for the homepage (Nyah: "more cohesive like a brand"; Impeccable, 4 Dec: "picture sizes have no pattern").
+   A proposal on this Mac, waiting for her yes. The rules:
+   1. One frame. Every polaroid photo is square (set in Art, HomeApproved.tsx), with the same paper edge and the caption in the same place.
+   2. Two sizes. The large one at the top of the page; one standard size (300px on a computer) everywhere else.
+   3. One colour. The same warm film tone over every photo, so ten photos from ten cameras read as one roll of film.
+   4. Tilt. A loose snapshot tilts a little; a picture inside a card sits straight. */
+.lw .lw-pola-img img { filter: saturate(.84) contrast(.94) brightness(1.03) sepia(.10); }
+.lw .lw-pola-img::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(165deg, rgba(243,196,174,.22), rgba(243,196,174,.07)); mix-blend-mode: multiply; pointer-events: none; }
+/* The standard frame. */
+.lw.is-home .lw-fix-row.is-v2 .lw-pola, .lw.is-home .lw-step .lw-pola, .lw.is-home .lw-about .lw-pola { padding: 12px 12px 14px; gap: 9px; }
+.lw.is-home .lw-fix-row .lw-pola-cap, .lw.is-home .lw-step .lw-pola-cap, .lw.is-home .lw-about .lw-pola-cap { font-size: 23px; }
+.lw.is-home .lw-step .lw-pola { max-width: 340px; }
+/* What We Fix: the picker sits under the heading in one column. */
+.lw.is-home .lw-fix-side .lw-picker.is-first { margin: 30px 0 0; }
+@media (min-width: 901px) {
+  .lw.is-home .lw-fix-side .lw-picker-grid { grid-template-columns: 1fr; }
+  /* The left side follows the reader; the section must not clip for that to work. */
+  .lw.is-home #fix { overflow: visible; }
+  .lw.is-home .lw-fix-side { position: sticky; top: 104px; align-self: start; }
+}
+@media (min-width: 1101px) {
+  .lw.is-home .lw-fix { grid-template-columns: 320px minmax(0, 1fr); gap: 64px; }
+  .lw.is-home .lw-fix-row.is-v2.has-pola { grid-template-columns: 300px minmax(0, 1fr); gap: 44px; padding: 34px 0; }
+  .lw.is-home .lw-fix-row.is-v2 .lw-pola { width: 300px; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .lw.is-home .lw-fix-row.is-v2.has-pola { grid-template-columns: 228px minmax(0, 1fr); gap: 28px; }
+  .lw.is-home .lw-fix-row.is-v2 .lw-pola { width: 220px; }
+}
+/* The price section: words and prices first, the snapshot beside them at the standard size. */
+.lw.is-home .lw-about { grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; min-height: 0; }
+.lw.is-home .lw-about > div { max-width: 720px; }
+.lw.is-home .lw-about > .lw-pola { order: 2; width: 300px; justify-self: center; }
+@media (max-width: 900px) {
+  .lw.is-home .lw-about { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .lw.is-home .lw-about > .lw-pola { width: min(268px, 84%); justify-self: start; margin-left: 6px; }
+  .lw.is-home .lw-step .lw-pola { max-width: 300px; }
+}
+/* The picture system on a tablet: What We Fix keeps a readable picture, and each step is a picture beside its words. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .lw.is-home .lw-fix-row.is-v2.has-pola { grid-template-columns: 228px minmax(0, 1fr); gap: 28px; }
+  .lw.is-home .lw-fix-row.is-v2 .lw-pola { width: 220px; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .lw.is-home .lw-step { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 30px; row-gap: 10px; }
+  .lw.is-home .lw-step .lw-pola { grid-row: span 2; max-width: 240px; }
+  .lw.is-home .lw-step > h3 { align-self: end; }
+  .lw.is-home .lw-step > div { align-self: start; }
+}
+
+/* 5 Dec, THE HERO PHOTO TAKES HALF THE PANEL (Nyah: "the hero section image must look more dramatic"; her example: a photo that fills
+   half the screen, edge to edge). Same desk photo. Decision d50, 5 Dec: she picked this over the same space in the paper frame ("A, no frame").
+   is-half = no frame, the photo runs to the top, right and bottom edges of the teal panel (the panel's round corners trim it).
+   The photo is always cut to its lower part (the img is 175% of the box, pinned to the bottom), so the framed photo of two people
+   on the wall above the desk can never show, at any screen size. */
+.lw.is-home .lw-hero.is-half .lw-hero-pola .lw-pola-img { aspect-ratio: auto; }
+.lw.is-home .lw-hero.is-half .lw-hero-pola img { position: absolute; left: 0; bottom: 0; width: 100%; height: 175%; object-fit: cover; object-position: 50% 100%; }
+@media (min-width: 901px) {
+  .lw.is-home .lw-hero.is-half .lw-hero-pola { left: auto; top: 0; right: 0; bottom: 0; width: 50%; margin: 0; padding: 0; transform: none; border-radius: 0; background: none; box-shadow: none; z-index: 1; display: block; max-width: none; }
+  .lw.is-home .lw-hero.is-half .lw-hero-pola .lw-pola-img { position: absolute; inset: 0; width: auto; border-radius: 0; }
+  /* A soft shade where the photo meets the teal, so the edge reads as one panel and not a pasted block. */
+  .lw.is-home .lw-hero.is-half .lw-hero-pola::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 90px; z-index: 2; background: linear-gradient(90deg, rgba(14,52,58,.42), rgba(14,52,58,0)); pointer-events: none; }
+  .lw.is-home .lw-hero.is-half .lw-hero-copy { max-width: min(560px, 45%); }
+  /* The two notes are stuck on the dark screen, the way the approved design had them on the invoice. */
+  .lw.is-home .lw-hero.is-half .lw-note-a { left: 56% !important; top: 31% !important; }
+  .lw.is-home .lw-hero.is-half .lw-note-b { right: 7% !important; top: 49% !important; }
+}
+@media (max-width: 900px) {
+  /* Phones and tablets: the photo is a wide band at the foot of the panel, edge to edge; the notes sit on it. */
+  .lw.is-home .lw-hero.is-half { padding-bottom: 0; }
+  .lw.is-home .lw-hero.is-half .lw-hero-pola { order: 3; position: relative; left: auto; top: auto; display: block; width: auto; max-width: none; margin: 34px -24px 0; padding: 0; transform: none; border-radius: 0; background: none; box-shadow: none; }
+  .lw.is-home .lw-hero.is-half .lw-hero-pola .lw-pola-img { aspect-ratio: 5 / 4; border-radius: 0; }
+  /* A little closer and to the right on small screens, so the laptop lid with its maker's logo stays out. */
+  .lw.is-home .lw-hero.is-half .lw-hero-pola img { height: 200%; object-position: 85% 100%; }
+  .lw.is-home .lw-hero.is-half .lw-note { position: absolute; }
+  .lw.is-home .lw-hero.is-half .lw-note-a { left: 20px !important; top: auto !important; bottom: 34vw; margin: 0; }
+  .lw.is-home .lw-hero.is-half .lw-note-b { left: auto !important; right: 18px !important; top: auto !important; bottom: 22px; margin: 0; }
+}
+@media (min-width: 601px) and (max-width: 900px) { .lw.is-home .lw-hero.is-half .lw-hero-pola .lw-pola-img { aspect-ratio: 3 / 2; } .lw.is-home .lw-hero.is-half .lw-note-a { bottom: 19vw; } }

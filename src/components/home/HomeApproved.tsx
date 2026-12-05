@@ -25,13 +25,14 @@ type Scene = Parameters<typeof Painting>[0]['scene']
 export type Pictures = 'painted' | 'polaroid'
 // Photos for the polaroid frames, by place: a service's slug, 'plan', 'step1' to 'step3', 'about'. A place with no photo keeps its painting.
 export type Photos = Partial<Record<string, string>>
-export function Art({ scene, caption, ratio = '4 / 3', polaroid = false, tilt = -2, src }: { scene: Scene; caption?: string; ratio?: string; polaroid?: boolean; tilt?: number; src?: string }) {
+export function Art({ scene, caption, ratio = '4 / 3', polaroid = false, tilt = -2, src, pos }: { scene: Scene; caption?: string; ratio?: string; polaroid?: boolean; tilt?: number; src?: string; pos?: string }) {
   if (polaroid) {
     return (
       <figure className="lw-pola" style={{ transform: `rotate(${tilt}deg)` }}>
-        <div className="lw-pola-img" style={{ aspectRatio: ratio }}>
+        {/* The picture system (5 Dec): every polaroid photo is square, whatever shape the file is. */}
+        <div className="lw-pola-img" style={{ aspectRatio: '1 / 1' }}>
           {/* The caption under the frame says what the picture is, so the picture itself is skipped by screen readers. */}
-          {src ? <img src={src} alt="" loading="lazy" /> : <Painting scene={scene} />}
+          {src ? <img src={src} alt="" loading="lazy" style={pos ? { objectPosition: pos } : undefined} /> : <Painting scene={scene} />}
         </div>
         {caption && <figcaption className="lw-hand lw-pola-cap">{caption}</figcaption>}
       </figure>
@@ -65,25 +66,28 @@ export function ContactLinks() {
 // then the three results the Services page leads with. Team promise and the one serving line sit under the button.
 // photo: the homepage passes one (src/app/page.tsx, since 5 Dec). It replaces the drawn invoice with one large polaroid; the two notes stay.
 // photoRatio and photoStyle shape and crop that photo (for example a square frame showing only the desk).
-export function HeroHome({ photo, photoRatio, photoStyle }: { photo?: string; photoRatio?: string; photoStyle?: React.CSSProperties } = {}) {
+// photoLayout 'half' (d50, 5 Dec; Nyah: "A, no frame") = the photo fills the right half of the panel, edge to edge, no frame.
+// Without it the hero is the tilted snapshot in the paper frame (the 5 Dec morning version).
+export function HeroHome({ photo, photoRatio, photoStyle, photoLayout }: { photo?: string; photoRatio?: string; photoStyle?: React.CSSProperties; photoLayout?: 'half' } = {}) {
+  const big = photo && photoLayout
   return (
-    <section id="top" className={`lw-section is-teal lw-hero${photo ? ' has-photo' : ''}`}>
+    <section id="top" className={`lw-section is-teal lw-hero${photo ? ' has-photo' : ''}${big ? ` is-${photoLayout}` : ''}`}>
       <div className="lw-hero-bg" aria-hidden="true" />
       <div className="lw-hero-sheen" aria-hidden="true" />
 
       {/* Props: a tilted invoice and two sticky notes. Replaced by a real photo when there is one. */}
       {/* With a photo, the invoice becomes the sheet of paper under it (is-under), so the frame lifts off the teal. */}
-      <div className={`lw-hero-invoice${photo ? ' is-under' : ''}`} aria-hidden="true">
+      {!big && <div className={`lw-hero-invoice${photo ? ' is-under' : ''}`} aria-hidden="true">
         <div className="lw-mono" style={{ color: '#6A645A', fontSize: 12 }}>Invoice #4471</div>
         <div style={{ marginTop: 28, display: 'grid', gap: 18 }}>
           {[92, 80, 88, 60, 84, 70].map((w) => (
             <div key={w} className="line" style={{ width: `${w}%` }} />
           ))}
         </div>
-      </div>
+      </div>}
       {photo && (
         <figure className="lw-pola lw-hero-pola" aria-hidden="true">
-          <div className="lw-pola-img" style={photoRatio ? { aspectRatio: photoRatio } : undefined}><img src={photo} alt="" style={photoStyle} /></div>
+          <div className="lw-pola-img" style={!big && photoRatio ? { aspectRatio: photoRatio } : undefined}><img src={photo} alt="" style={big ? undefined : photoStyle} /></div>
         </figure>
       )}
       <div className="lw-note lw-note-a" aria-hidden="true" style={{ left: '55%', top: '30%', transform: 'rotate(-6deg)', background: 'var(--peach)', textDecoration: 'line-through', textDecorationThickness: 2 }}>
@@ -187,11 +191,10 @@ export function FixHome({ pictures = 'painted', photos = {} }: { pictures?: Pict
   return (
     <section id="fix" className="lw-section" style={{ minHeight: 760 }}>
       <div className="lw-fix">
-        <div>
+        {/* 5 Dec: the heading and the picker share the left side and follow the reader down the five rows on a computer. */}
+        <div className="lw-fix-side">
           <h2 className="lw-display lw-h2"><Underlined>What We Fix.</Underlined></h2>
           <div className="lw-hand" style={{ fontSize: 28, color: 'var(--pop-text-on-cream)', transform: 'rotate(-3deg)', marginTop: 14, display: 'inline-block' }}>the slow stuff →</div>
-        </div>
-        <div>
           {/* 26 Nov (Nyah): the owner's problems come first, as the way in; the rows follow. */}
           <div className="lw-picker is-first">
             <div className="lw-display" style={{ fontSize: 24, fontWeight: 400 }}>Pick the Job That Eats Your Week</div>
@@ -199,6 +202,8 @@ export function FixHome({ pictures = 'painted', photos = {} }: { pictures?: Pict
               {picker.map((p) => <Link key={p.q} href={p.to} className="lw-picker-item">{p.q}</Link>)}
             </div>
           </div>
+        </div>
+        <div>
           {fixes.map((f, i) => (
             <div key={f.n} className={`lw-fix-row is-v2${pictures === 'polaroid' ? ' has-pola' : ''}`}>
               {pictures === 'polaroid' ? <Art scene={f.scene} caption={f.cap} polaroid tilt={fixTilts[i]} src={photos[f.key]} /> : <Art scene={f.scene} />}
@@ -265,7 +270,7 @@ const quotes: { text: string; who: string }[] = []
 
 export function AboutHome({ pictures = 'painted', photos = {} }: { pictures?: Pictures; photos?: Photos }) {
   return (
-    <section id="about" className="lw-section is-pale" style={{ minHeight: 720 }}>
+    <section id="about" className="lw-section is-pale">
       <div className="lw-about">
         <Art scene="morning" caption={about.why.picture} ratio="4 / 5" polaroid={pictures === 'polaroid'} tilt={0} src={pictures === 'polaroid' ? photos.about : undefined} />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>

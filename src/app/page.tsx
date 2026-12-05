@@ -22,16 +22,14 @@ export const metadata: Metadata = {
 }
 
 // The polaroids (5 Dec 2026; Nyah: "Yes, do it"): ten photos in the polaroid frame of the design she approved on 23 Oct.
+// Three were swapped the same day for better ones (Nyah: "Yes, save them"): step 2, step 3 and Niagara.
 // Every one is a free Unsplash photo with no people in view, saved into public/images/home/ (the site loads no outside
 // picture hosts). Where each came from: design/polaroid-preview-2026-12-04/photo-sources.md (in the project folder).
 const H = '/images/home'
-// The hero: the desk photo Nyah picked on 4 Dec, shown square and cropped to the desk, so the framed photo of two people
-// and the wall art above it stay out of the picture.
-const HERO = {
-  photo: `${H}/hero-desk.jpg`,
-  photoRatio: '1 / 1',
-  photoStyle: { objectPosition: '50% 100%', transform: 'scale(1.22)', transformOrigin: '70% 100%' },
-}
+// The hero (d50, 5 Dec; Nyah: "A, no frame"): the desk photo she picked on 4 Dec fills the right half of the teal panel,
+// edge to edge, with no frame. The styles cut it to its lower part, so the framed photo of two people on the wall above
+// the desk never shows. The tilted snapshot it replaces is in commit c47f4bd.
+const HERO = { photo: `${H}/hero-desk.jpg`, photoLayout: 'half' as const }
 const photos: Photos = {
   'websites-and-branding': `${H}/websites-laptop.jpg`, // a laptop showing a website, a mug beside it
   automation: `${H}/automation-desk-from-above.jpg`, // laptop, phone and notebook from above
@@ -39,9 +37,9 @@ const photos: Photos = {
   'security-check': `${H}/security-key.jpg`, // one key on warm wood
   plan: `${H}/plan-blank-page.jpg`, // a blank page and a pen
   step1: `${H}/step-1-phone.jpg`, // a phone beside a laptop
-  step2: `${H}/step-2-laptop-table.jpg`, // a laptop on a wooden table at home
-  step3: `${H}/step-3-dining-room.jpg`, // an empty dining room, teal booths, copper lamps
-  about: `${H}/niagara-falls.jpg`, // Niagara Falls with the tour boat
+  step2: `${H}/step-2-phone-on-paper.jpg`, // a phone on a rolled sheet of paper, on warm wood
+  step3: `${H}/step-3-open-sign.jpg`, // a wooden "open" sign in a shop window
+  about: `${H}/niagara-autumn.jpg`, // Niagara in autumn, no boat, no people
 }
 
 export default function Home() {
