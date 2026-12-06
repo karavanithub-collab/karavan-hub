@@ -2294,3 +2294,35 @@ button:focus-visible,
 @media (min-width: 901px) and (max-height: 660px) {
   .lw.is-home #fix .lw-fix-side { position: static; }
 }
+
+/* The logo in the menu and the footer (d67, 6 Dec; Nyah: "Yes, make it real"). The logo files carry their own empty margin
+   (about 15% above and below); the menu pill hides a few pixels of that margin so the pill keeps its height. Nothing of the
+   mark or the name is cut. Footer: the handwritten line shows only where the name is 32px tall (logo guide, rule 1), so
+   phones get the mark and name without it. The old .lw-wordmark-k and .lw-wordmark-name rules above are unused now. */
+/* Impeccable, 6 Dec (22/28; fixes 1, 4 and 5 applied here): the logo pill takes the Menu pill's height instead of a fixed
+   number, so the two can never differ; the room at the sides is the logo guide's clear space (the width of the K);
+   the pill's inset changes at the same width as the Menu pill's (900px). */
+.lw-wordmark.is-logo { align-self: stretch; height: auto; min-height: 46px; padding: 0 14px 0 8px; gap: 0; overflow: hidden; }
+/* The pill is solid behind the logo (logo guide: the logo sits on Cream or Card Paper, nothing touches it): the menu follows the
+   reader down the page, and through the old see-through pill the words of the page showed behind the mark. */
+.lw-wordmark.is-logo { background: #FFFCF7; backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* The picture is taller than the pill on purpose (its file has empty margin above and below). The negative margin takes that
+   empty margin out of the height sum, so the pill stretches to the Menu pill and no further. */
+.lw-wordmark.is-logo img { display: block; height: 60px; width: auto; flex: 0 0 auto; margin: -8px 0; }
+@media (max-width: 900px) { .lw-wordmark.is-logo { margin-left: 8px; padding: 0 12px 0 10px; } }
+@media (max-width: 760px) { .lw-wordmark.is-logo img { height: 54px; margin: -6px 0; } }
+@media (max-width: 600px) { .lw-wordmark.is-logo { padding: 0 10px; } .lw-wordmark.is-logo img { height: 50px; margin: -4px 0; } }
+/* Footer. The pull to the left cancels the file's own empty margin (33.5 of 283 = 0.1184 of the height), tied to the height
+   so the logo's visible edge stays on the text column if the height ever changes. */
+.lw-footer-logo { --logo-h: 133px; flex-basis: 100%; margin: 0 0 2px calc(var(--logo-h) * -0.1184); }
+.lw-footer-logo img { display: block; height: var(--logo-h); width: auto; max-width: 100%; }
+.lw-footer-logo .is-plain { display: none; }
+.lw .lw-footer a.lw-footer-logo { display: block; padding: 0; }
+@media (max-width: 600px) {
+  .lw-footer-logo { --logo-h: 84px; }
+  .lw-footer-logo .is-line { display: none; }
+  .lw-footer-logo .is-plain { display: block; }
+}
+/* The Menu pill takes the logo pill's finish (Nyah, 6 Dec: "Yes, match them"; Impeccable fix 2): solid, no blur, so the menu
+   is one finish and page words no longer show through behind the links (d66). */
+.lw-nav:has(.lw-wordmark.is-logo) .lw-menu { background: #FFFCF7; backdrop-filter: none; -webkit-backdrop-filter: none; }

@@ -13,12 +13,17 @@ const links: [string, string][] = [
   [ROUTES.about, 'About'],
 ]
 
+// The logo (d67, 6 Dec 2026; Nyah: "Yes, make it real"): the new logo in the menu and the footer, on every page. The files are
+// copies of design/logo-2026-12/final/svg/, untouched (protocols/logo-guide.md: menu = mark + name, no line; footer = A, the
+// handwritten line, only where the name is 32px tall or more, so phones get mark + name). Never redraw or retype it here.
+// The K tile and typed name it replaces: website-current/2026-12-06_before-new-logo-in-menu/ and commit 900dc7a.
+
 export function SiteNav() {
   return (
     <nav className="lw-nav" aria-label="Main">
-      <Link href={HOME} className="lw-wordmark" aria-label="Karavan IT Hub, home">
-        <span className="lw-wordmark-k" aria-hidden="true">K</span>
-        <span className="lw-wordmark-name" aria-hidden="true">Karavan <i>IT Hub</i></span>
+      <Link href={HOME} className="lw-wordmark is-logo" aria-label="Karavan IT Hub, home">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/logo/karavan-logo-on-light.svg" alt="" width={955} height={283} />
       </Link>
       <div className="lw-menu">
         {links.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
@@ -40,6 +45,12 @@ export function SiteNav() {
 export function SiteFooter() {
   return (
     <footer className="lw-footer">
+      <Link href={HOME} className="lw-footer-logo" aria-label="Karavan IT Hub, home">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="is-line" src="/images/logo/karavan-logo-tagline-handwritten-on-light.svg" alt="" width={973} height={283} loading="lazy" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="is-plain" src="/images/logo/karavan-logo-on-light.svg" alt="" width={955} height={283} loading="lazy" />
+      </Link>
       <p className="lw-footer-about"><strong>{OFFER_LINE}</strong><br />{AREA_LINE}</p>
       <div>© 2026 Karavan IT Hub · Pelham, Ontario · Canadian-owned</div>
       <div>
