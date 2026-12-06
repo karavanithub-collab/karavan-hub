@@ -2317,7 +2317,9 @@ button:focus-visible,
 .lw-footer-logo { --logo-h: 133px; flex-basis: 100%; margin: 0 0 2px calc(var(--logo-h) * -0.1184); }
 .lw-footer-logo img { display: block; height: var(--logo-h); width: auto; max-width: 100%; }
 .lw-footer-logo .is-plain { display: none; }
-.lw .lw-footer a.lw-footer-logo { display: block; padding: 0; }
+/* The link is the logo itself, not the whole footer row (Impeccable re-score, 6 Dec: the row was a live link home right under
+   the form). The line under it (.lw-footer-about) takes a full row, so nothing moves up beside the logo. */
+.lw .lw-footer a.lw-footer-logo { display: block; padding: 0; flex: 0 1 auto; min-width: 0; margin-right: auto; }
 @media (max-width: 600px) {
   .lw-footer-logo { --logo-h: 84px; }
   .lw-footer-logo .is-line { display: none; }
@@ -2325,4 +2327,4 @@ button:focus-visible,
 }
 /* The Menu pill takes the logo pill's finish (Nyah, 6 Dec: "Yes, match them"; Impeccable fix 2): solid, no blur, so the menu
    is one finish and page words no longer show through behind the links (d66). */
-.lw-nav:has(.lw-wordmark.is-logo) .lw-menu { background: #FFFCF7; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.lw-nav .lw-wordmark.is-logo + .lw-menu { background: #FFFCF7; backdrop-filter: none; -webkit-backdrop-filter: none; }
