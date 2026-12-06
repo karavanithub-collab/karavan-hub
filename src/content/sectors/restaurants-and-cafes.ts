@@ -27,6 +27,13 @@ export const restaurantsAndCafes: Sector = {
       'Your own ordering page, linked everywhere he already looks, and a text back with the menu link when the phone rings out at rush.',
     ],
   },
+  // TRY, 6 Dec (w24, waiting for Nyah's yes): a café table by a sunny window, free on Unsplash, no people
+  // (https://unsplash.com/photos/a-room-with-a-table-chairs-and-a-window-hVV-xFbOtRA). Dev server only until it is saved into public/.
+  // The caption is Arthur's draft.
+  photo: {
+    src: 'https://images.unsplash.com/photo-1732472613570-8618d77339dd?w=900&h=900&fit=crop&q=80',
+    caption: 'ordered straight from you',
+  },
   week: {
     h2: 'Online Ordering and Missed-Call Texts for Restaurants',
     intro: '',

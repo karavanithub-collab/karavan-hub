@@ -18,6 +18,10 @@ export type Sector = {
   hero: 'A' | 'B'
   heroA: SectorHero
   heroB: SectorHero
+  // The page's one photo (w24, 6 Dec): a snapshot in the paper frame beside the top words. src is a file in public/ (starts with '/').
+  // An outside address (Unsplash) shows in the dev server only, never on a built site: a photo is saved into public/ with Nyah's yes first.
+  // caption: the handwritten line in the frame (the result, never a price). pos: which part of the photo the square keeps.
+  photo?: { src: string; caption: string; pos?: string }
   week: { h2: string; intro: string; said: string[]; close: string }
   setup: { h2: string; rows: SectorRow[]; promise: string[]; after: string; aside: string }
   freeCall: { h2: string; paras: string[] }

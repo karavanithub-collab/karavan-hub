@@ -40,11 +40,15 @@ const H = '/images/home'
 // edge to edge (Impeccable, 6 Dec: 20/28 before, 22 with this photo, fixes applied after). The desk photo it replaces is in commit 5e31336.
 const HERO = { photo: `${H}/hero-sunlit-desk-1744051515057.jpg`, photoLayout: 'half' as const, words: 'easier' as const }
 const photos: Photos = {
-  'websites-and-branding': `${H}/websites-laptop.jpg`, // a laptop showing a website, a mug beside it
-  automation: `${H}/automation-desk-from-above.jpg`, // laptop, phone and notebook from above
-  'custom-software': `${H}/custom-software-quiet-room.jpg`, // a quiet room in warm light
-  'security-check': `${H}/security-key.jpg`, // one key on warm wood
-  plan: `${H}/plan-blank-page.jpg`, // a blank page and a pen
+  // What We Fix (d65, 6 Dec; Nyah: "Yes, make it real"): the five service pictures she loved on the Google profile, a warm photo
+  // with our own example on the screen or page. Cut from the finished pictures in google-profile/service-creatives-2026-12-05/round-2/
+  // (recipe and photo sources in its README.md); free Unsplash photos, no faces (hands are fine, d59), no real business on a screen.
+  // The five plain photos they replace are in commit 25a163e.
+  'websites-and-branding': `${H}/fix-websites-example-site.jpg`, // a laptop on a sunlit desk showing the plumbing example site
+  automation: `${H}/fix-automation-text-back.jpg`, // a phone on a teal notebook showing a missed-call text back
+  'custom-software': `${H}/fix-custom-software-dashboard.jpg`, // hands on a tablet showing "This Month at a Glance"
+  'security-check': `${H}/fix-security-check-phone.jpg`, // a phone on a stand showing "Who Can Get Into Your Accounts"
+  plan: `${H}/fix-plan-one-page.jpg`, // "Your One-Page Plan" on a page in the sun, a pen across it
   step1: `${H}/step-1-phone.jpg`, // a phone beside a laptop
   step2: `${H}/step-2-phone-on-paper.jpg`, // a phone on a rolled sheet of paper, on warm wood
   step3: `${H}/step-3-open-sign.jpg`, // a wooden "open" sign in a shop window

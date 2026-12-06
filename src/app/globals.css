@@ -2236,3 +2236,61 @@ button:focus-visible,
 /* 3. The two small lines under the button break evenly, so neither ends with two words alone. */
 .lw.is-home .lw-hero.is-easier .lw-hero-cta .lw-mono,
 .lw.is-home .lw-hero.is-easier .lw-hero-cta .lw-p-serving { text-wrap: balance; }
+
+/* TRY, 6 Dec (w24, waiting for Nyah's yes): one photo on a "Who We Help" trade page. A snapshot in the paper frame
+   (the homepage's .lw-pola, square, warm tone, straight) beside the top words on computers; under the button on phones
+   and tablets, so the button stays on the first screen. */
+.lw.is-site .lw-p-hero-grid.has-pola { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; }
+.lw.is-site .lw-p-hero-pola { width: 100%; max-width: 380px; justify-self: end; padding: 14px 14px 16px; gap: 10px; }
+.lw.is-site .lw-p-hero-pola .lw-pola-cap { font-size: 26px; }
+@media (max-width: 900px) {
+  .lw.is-site .lw-p-hero-grid.has-pola { grid-template-columns: 1fr; }
+  .lw.is-site .lw-p-hero-pola { justify-self: start; max-width: 320px; padding: 12px 12px 14px; }
+  .lw.is-site .lw-p-hero-pola .lw-pola-cap { font-size: 23px; }
+}
+
+/* What We Fix, 6 Dec (d65; Nyah: "Yes, make it real"). Built as a preview the same day, then switched on.
+   (1) The second round of the five choices runs to two lines each, so on a short laptop screen (under 820px tall) the
+   list that follows the reader was taller than the screen and the fifth choice was cut off. There it sits a little tighter.
+   (2) Phones (Nyah: "on the phone ... everything is kind of together ... is there a way to create more separation?"):
+   more room between one service and the next, and the faint straight line becomes the same hand-drawn stroke that sits
+   under "What We Fix.", in soft lilac. Tablets and computers keep the straight line. */
+@media (min-width: 901px) and (max-height: 820px) {
+  .lw.is-home #fix .lw-fix-side { top: 86px; }
+  .lw.is-home #fix .lw-fix-side .lw-picker.is-first { margin-top: 20px; gap: 10px; }
+  .lw.is-home #fix .lw-fix-side .lw-picker-grid { gap: 7px; }
+  .lw.is-home #fix .lw-fix-side .lw-picker-item { padding: 9px 14px; }
+}
+@media (max-width: 600px) {
+  .lw.is-home #fix .lw-fix-row.is-v2.has-pola { position: relative; border-top: 0; padding: 52px 0 46px; }
+  .lw.is-home #fix .lw-fix-row.is-v2.has-pola::before {
+    content: ''; position: absolute; top: -6px; left: 0; right: 0; height: 12px; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C40 2 90 11 150 5 S262 8 298 3' fill='none' stroke='%23B7A5E3' stroke-width='2.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  }
+  .lw.is-home #fix .lw-fix-row.is-v2.has-pola:nth-of-type(even)::before { transform: scaleX(-1); }
+}
+/* What We Fix, 6 Dec (d65): the Impeccable fixes (22/28 before; report .impeccable/critique/2026-12-06T10-00-00Z__homepage-what-we-fix.md).
+   (a) The whole row opens the service page, picture included (the picture did nothing when tapped).
+   (b) Captions break evenly, so no word sits alone on a second line. (c) The row number sits on the title's first line.
+   (d) Phones 360px and wider get the drawn marker stroke under the service name, as on computers (it was a flat bar).
+   (e) Tablets: the five choices sit two across, the last one full width. (f) Phones: slightly tighter choice boxes.
+   (g) Very short screens (660px and under): the left list stops following, so nothing can be cut off. */
+.lw.is-home #fix .lw-fix-row.is-v2.has-pola { position: relative; }
+.lw.is-home #fix .lw-fix-link::after { content: ''; position: absolute; inset: 0; }
+.lw.is-home #fix .lw-fix-row:hover .lw-fix-link { text-decoration-color: var(--pop-text-on-cream); }
+.lw.is-home #fix .lw-pola-cap { text-wrap: balance; }
+.lw.is-home #fix .lw-fix-title { align-items: baseline; }
+@media (min-width: 360px) and (max-width: 600px) {
+  .lw.is-home #fix .lw-fix-svc-name { display: inline-block; background: none; padding: 0; margin-left: 0; line-height: 28px; border-radius: 0; }
+  .lw.is-home #fix .lw-fix-svc-name::before { display: block; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .lw.is-home #fix .lw-fix-side .lw-picker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lw.is-home #fix .lw-fix-side .lw-picker-item:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .lw.is-home #fix .lw-fix-side .lw-picker-item { padding: 12px 16px; }
+}
+@media (min-width: 901px) and (max-height: 660px) {
+  .lw.is-home #fix .lw-fix-side { position: static; }
+}

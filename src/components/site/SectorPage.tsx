@@ -12,12 +12,15 @@ import { CallTap } from './CallTap'
 export function SectorPage({ sector }: { sector: Sector }) {
   const hero = sector.hero === 'B' ? sector.heroB : sector.heroA
   const { week, setup, freeCall, who, cost, faq } = sector
+  // The page's photo (w24): shown when it is a saved file. An outside address is a try and shows in the dev server only.
+  const photo = sector.photo && (sector.photo.src.startsWith('/') || process.env.NODE_ENV !== 'production') ? sector.photo : undefined
 
   return (
     <SiteShell>
       <section id="top" className="lw-section is-teal lw-p-hero">
         <div className="lw-hero-bg" aria-hidden="true" />
         <div className="lw-hero-sheen" aria-hidden="true" />
+        <div className={photo ? 'lw-p-hero-grid has-pola' : undefined} style={photo ? undefined : { display: 'contents' }}>
         <div className="lw-p-hero-in">
           <nav className="lw-mono lw-p-crumb" aria-label="Breadcrumb">
             <Link href={ROUTES.whoWeHelp}>Who We Help</Link> <span aria-hidden="true">/</span>{' '}
@@ -30,6 +33,16 @@ export function SectorPage({ sector }: { sector: Sector }) {
             <span className="lw-mono lw-promise">{PROMISE}</span>
             <span className="lw-p-serving">{SERVING_LINE}</span>
           </div>
+        </div>
+        {photo && (
+          <figure className="lw-pola lw-p-hero-pola">
+            {/* Square, like every snapshot (d51). The caption says what it is, so screen readers skip the picture. */}
+            <div className="lw-pola-img" style={{ aspectRatio: '1 / 1' }}>
+              <img src={photo.src} alt="" style={photo.pos ? { objectPosition: photo.pos } : undefined} />
+            </div>
+            <figcaption className="lw-hand lw-pola-cap">{photo.caption}</figcaption>
+          </figure>
+        )}
         </div>
       </section>
 

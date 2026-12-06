@@ -194,7 +194,7 @@ const fromPrice = (slug: string) => services.find((s) => s.slug === slug)?.tiers
 
 const fixCaps: Record<string, string> = {
   'websites-and-branding': 'a site that books the job',
-  automation: 'the three apps that never talked',
+  automation: 'the call you missed, texted back',
   'custom-software': 'Tuesday 8 am, one look',
   'security-check': 'who still has a key?', // Arthur's draft, not yet read by Nyah
 }
@@ -227,11 +227,17 @@ const fixes: { n: string; title: string; line: string; meta: string; name: strin
   },
 ]
 
+// The five choices (d65, 6 Dec; Nyah: "Yes, make it real"). Each is the owner's own sentence at the moment they would hire
+// that one service, in the same order as the five rows, each going to its own row's page; the last goes to the call form.
+// Her brief: go deeper than "our spreadsheet broke", name apps that do not connect and the age of AI. Arthur's words.
+// The four choices they replace ("My phone rings when I can't answer it" and the rest) are in commit 25a163e.
+// Why each line: website-copy/2026-12-06_what-we-fix-section-draft.md (in the project folder).
 const picker = [
-  { q: 'My phone rings when I can’t answer it', to: servicePath('automation') },
-  { q: 'I retype the same thing into three places', to: servicePath('automation') },
-  { q: 'My website doesn’t bring anyone in', to: servicePath('websites-and-branding') },
-  { q: 'I don’t know what’s worth automating', to: '#call' },
+  { q: 'People look us up, then call someone else', to: servicePath('websites-and-branding') },
+  { q: 'Our apps don’t talk to each other, so I type it all twice', to: servicePath('automation') },
+  { q: 'I can’t see how the month is going without asking around', to: servicePath('custom-software') },
+  { q: 'Someone who left can probably still get into our email', to: servicePath('security-check') },
+  { q: 'Everyone says use AI. I don’t know where it would help us', to: '#call' },
 ]
 
 export function FixHome({ pictures = 'painted', photos = {} }: { pictures?: Pictures; photos?: Photos }) {
@@ -244,7 +250,7 @@ export function FixHome({ pictures = 'painted', photos = {} }: { pictures?: Pict
           <div className="lw-hand" style={{ fontSize: 28, color: 'var(--pop-text-on-cream)', transform: 'rotate(-3deg)', marginTop: 14, display: 'inline-block' }}>the slow stuff →</div>
           {/* 26 Nov (Nyah): the owner's problems come first, as the way in; the rows follow. */}
           <div className="lw-picker is-first">
-            <div className="lw-display" style={{ fontSize: 24, fontWeight: 400 }}>Pick the Job That Eats Your Week</div>
+            <div className="lw-display" style={{ fontSize: 24, fontWeight: 400 }}>Which One Sounds Like Your Week?</div>
             <div className="lw-picker-grid">
               {picker.map((p) => <Link key={p.q} href={p.to} className="lw-picker-item">{p.q}</Link>)}
             </div>
