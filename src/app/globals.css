@@ -2152,20 +2152,6 @@ button:focus-visible,
   .lw-hm-ui li i { display: none; }
   .lw-hm-cap { font-size: 2.6cqw; top: 75.4%; }
 }
-@media (max-width: 600px) {
-  .lw.is-home .lw-hero.is-easier { padding-top: 0; }
-  .lw.is-home .lw-hero.is-easier .lw-hero-pola { order: 0; margin: 0 -24px 0; }
-  .lw.is-home .lw-hero.is-easier .lw-hero-pola .lw-pola-img { aspect-ratio: auto; height: 66cqw; height: 66vw; border-radius: 0; }
-  /* Frame the monitor with the sunlit wall above it: the screen is about two thirds of the width, its centre at 62% of the band. */
-  .lw.is-home .lw-hero.is-easier .lw-hero-stage { width: 142cqw; left: -23.4cqw; bottom: auto; top: calc(41cqw - 134.2cqw); }
-  .lw-hm-ui { font-size: 2.3cqw; top: 60.2%; }
-  .lw-hm-ui-head span, .lw-hm-ui li:nth-child(3) { display: none; }
-  .lw-hm-ui-head { margin-bottom: .5em; }
-  .lw-hm-cap { font-size: 3.3cqw; top: 74.8%; }
-  .lw.is-home .lw-hero.is-easier .lw-hero-h1 { margin-top: 20px; font-size: 38px; }
-  .lw.is-home .lw-hero.is-easier .lw-hero-lead { margin-top: 12px; }
-  .lw.is-home .lw-hero.is-easier .lw-hero-cta.is-under { margin-top: 18px; }
-}
 /* Round 8 (Impeccable 22/28, Nyah: "Yes, all three"; and the sunlight is the mood): phones show more of the sunlit wall above a
    slightly smaller monitor, paid for with smaller type; short phones get a shorter band so the button stays on the first screen;
    between 901 and 1150px the photo shifts so the whole monitor shows. The small screen labels are a little clearer. */
@@ -2173,19 +2159,56 @@ button:focus-visible,
 @media (min-width: 901px) and (max-width: 1150px) {
   .lw.is-home .lw-hero.is-easier .lw-hero-stage { width: max(115cqh, 100cqw); left: calc(50cqw - max(115cqh, 100cqw) * .517); }
 }
+
+/* TRY, 6 Dec: photo B (sunlit desk by a balcony window, landscape 3:2) in the top. It fills its box, centred on the laptop and
+   the red lamp, with the sun patch on the wall kept. Keyed to the photo so the live desk photo is untouched. */
+.lw.is-home .lw-hero .lw-hero-pola img[src*="1744051515057"] { top: 0; bottom: 0; height: 100%; object-fit: cover; object-position: 66% 50%; }
+@media (max-width: 900px) { .lw.is-home .lw-hero .lw-hero-pola img[src*="1744051515057"] { height: 100%; object-position: 62% 55%; } }
+/* The sticky notes are off the homepage (d61), also when the top photo carries no drawn screen. */
+.lw.is-home .lw-hero.is-easier .lw-note { display: none; }
+/* 6 Dec, phones, from the Impeccable read of the phone top (20/28; report karavan-hub/.impeccable/critique/2026-12-06T07-00-00Z__
+   homepage-hero-phone.md). Nyah: "breathing space", "too busy", "shouldnt the image come first?", "very cluttered".
+   Up to 600px wide: menu, 16px of teal, the photo edge to edge across the panel (3:2, no frame, no drawn screen), then 32px,
+   the headline (40px, the circle hanging into the margin so "Easier" lines up), 16px, the words (16/24), 28px, the button
+   (60px tall), then the team line and the serving line as quiet small print close under it. One rhythm, fewer boxes. */
 @media (max-width: 600px) {
-  .lw.is-home .lw-hero.is-easier .lw-hero-pola .lw-pola-img { height: 74vw; }
-  .lw.is-home .lw-hero.is-easier .lw-hero-stage { width: 130cqw; left: -17.2cqw; top: calc(50cqw - 122.9cqw); }
-  .lw-hm-ui { font-size: 2.5cqw; }
-  .lw-hm-cap { font-size: 3.5cqw; }
-  .lw.is-home .lw-hero.is-easier .lw-hero-h1 { font-size: 36px; }
-  .lw.is-home .lw-hero.is-easier .lw-hero-lead { font-size: 16px; line-height: 23px; }
+  .lw.is-home .lw-hero.is-easier { padding-top: 72px; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-marks { display: none; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-pola { order: -1; margin: 0 -24px; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-pola .lw-pola-img { height: auto; aspect-ratio: 3 / 2; border-radius: 0; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-pola img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-stage { position: absolute; inset: 0; width: 100%; height: 100%; left: 0; top: 0; aspect-ratio: auto; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-h1 { margin-top: 32px; font-size: 40px; line-height: 1.08; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-h1 .lw-circle { margin-left: -10px; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-lead { margin-top: 16px; font-size: 16px; line-height: 24px; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-cta.is-under { margin-top: 28px; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-cta .lw-btn { min-height: 60px; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-cta .lw-mono { margin-top: 10px; font-size: 14px; line-height: 20px; color: var(--on-teal-soft); }
+  .lw.is-home .lw-hero.is-easier .lw-hero-cta.is-under .lw-p-serving { margin-top: 6px; font-size: 13px; line-height: 19px; color: var(--on-teal-soft); }
 }
+@media (max-width: 600px) and (max-height: 760px) { .lw.is-home .lw-hero.is-easier .lw-hero-pola .lw-pola-img { aspect-ratio: 2 / 1; } }
 @media (max-width: 600px) and (max-height: 700px) {
-  .lw.is-home .lw-hero.is-easier .lw-hero-pola .lw-pola-img { height: 52vw; }
-  .lw.is-home .lw-hero.is-easier .lw-hero-stage { top: calc(36cqw - 122.9cqw); }
+  .lw.is-home .lw-hero.is-easier .lw-hero-pola .lw-pola-img { aspect-ratio: 5 / 2; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-h1 { font-size: 36px; margin-top: 26px; }
 }
-@media (max-width: 600px) and (max-height: 700px) {
-  .lw.is-home .lw-hero.is-easier .lw-hero-h1 { font-size: 34px; margin-top: 16px; }
-  .lw.is-home .lw-hero.is-easier .lw-hero-lead { font-size: 15px; line-height: 21px; }
+@media (max-width: 360px) { .lw.is-home .lw-hero.is-easier .lw-hero-h1 { font-size: 36px; } }
+/* 6 Dec, the Impeccable re-score with photo B (22/28; report .impeccable/critique/2026-12-06T08-00-00Z__homepage-hero-photo-b.md).
+   Fixes 1 and 3 to 6, each one tightens or removes (Nyah: "i dont want clutter"). Fix 7 (one button on tablets) waits for her yes. */
+/* 1. Small iPhones with Safari's bars showing: the button back on the first screen. */
+@media (max-width: 600px) and (max-height: 600px) {
+  .lw.is-home .lw-hero.is-easier { padding-top: 64px; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-pola .lw-pola-img { aspect-ratio: 3 / 1; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-h1 { font-size: 32px; margin-top: 18px; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-cta.is-under { margin-top: 18px; }
 }
+/* 3. The small print stays together: team line 10px under the button, serving line 6px under it, at every size. */
+.lw.is-home .lw-hero.is-easier .lw-hero-cta.is-under { gap: 0; }
+.lw.is-home .lw-hero.is-easier .lw-hero-cta .lw-mono { margin-top: 10px; }
+.lw.is-home .lw-hero.is-easier .lw-hero-cta.is-under .lw-p-serving { margin-top: 6px; }
+@media (min-width: 601px) { .lw.is-home .lw-hero.is-easier .lw-hero-cta.is-under .lw-p-serving { max-width: none; text-wrap: balance; } }
+/* 4. Computers: "Easier" lines up with the other lines; the circle hangs into the margin and clears the "r". */
+@media (min-width: 901px) { .lw.is-home .lw-hero.is-easier .lw-hero-h1 .lw-circle { padding: 0 18px; margin-left: -18px; } }
+/* 5. Phones: the logo pill and the Menu pill are the same height; the whole Menu pill is the tap target (every page). */
+@media (max-width: 480px) { .lw .lw-menu { padding: 0; } .lw .lw-menu-mobile summary { padding: 12px 16px; } }
+/* 6. Tablets: the button is a button, not a 696px lilac bar. */
+@media (min-width: 601px) and (max-width: 900px) { .lw.is-home .lw-hero-cta.is-under .lw-btn { display: inline-block; width: auto; min-width: 300px; } }

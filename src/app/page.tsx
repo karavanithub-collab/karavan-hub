@@ -34,7 +34,11 @@ const H = '/images/home'
 // circled (words="easier"), and in place of the two sticky notes a drawn example screen pinned to the monitor with the
 // lilac caption "An example" (marks). On phones the photo comes first. The top it replaces ("The Slow Part of Your Week,
 // Handled.") is in commit df124aa. Eight rounds and their Impeccable scores: website-copy/2026-12-05_homepage-personality-round.md.
-const HERO = { photo: `${H}/hero-desk.jpg`, photoLayout: 'half' as const, words: 'easier' as const, marks: true }
+// The photo (d62, 6 Dec; Nyah: "we need to show a sunlit room with a laptop", chose B, then "A, save photo"): a sunlit desk
+// by a balcony window, saved from Unsplash (photo-1744051515057, free; source in design/polaroid-preview-2026-12-04/photo-sources.md).
+// Plain, no drawn screen and no sticky notes; the CSS for it is keyed to the number in the file name. On phones it comes first,
+// edge to edge (Impeccable, 6 Dec: 20/28 before, 22 with this photo, fixes applied after). The desk photo it replaces is in commit 5e31336.
+const HERO = { photo: `${H}/hero-sunlit-desk-1744051515057.jpg`, photoLayout: 'half' as const, words: 'easier' as const }
 const photos: Photos = {
   'websites-and-branding': `${H}/websites-laptop.jpg`, // a laptop showing a website, a mug beside it
   automation: `${H}/automation-desk-from-above.jpg`, // laptop, phone and notebook from above

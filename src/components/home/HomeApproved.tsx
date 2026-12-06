@@ -113,8 +113,11 @@ export function HeroHome({ photo, photoRatio, photoStyle, photoLayout, words, ma
             <h1 className="lw-display lw-hero-h1">
               We Make Your Business <Circled>Easier</Circled> to Run.
             </h1>
-            {/* Sub-headline option 1 (Nyah's own words, tightened; service names take capitals, d45). No tick list (Impeccable, 5 Dec). */}
-            <p className="lw-hero-lead">We build Websites, Custom Software and AI Automation for small businesses. The calls you miss, the details you type twice, the numbers you can&apos;t find: we take that work off your week.</p>
+            {/* The line under the headline (d62, 6 Dec; Nyah: "A"): one moment of relief the owner can see, then the services as the how
+                (Ogilvy, Schwartz, Hewitt; service names take capitals, d45). It replaces "We build Websites, Custom Software and AI
+                Automation for small businesses. The calls you miss, the details you type twice, the numbers you can't find: we take that
+                work off your week." */}
+            <p className="lw-hero-lead">Close up with nothing left to type and no call left unanswered. We build the Websites, Custom Software and AI Automation that make that every day.</p>
           </>
         ) : (
           <>
