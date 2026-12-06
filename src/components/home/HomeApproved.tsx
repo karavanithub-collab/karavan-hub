@@ -116,8 +116,9 @@ export function HeroHome({ photo, photoRatio, photoStyle, photoLayout, words, ma
             {/* The line under the headline (d62, 6 Dec; Nyah: "A"): one moment of relief the owner can see, then the services as the how
                 (Ogilvy, Schwartz, Hewitt; service names take capitals, d45). It replaces "We build Websites, Custom Software and AI
                 Automation for small businesses. The calls you miss, the details you type twice, the numbers you can't find: we take that
-                work off your week." */}
-            <p className="lw-hero-lead">Close up with nothing left to type and no call left unanswered. We build the Websites, Custom Software and AI Automation that make that every day.</p>
+                work off your week." Second sentence changed 6 Dec (Nyah: "C, built to do"; the old one, "...that make that every day.",
+                did not make sense to her). */}
+            <p className="lw-hero-lead">Close up with nothing left to type and no call left unanswered. That&rsquo;s what our Websites, Custom Software and AI Automation are built to do.</p>
           </>
         ) : (
           <>

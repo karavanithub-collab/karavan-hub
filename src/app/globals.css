@@ -2212,3 +2212,27 @@ button:focus-visible,
 @media (max-width: 480px) { .lw .lw-menu { padding: 0; } .lw .lw-menu-mobile summary { padding: 12px 16px; } }
 /* 6. Tablets: the button is a button, not a 696px lilac bar. */
 @media (min-width: 601px) and (max-width: 900px) { .lw.is-home .lw-hero-cta.is-under .lw-btn { display: inline-block; width: auto; min-width: 300px; } }
+
+/* 6 Dec, one button on tablets (Impeccable fix 7; Nyah: "Yes, one button"). Homepage only, 481 to 900px:
+   the menu's "Book a free call" moves into the Menu sheet, as on phones, so the hero button is the only one on
+   the first screen. Computers keep the nav button (it stays with the reader as they scroll). */
+@media (min-width: 481px) and (max-width: 900px) {
+  .lw.is-home .lw-menu > .lw-btn.is-small { display: none; }
+  .lw.is-home .lw-menu .lw-menu-sheet .lw-sheet-cta { display: block; margin-top: 8px; text-align: center; }
+}
+
+/* 6 Dec, three small fixes from the Impeccable re-score (24/28; Nyah: "Yes, apply 3"). Words, photo and button untouched.
+   1. Short laptops (1280x800, 1366x768): the top panel ends above the foot of the screen, so the edge of the next
+      section shows that the page goes on. */
+@media (min-width: 901px) { .lw.is-home .lw-hero.is-easier { min-height: clamp(700px, calc(100svh - 60px), 820px); } }
+@media (min-width: 901px) and (max-height: 860px) { .lw.is-home .lw-hero.is-easier .lw-hero-copy { padding: 84px 0 40px; } }
+/* 2. Tablets: the headline is bigger, on two lines ("We Make Your Business / Easier to Run."), "Easier" lined up at the
+      left as on phones and computers; the photo band is a little shorter so the panel still fits the screen. */
+@media (min-width: 601px) and (max-width: 900px) {
+  .lw.is-home .lw-hero.is-easier .lw-hero-h1 { font-size: clamp(48px, 7.4vw, 64px); line-height: 1.08; max-width: 11em; text-wrap: wrap; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-h1 .lw-circle { margin-left: -10px; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-pola .lw-pola-img { aspect-ratio: 16 / 10; }
+}
+/* 3. The two small lines under the button break evenly, so neither ends with two words alone. */
+.lw.is-home .lw-hero.is-easier .lw-hero-cta .lw-mono,
+.lw.is-home .lw-hero.is-easier .lw-hero-cta .lw-p-serving { text-wrap: balance; }
