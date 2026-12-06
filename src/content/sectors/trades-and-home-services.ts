@@ -83,7 +83,7 @@ export const tradesAndHomeServices: Sector = {
     h2: 'Start With a Free Call',
     paras: [
       "Twenty minutes with our team, in the shoulder season if you're HVAC, in the snow if you're landscaping. You tell us what you're missing while you're on jobs. We tell you what we'd set up first, and the price.",
-      "You keep the one-page plan whether you go ahead or not. If it won't win you back a job a month, we'll say so before you pay anything.",
+      "If it won't win you back a job a month, we'll tell you.",
     ],
   },
   who: {

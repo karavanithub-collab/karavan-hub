@@ -69,10 +69,13 @@ export function ContactLinks() {
 // photoRatio and photoStyle shape and crop that photo (for example a square frame showing only the desk).
 // photoLayout 'half' (d50, 5 Dec; Nyah: "A, no frame") = the photo fills the right half of the panel, edge to edge, no frame.
 // Without it the hero is the tilted snapshot in the paper frame (the 5 Dec morning version).
-export function HeroHome({ photo, photoRatio, photoStyle, photoLayout }: { photo?: string; photoRatio?: string; photoStyle?: React.CSSProperties; photoLayout?: 'half' } = {}) {
+// words 'easier' + marks (5 Dec, night, a PROPOSAL on the /home-try preview only; Nyah: "we make your business easier to run ...
+// and then we highlight what easier" and "the sticky notes, they don't make any sense"): the headline she picked, three lines
+// that say what easier means, and lilac marker writing on the photo in place of the sticky notes. The live page passes neither.
+export function HeroHome({ photo, photoRatio, photoStyle, photoLayout, words, marks }: { photo?: string; photoRatio?: string; photoStyle?: React.CSSProperties; photoLayout?: 'half'; words?: 'easier'; marks?: boolean } = {}) {
   const big = photo && photoLayout
   return (
-    <section id="top" className={`lw-section is-teal lw-hero${photo ? ' has-photo' : ''}${big ? ` is-${photoLayout}` : ''}`}>
+    <section id="top" className={`lw-section is-teal lw-hero${photo ? ' has-photo' : ''}${big ? ` is-${photoLayout}` : ''}${words ? ` is-${words}` : ''}${marks ? ' has-marks' : ''}`}>
       <div className="lw-hero-bg" aria-hidden="true" />
       <div className="lw-hero-sheen" aria-hidden="true" />
 
@@ -88,23 +91,41 @@ export function HeroHome({ photo, photoRatio, photoStyle, photoLayout }: { photo
       </div>}
       {photo && (
         <figure className="lw-pola lw-hero-pola" aria-hidden="true">
-          <div className="lw-pola-img" style={!big && photoRatio ? { aspectRatio: photoRatio } : undefined}><img src={photo} alt="" style={big ? undefined : photoStyle} /></div>
+          <div className="lw-pola-img" style={!big && photoRatio ? { aspectRatio: photoRatio } : undefined}>
+            {marks ? (
+              /* Round 7: the photo and the drawn screen share one box with the photo's own shape, so the screen stays on the monitor at every width. */
+              <div className="lw-hero-stage"><img src={photo} alt="" /><HeroMarks /></div>
+            ) : <img src={photo} alt="" style={big ? undefined : photoStyle} />}
+          </div>
         </figure>
       )}
-      <div className="lw-note lw-note-a" aria-hidden="true" style={{ left: '55%', top: '30%', transform: 'rotate(-6deg)', background: 'var(--peach)', textDecoration: 'line-through', textDecorationThickness: 2 }}>
+      {!marks && <><div className="lw-note lw-note-a" aria-hidden="true" style={{ left: '55%', top: '30%', transform: 'rotate(-6deg)', background: 'var(--peach)', textDecoration: 'line-through', textDecorationThickness: 2 }}>
         typed in twice, again
       </div>
       <div className="lw-note lw-note-b" aria-hidden="true" style={{ right: '7%', top: '56%', transform: 'rotate(4deg)', background: 'var(--peach)' }}>
         we&apos;ll do the typing
-      </div>
+      </div></>}
 
       <div className="lw-hero-copy">
-        <h1 className="lw-display lw-hero-h1">
-          The Slow Part of Your Week, <Circled>Handled.</Circled>
-        </h1>
-        <p className="lw-hero-lead">
-          Karavan IT Hub builds websites, custom software and AI automation for small businesses. We take on the work that eats your week: the calls you miss, the details you type twice, the numbers you can&apos;t see in one place.
-        </p>
+        {words === 'easier' ? (
+          <>
+            {/* Arthur's drafts, 5 Dec: the headline is Nyah's line; the three lines and the last line wait for her read. */}
+            <h1 className="lw-display lw-hero-h1">
+              We Make Your Business <Circled>Easier</Circled> to Run.
+            </h1>
+            {/* Sub-headline option 1 (Nyah's own words, tightened; service names take capitals, d45). No tick list (Impeccable, 5 Dec). */}
+            <p className="lw-hero-lead">We build Websites, Custom Software and AI Automation for small businesses. The calls you miss, the details you type twice, the numbers you can&apos;t find: we take that work off your week.</p>
+          </>
+        ) : (
+          <>
+            <h1 className="lw-display lw-hero-h1">
+              The Slow Part of Your Week, <Circled>Handled.</Circled>
+            </h1>
+            <p className="lw-hero-lead">
+              Karavan IT Hub builds websites, custom software and AI automation for small businesses. We take on the work that eats your week: the calls you miss, the details you type twice, the numbers you can&apos;t see in one place.
+            </p>
+          </>
+        )}
         <div className="lw-hero-cta is-under">
           <a href={BOOK_HREF} className="lw-btn">{CTA}</a>
           <span className="lw-mono">{TEAM_PROMISE}</span>
@@ -112,6 +133,27 @@ export function HeroHome({ photo, photoRatio, photoStyle, photoLayout }: { photo
         </div>
       </div>
     </section>
+  )
+}
+
+// Lilac marker on the top photo (proposal): words on the dark screen, an arrow to the closed laptop. Positions are a share
+// of the photo box; the box shows the lower part of the photo at every width.
+function HeroMarks() {
+  return (
+    <div className="lw-hero-marks" aria-hidden="true">
+      {/* Round 5 (Nyah, 5 Dec: the screen repeated the words beside it; "it should show ... an example ... solving a pain point").
+          The monitor shows the morning after: what was handled while the owner was out. Printed, like a real screen; captioned
+          "An example" as on the service pages. Arthur's draft wording. */}
+      <div className="lw-hm-ui">
+        <p className="lw-hm-ui-head"><b>Monday, 8:00 am</b><span>While you were out</span></p>
+        <ul>
+          <li><span>Missed call<i>, 7:42 am</i></span><b>Texted back</b></li>
+          <li><span>New booking<i> from your website</i></span><b>In the calendar</b></li>
+          <li><span>Invoice for Friday&apos;s job</span><b>Sent</b></li>
+        </ul>
+      </div>
+      <span className="lw-hm-cap">An example</span>
+    </div>
   )
 }
 
@@ -136,7 +178,7 @@ export function StatementHome({ pick = 'A' }: { pick?: StatementPick }) {
       {/* It looks like something to tap, so it is: it opens the booking (or the form until Calendly is in). */}
       <a href={BOOK_HREF} className="lw-tag lw-tag-link">
         <span className="lw-hand" style={{ display: 'block', fontSize: 30, lineHeight: 1 }}>Free call</span>
-        <span className="lw-mono lw-muted" style={{ display: 'block', marginTop: 4 }}>20 minutes · no pitch</span>
+        <span className="lw-mono lw-muted" style={{ display: 'block', marginTop: 4 }}>20 minutes · on the phone</span>
       </a>
     </section>
   )

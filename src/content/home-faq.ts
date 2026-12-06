@@ -26,7 +26,7 @@ export const homeFaqs: { q: string; a: string }[] = [
   },
   {
     q: 'What happens on the free call?',
-    a: "It's 20 minutes, on the phone, with a person from our team. No pitch. You describe what eats your week, in your own words. Within three business days you get a one-page plan, yours to keep.",
+    a: "It's 20 minutes, on the phone, with a person from our team. You describe what eats your week, in your own words. Within three business days you get a one-page plan, yours to keep.",
   },
   {
     q: 'Do you work with US businesses?',

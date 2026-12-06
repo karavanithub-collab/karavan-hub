@@ -89,7 +89,7 @@ export const realEstate: Sector = {
     h2: 'Start With a Free Call',
     paras: [
       "Twenty minutes with our team. You tell us what the office is fighting this month: the buried texts, or the first of the month. We tell you what we'd set up first, and the price.",
-      "You keep the one-page plan whether you go ahead or not. If it won't save your office time, we'll say so before you pay anything.",
+      "If it won't save your office time, we'll tell you.",
     ],
   },
   who: {

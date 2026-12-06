@@ -85,7 +85,7 @@ export const restaurantsAndCafes: Sector = {
     h2: 'Start With a Free Call',
     paras: [
       "Twenty minutes with our team, between lunch and dinner. You tell us what the apps took last month, and what else eats the Monday. We tell you what we'd set up first, and the price.",
-      "You keep the one-page plan whether you go ahead or not. If the numbers say the apps are still worth it for you, we'll say so before you pay anything.",
+      "If the apps are still worth it for you, we'll tell you.",
       'Most owners tie it to a date they already have: patio season, or Ramadan. We build to that.',
     ],
   },

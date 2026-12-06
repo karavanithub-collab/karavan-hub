@@ -81,7 +81,7 @@ export const accountingAndTax: Sector = {
     h2: 'Start With a Free Call',
     paras: [
       "Twenty minutes with our team, between October and January. You tell us which part of last season you'd hand to someone else. We tell you what we'd set up first, and the price.",
-      "You keep the one-page plan whether you go ahead or not. If it won't give you hours back in March, we'll say so before you pay anything.",
+      "If it won't give you hours back in March, we'll tell you.",
       'Slips are due at the end of February, so a build has to start by December to be tested in January.',
     ],
   },

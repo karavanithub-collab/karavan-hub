@@ -2082,3 +2082,110 @@ button:focus-visible,
   .lw.is-home .lw-hero.is-half .lw-note-b { left: auto !important; right: 18px !important; top: auto !important; bottom: 22px; margin: 0; }
 }
 @media (min-width: 601px) and (max-width: 900px) { .lw.is-home .lw-hero.is-half .lw-hero-pola .lw-pola-img { aspect-ratio: 3 / 2; } .lw.is-home .lw-hero.is-half .lw-note-a { bottom: 19vw; } }
+
+/* ===== 5 Dec, night: "We Make Your Business Easier to Run", round 2 after the Impeccable critique (19/28). A PROPOSAL, used only
+   by the /home-try preview (is-easier, has-marks); the live homepage passes neither, so nothing here reaches it.
+   Flat teal (no glow), a bigger headline, no tick list, one handwritten promise in peach, one note on the photo,
+   and on phones: headline, words, photo, then the button. ===== */
+.lw.is-home .lw-hero.is-easier .lw-hero-bg { background: var(--teal-deep); }
+.lw.is-home .lw-hero.is-easier .lw-hero-sheen { display: none; }
+.lw.is-home .lw-hero.is-easier .lw-hero-h1 .lw-circle { margin-left: 10px; }
+.lw.is-home .lw-hero.is-easier .lw-hero-lead { font-size: 20px; line-height: 30px; max-width: 520px; color: var(--on-teal); }
+/* Round 4 (Nyah: "we're overselling"): the "won't save you time" promise is gone. Under the button: one line, then the serving
+   line with room above it and no rule. The screen shows the three pains crossed out. */
+.lw.is-home .lw-hero.is-easier .lw-hero-cta.is-under .lw-p-serving { border-top: 0; padding-top: 0; margin-top: 22px; font-size: 14px; }
+.lw-hm-screen s { display: block; position: relative; width: max-content; text-decoration: none; margin-bottom: .18em; }
+.lw-hm-screen s::after { content: ''; position: absolute; left: -6px; right: -8px; top: 60%; height: 2px; border-radius: 2px; background: currentColor; opacity: .85; transform: rotate(-2deg); }
+.lw-hm-screen s:nth-child(2)::after { transform: rotate(1.5deg); }
+.lw.is-home .lw-hero.is-easier .lw-hero-cta .lw-mono { background: none; padding: 0; color: var(--on-teal-soft); }
+.lw-hero-marks { position: absolute; inset: 0; z-index: 2; pointer-events: none; color: #D9CCF7; }
+.lw-hm { position: absolute; font-family: var(--font-hand-lw); font-weight: 600; line-height: 1.05; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.lw-hm-screen { left: 41%; top: 30%; font-size: clamp(26px, 2.6vw, 44px); transform: rotate(-3deg); }
+@media (min-width: 901px) {
+  .lw.is-home .lw-hero.is-easier { display: flex; align-items: center; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-copy { padding: 110px 0 70px; max-width: min(640px, 44%); }
+  .lw.is-home .lw-hero.is-easier .lw-hero-h1 { font-size: clamp(52px, 5.4vw, 92px); line-height: 1.02; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-pola::before { width: 36px; opacity: .6; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-cta.is-under { margin-top: 28px; }
+}
+@media (max-width: 900px) {
+  .lw.is-home .lw-hero.is-easier .lw-hero-copy { display: contents; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-h1, .lw.is-home .lw-hero.is-easier .lw-hero-lead, .lw.is-home .lw-hero.is-easier .lw-hero-limit, .lw.is-home .lw-hero.is-easier .lw-hero-cta { position: relative; z-index: 3; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-h1 { order: 1; margin-top: 80px; font-size: 40px; line-height: 1.05; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-lead { order: 2; font-size: 17px; line-height: 25px; margin-top: 16px; }
+  /* Round 3: the button comes straight after the words, the photo last, so the button is on the first screen. */
+  .lw.is-home .lw-hero.is-easier .lw-hero-cta.is-under { order: 3; margin-top: 22px; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-pola { order: 4; margin: 28px -24px 0; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-pola .lw-pola-img { aspect-ratio: 16 / 9; }
+  .lw.is-home .lw-hero.is-easier { padding-bottom: 32px; }
+  .lw-hm-screen { left: 36%; top: 12%; font-size: 17px; }
+}
+
+/* ===== 5 Dec, night, rounds 5 to 7 (preview only, /home-try). The monitor shows an example of the morning after.
+   Round 7 (Impeccable 22/28 fixes, Nyah: "Yes, all four"; and "the lighting ... I want that to be emphasized"):
+   - the photo and the drawn screen sit in one box with the photo's own shape (.lw-hero-stage, 1200 x 1680), placed the way
+     object-fit: cover would place it, so the screen is pinned to the monitor in photo coordinates at every width;
+   - the caption 'an example' is lilac handwriting on the screen (readable, and the human touch);
+   - a faint warm glare on the glass, from the same sun as the wall;
+   - phones: the photo comes first and frames the monitor with the sunlit wall above it (less zoom, sharper, the light kept);
+     a shorter band so the button sits higher. Monitor's screen in the photo: x 28.5% to 75%, y 58.5% to 76.5%. ===== */
+.lw.is-home .lw-hero.is-easier .lw-hero-pola .lw-pola-img { container-type: size; overflow: hidden; }
+.lw.is-home .lw-hero.is-easier .lw-hero-stage { position: absolute; bottom: 0; width: max(125cqh, 100cqw); left: calc((100cqw - max(125cqh, 100cqw)) * .5); aspect-ratio: 1200 / 1680; container-type: inline-size; }
+.lw.is-home .lw-hero.is-easier .lw-hero-stage img { position: absolute; inset: 0; left: 0; bottom: auto; width: 100%; height: 100%; object-fit: cover; transform: none; }
+.lw.is-home .lw-hero.is-easier .lw-hero-marks { position: absolute; inset: 0; transform: none; }
+.lw-hero-marks::before { content: ''; position: absolute; left: 28.5%; top: 58.5%; width: 46.5%; height: 18%; background: linear-gradient(118deg, rgba(255,196,130,.13) 0%, rgba(255,196,130,.04) 30%, rgba(255,196,130,0) 52%); }
+.lw-hm-ui { position: absolute; left: 31.5%; top: 60.6%; width: 40.5%; color: #EFE8DC; font-family: var(--font-body-lw); font-size: 1.4cqw; line-height: 1.35; }
+.lw-hm-ui-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 .8em; padding-bottom: .55em; border-bottom: 1px solid rgba(239,232,220,.22); }
+.lw-hm-ui-head b { font-family: var(--font-display-lw); font-weight: 400; font-size: 1.55em; letter-spacing: -.01em; }
+.lw-hm-ui-head span { font-family: var(--font-mono-lw); font-size: .78em; color: rgba(239,232,220,.66); }
+.lw-hm-ui ul { list-style: none; margin: 0; padding: 0; }
+.lw-hm-ui li { display: flex; justify-content: space-between; gap: 1em; padding: .5em 0; border-bottom: 1px solid rgba(239,232,220,.12); }
+.lw-hm-ui li i { font-style: normal; }
+.lw-hm-ui li span { color: rgba(239,232,220,.8); }
+.lw-hm-ui li b { font-weight: 600; color: #EFE8DC; white-space: nowrap; }
+.lw-hm-ui li b::before { content: '\2713\00a0'; }
+.lw-hm-cap { position: absolute; right: 27%; top: 72.4%; font-family: var(--font-hand-lw); font-weight: 600; font-size: 2cqw; line-height: 1; color: #D9CCF7; transform: rotate(-3deg); }
+@media (max-width: 900px) {
+  .lw.is-home .lw-hero.is-easier .lw-hero-pola .lw-pola-img { aspect-ratio: 4 / 3; height: auto; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-stage { width: max(142.9cqh, 100cqw); left: calc((100cqw - max(142.9cqh, 100cqw)) * .85); }
+  .lw-hm-ui { font-size: 1.75cqw; }
+  .lw-hm-ui li i { display: none; }
+  .lw-hm-cap { font-size: 2.6cqw; top: 75.4%; }
+}
+@media (max-width: 600px) {
+  .lw.is-home .lw-hero.is-easier { padding-top: 0; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-pola { order: 0; margin: 0 -24px 0; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-pola .lw-pola-img { aspect-ratio: auto; height: 66cqw; height: 66vw; border-radius: 0; }
+  /* Frame the monitor with the sunlit wall above it: the screen is about two thirds of the width, its centre at 62% of the band. */
+  .lw.is-home .lw-hero.is-easier .lw-hero-stage { width: 142cqw; left: -23.4cqw; bottom: auto; top: calc(41cqw - 134.2cqw); }
+  .lw-hm-ui { font-size: 2.3cqw; top: 60.2%; }
+  .lw-hm-ui-head span, .lw-hm-ui li:nth-child(3) { display: none; }
+  .lw-hm-ui-head { margin-bottom: .5em; }
+  .lw-hm-cap { font-size: 3.3cqw; top: 74.8%; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-h1 { margin-top: 20px; font-size: 38px; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-lead { margin-top: 12px; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-cta.is-under { margin-top: 18px; }
+}
+/* Round 8 (Impeccable 22/28, Nyah: "Yes, all three"; and the sunlight is the mood): phones show more of the sunlit wall above a
+   slightly smaller monitor, paid for with smaller type; short phones get a shorter band so the button stays on the first screen;
+   between 901 and 1150px the photo shifts so the whole monitor shows. The small screen labels are a little clearer. */
+.lw-hm-ui-head span { color: rgba(239,232,220,.8); font-size: .82em; }
+@media (min-width: 901px) and (max-width: 1150px) {
+  .lw.is-home .lw-hero.is-easier .lw-hero-stage { width: max(115cqh, 100cqw); left: calc(50cqw - max(115cqh, 100cqw) * .517); }
+}
+@media (max-width: 600px) {
+  .lw.is-home .lw-hero.is-easier .lw-hero-pola .lw-pola-img { height: 74vw; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-stage { width: 130cqw; left: -17.2cqw; top: calc(50cqw - 122.9cqw); }
+  .lw-hm-ui { font-size: 2.5cqw; }
+  .lw-hm-cap { font-size: 3.5cqw; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-h1 { font-size: 36px; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-lead { font-size: 16px; line-height: 23px; }
+}
+@media (max-width: 600px) and (max-height: 700px) {
+  .lw.is-home .lw-hero.is-easier .lw-hero-pola .lw-pola-img { height: 52vw; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-stage { top: calc(36cqw - 122.9cqw); }
+}
+@media (max-width: 600px) and (max-height: 700px) {
+  .lw.is-home .lw-hero.is-easier .lw-hero-h1 { font-size: 34px; margin-top: 16px; }
+  .lw.is-home .lw-hero.is-easier .lw-hero-lead { font-size: 15px; line-height: 21px; }
+}

@@ -147,7 +147,7 @@ export function CallTap({ heading, note, anyBusiness = false, keepPlan = false, 
             <button type="submit" className="lw-btn" disabled={state === 'sending'}>
               {state === 'sending' ? 'Sending…' : nyah ? (isEmail ? 'Ask Nyah to email me' : 'Ask Nyah to call me') : (isEmail ? 'Email me back' : 'Call me back')}
             </button>
-            <span className="lw-mono lw-promise">{isEmail ? `${nyah ? 'Nyah replies' : 'Our team replies'} by email within one business day. No pitch.` : nyah ? FOUNDER_PROMISE : TEAM_PROMISE}</span>
+            <span className="lw-mono lw-promise">{isEmail ? `${nyah ? 'Nyah replies' : 'Our team replies'} by email within one business day.` : nyah ? FOUNDER_PROMISE : TEAM_PROMISE}</span>
             {state === 'failed' && (
               <div className="lw-form-status lw-form-failed" role="alert">
                 That didn&apos;t send, and it&apos;s our fault, not yours. {hasContact ? <>Please call or email {nyah ? 'Nyah' : 'us'} directly: <ContactLinks /></> : 'Please try again in a minute.'}

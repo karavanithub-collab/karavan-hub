@@ -135,7 +135,7 @@ export function SectorPage({ sector }: { sector: Sector }) {
         </div>
       </section>
 
-      <CallTap heading={sector.call.h2} keepPlan />
+      <CallTap heading={sector.call.h2} /* keepPlan off, d57: the line under the button now says it */ />
     </SiteShell>
   )
 }

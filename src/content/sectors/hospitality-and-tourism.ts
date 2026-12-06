@@ -84,7 +84,7 @@ export const hospitalityAndTourism: Sector = {
     h2: 'Start With a Free Call',
     paras: [
       "Twenty minutes with our team, between November and March. You tell us what last season cost you that it shouldn't have: the fees, the double booking, the evenings answering the same questions. We tell you what we'd set up first, and the price.",
-      "You keep the one-page plan whether you go ahead or not. If your own page won't earn its keep, we'll say so before you pay anything.",
+      "If your own page won't earn its keep, we'll tell you.",
     ],
   },
   who: {

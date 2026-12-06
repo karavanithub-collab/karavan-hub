@@ -78,7 +78,7 @@ export const clinicsAndCare: Sector = {
     h2: 'Start With a Free Call',
     paras: [
       "Twenty minutes with our team. You tell us what the desk is fighting this month. We tell you what we'd set up first, and the price.",
-      "You keep the one-page plan whether you go ahead or not. If it won't save your desk time, we'll say so before you pay anything.",
+      "If it won't save your desk time, we'll tell you.",
     ],
   },
   who: {

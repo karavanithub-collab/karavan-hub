@@ -37,3 +37,4 @@ next-env.d.ts
 # checked live in /public/images/home/. The /polaroids preview page was deleted on 5 Dec; its line stays in case it returns.
 /public/preview-photos/
 /src/app/polaroids/
+

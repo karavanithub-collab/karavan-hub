@@ -46,7 +46,7 @@ export const HEWAD_WORK = {
 // What we do and where, said once and shown in the footer of every page (Nyah, 27 Nov: AI named plainly; never Niagara-only; US businesses welcome).
 // Under every button on the inner pages (Nyah, 28 Nov, d46): the site speaks as "our team"; her name stays on the About page only.
 // Arthur's draft wording: plans/2026-11-27_copy-round-list.md.
-export const TEAM_PROMISE = '20 minutes. No pitch. A person from our team joins.'
+export const TEAM_PROMISE = 'A 20-minute call with our team. You keep the one-page plan, whether you hire us or not.' // d57, Nyah 6 Dec: Line B (was '20 minutes. No pitch. A person from our team joins.')
 
 // "Who You'll Deal With" on the four service pages (28 Nov): the same team lines the trade pages carry, plus a link to About.
 export const TEAM_BLOCK = {

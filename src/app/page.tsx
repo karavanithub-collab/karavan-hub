@@ -30,7 +30,11 @@ const H = '/images/home'
 // The hero (d50, 5 Dec; Nyah: "A, no frame"): the desk photo she picked on 4 Dec fills the right half of the teal panel,
 // edge to edge, with no frame. The styles cut it to its lower part, so the framed photo of two people on the wall above
 // the desk never shows. The tilted snapshot it replaces is in commit c47f4bd.
-const HERO = { photo: `${H}/hero-desk.jpg`, photoLayout: 'half' as const }
+// The new top (d61, 6 Dec; Nyah: "Yes, put it live"): her headline "We Make Your Business Easier to Run." with "Easier"
+// circled (words="easier"), and in place of the two sticky notes a drawn example screen pinned to the monitor with the
+// lilac caption "An example" (marks). On phones the photo comes first. The top it replaces ("The Slow Part of Your Week,
+// Handled.") is in commit df124aa. Eight rounds and their Impeccable scores: website-copy/2026-12-05_homepage-personality-round.md.
+const HERO = { photo: `${H}/hero-desk.jpg`, photoLayout: 'half' as const, words: 'easier' as const, marks: true }
 const photos: Photos = {
   'websites-and-branding': `${H}/websites-laptop.jpg`, // a laptop showing a website, a mug beside it
   automation: `${H}/automation-desk-from-above.jpg`, // laptop, phone and notebook from above
