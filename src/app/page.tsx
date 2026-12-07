@@ -49,9 +49,14 @@ const photos: Photos = {
   'custom-software': `${H}/fix-custom-software-dashboard.jpg`, // hands on a tablet showing "This Month at a Glance"
   'security-check': `${H}/fix-security-check-phone.jpg`, // a phone on a stand showing "Who Can Get Into Your Accounts"
   plan: `${H}/fix-plan-one-page.jpg`, // "Your One-Page Plan" on a page in the sun, a pen across it
-  step1: `${H}/step-1-phone.jpg`, // a phone beside a laptop
-  step2: `${H}/step-2-phone-on-paper.jpg`, // a phone on a rolled sheet of paper, on warm wood
-  step3: `${H}/step-3-open-sign.jpg`, // a wooden "open" sign in a shop window
+  // How It Goes (d71 words and button; photos d72, 7 Dec; Nyah: "we need better pictures.. search unsplash... it needs to go with
+  // our brand and feel real", then "Your picks 1C 2C 3A"): three plain, real, free Unsplash photos, a hand doing the thing in each,
+  // no faces (d59), nothing drawn on a screen. Sources: design/homepage-how-it-goes-2026-12-06/round-2-real-photos-2026-12-07/candidates.md.
+  // The three made pictures they replace (our example drawn on a phone, a page and a laptop) were never pushed; they are kept in
+  // design/homepage-how-it-goes-2026-12-06/pictures-in-your-hands/.
+  step1: `${H}/step-1-hands-on-phone.jpg`, // two hands on a phone at a table, a laptop and a coffee beside them
+  step2: `${H}/step-2-hands-writing-notebook.jpg`, // two hands and a pen over an open notebook in the sun
+  step3: `${H}/step-3-hands-typing-by-window.jpg`, // hands typing on a laptop by a window, a mustard sweater
   about: `${H}/niagara-falls.jpg`, // Niagara Falls with the tour boat. Nyah, 5 Dec: "that picture ... was perfect". Leave it.
 }
 

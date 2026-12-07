@@ -25,15 +25,16 @@ type Scene = Parameters<typeof Painting>[0]['scene']
 export type Pictures = 'painted' | 'polaroid'
 // Photos for the polaroid frames, by place: a service's slug, 'plan', 'step1' to 'step3', 'about'. A place with no photo keeps its painting.
 export type Photos = Partial<Record<string, string>>
-export function Art({ scene, caption, ratio = '4 / 3', polaroid = false, tilt = -2, src, pos, asShot = false }: { scene: Scene; caption?: string; ratio?: string; polaroid?: boolean; tilt?: number; src?: string; pos?: string; asShot?: boolean }) {
+export function Art({ scene, caption, ratio = '4 / 3', polaroid = false, tilt = -2, src, pos, asShot = false, alt = '' }: { scene: Scene; caption?: string; ratio?: string; polaroid?: boolean; tilt?: number; src?: string; pos?: string; asShot?: boolean; alt?: string }) {
   if (polaroid) {
     return (
       <figure className="lw-pola" style={{ transform: `rotate(${tilt}deg)` }}>
         {/* The picture system (5 Dec): every snapshot photo is square, whatever shape the file is.
             asShot is the one exception, the large Niagara picture in the price section, which keeps its own shape and colour. */}
         <div className={`lw-pola-img${asShot ? ' is-as-shot' : ''}`} style={{ aspectRatio: asShot ? ratio : '1 / 1' }}>
-          {/* The caption under the frame says what the picture is, so the picture itself is skipped by screen readers. */}
-          {src ? <img src={src} alt="" loading="lazy" style={pos ? { objectPosition: pos } : undefined} /> : <Painting scene={scene} />}
+          {/* Where the caption under the frame says what the picture is, the picture itself is skipped by screen readers (alt stays empty).
+              In How It Goes the caption is the owner's question, so those three pictures carry a plain description (Impeccable, 7 Dec, fix 5). */}
+          {src ? <img src={src} alt={alt} loading="lazy" style={pos ? { objectPosition: pos } : undefined} /> : <Painting scene={scene} />}
         </div>
         {caption && <figcaption className="lw-hand lw-pola-cap">{caption}</figcaption>}
       </figure>
@@ -285,13 +286,17 @@ export function FixHome({ pictures = 'painted', photos = {} }: { pictures?: Pict
   )
 }
 
-// 5. How it goes. Words only (no stock photos). Step 2's "progress every week" and step 3's sign-off are the promises the service pages make.
-// scene, cap and tilt are only used by the polaroid look. "week two, first look" is the approved caption;
-// the other two are Arthur's drafts (the approved ones hinted at meeting in person, which the site no longer does).
-const steps: { n: string; title: string; line: string; scene: Scene; cap: string; tilt: number }[] = [
-  { n: '1', title: 'Tell Us the Slow Part', line: 'A free 20-minute call, on the phone. You describe what eats your week, in your own words.', scene: 'morning', cap: 'the call, 20 minutes', tilt: 0 },
-  { n: '2', title: 'We Build It', line: 'You get a one-page plan and the price in writing first. Then our engineers build it, and you see progress every week.', scene: 'midday', cap: 'week two, first look', tilt: 0 },
-  { n: '3', title: 'Check It, Make It Yours', line: 'You review it, we adjust it, and we show your team how to use it. Nothing goes live until you sign off.', scene: 'evening', cap: 'sign-off day', tilt: 0 },
+// 5. How it goes (d70 words, d71 made real, 7 Dec 2026; Nyah: "Yes, keep these", then "Yes, make it real"). Her words:
+// "i want to implement monadical strategy here... also cohere... building trust by anticipating the customers worries".
+// So each card opens with the worry an owner has before booking, in the handwriting under the picture (as "who still has
+// a key?" does in What We Fix), and the title and line answer it with facts the site already keeps. The plan is its own
+// step and the owner's decision is in its title; one button closes the section. Why, and the sources:
+// website-copy/2026-12-07_how-it-goes-what-it-should-hold.md (in the project folder). The words these replace are in commit d036f2e.
+// scene and tilt are only used by the polaroid look (scene is the painting shown when a step has no photo).
+const steps: { n: string; title: string; line: string; scene: Scene; cap: string; tilt: number; alt: string }[] = [
+  { n: '1', title: 'Tell Us the Slow Part', line: 'A free 20-minute call with our team, on the phone. You tell us what eats your week. We ask how the work moves, from a customer’s first call to the paid invoice.', scene: 'morning', cap: 'what am I signing up for?', tilt: 0, alt: 'Two hands holding a phone at a table, with a laptop and a coffee beside them.' },
+  { n: '2', title: 'Read the Plan, Then Decide', line: 'Within three business days you get a one‑page plan, with the price in writing. It’s yours to keep, whether you hire us or not.', scene: 'midday', cap: 'what will it cost me?', tilt: 0, alt: 'Two hands holding a pen over an open notebook, in the sun.' },
+  { n: '3', title: 'We Build It, You Sign Off', line: 'If you say yes, our engineers build it, and you see progress every week. We show your team how to use it, and nothing goes live until you sign off.', scene: 'evening', cap: 'what if it’s not right?', tilt: 0, alt: 'Hands typing on a laptop at a wooden desk by a window.' },
 ]
 
 export function StepsHome({ pictures = 'painted', photos = {} }: { pictures?: Pictures; photos?: Photos }) {
@@ -302,14 +307,17 @@ export function StepsHome({ pictures = 'painted', photos = {} }: { pictures?: Pi
         <div className="lw-steps">
           {steps.map((s) => (
             <div key={s.n} className="lw-step">
-              {pictures === 'polaroid' && <Art scene={s.scene} caption={s.cap} polaroid tilt={s.tilt} src={photos[`step${s.n}`]} />}
+              {pictures === 'polaroid' && <Art scene={s.scene} caption={s.cap} polaroid tilt={s.tilt} src={photos[`step${s.n}`]} alt={s.alt} />}
               <h3 className="lw-step-title"><b className="lw-pop-text">{s.n}</b>{' '}{s.title}</h3>
-              <div style={{ fontSize: 16, lineHeight: '25px', color: 'var(--ink-muted)' }}>{s.line}</div>
+              {/* Full ink, like the lines in What We Fix (Impeccable, 6 Dec: grey here read fainter than the same kind of line one section up). */}
+              <div style={{ fontSize: 16, lineHeight: '25px', color: 'var(--ink)' }}>{s.line}</div>
             </div>
           ))}
           <Arrow left="calc(33.33% - 34px)" />
           <Arrow left="calc(66.66% - 34px)" />
         </div>
+        {/* 7 Dec (d71): the section ended with nothing to tap. No promise line under this one: step 2 says it a few lines up. Hidden at 480px and under, where the bar at the foot of the screen already carries the button. */}
+        <div className="lw-how-next"><a href={BOOK_HREF} className="lw-btn">{CTA}</a></div>
       </div>
     </section>
   )

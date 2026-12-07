@@ -2328,3 +2328,25 @@ button:focus-visible,
 /* The Menu pill takes the logo pill's finish (Nyah, 6 Dec: "Yes, match them"; Impeccable fix 2): solid, no blur, so the menu
    is one finish and page words no longer show through behind the links (d66). */
 .lw-nav .lw-wordmark.is-logo + .lw-menu { background: #FFFCF7; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* How It Goes: tidy-ups (Impeccable, 6 Dec, 21/28; fixes 1 and 2). Titles and lines
+   break evenly; on computers the three cards share their rows, so the text starts level; the arrows sit clear of
+   both frames. The line under each title is full ink now (HomeApproved.tsx, StepsHome). */
+.lw.is-home #how .lw-step-title { text-wrap: balance; }
+.lw.is-home #how .lw-step-title + div { text-wrap: pretty; }
+@media (min-width: 901px) {
+  .lw.is-home #how .lw-steps { row-gap: 16px; }
+  .lw.is-home #how .lw-step { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+  .lw.is-home #how .lw-arrow svg { width: 64px; height: 32px; }
+}
+
+/* How It Goes, the owner's worry first (d70, d71, 7 Dec; Nyah: "Yes, make it real"). The handwriting is a question
+   now, so it may run to two lines and breaks evenly; one button closes the section, left-aligned under the first card,
+   gone at 480px and under where the bar at the foot of the screen already carries it. */
+.lw.is-home #how .lw-pola-cap { text-wrap: balance; }
+.lw.is-home #how .lw-how-next { margin-top: 36px; }
+.lw.is-home #how .lw-how-next .lw-btn { display: inline-block; min-width: 260px; text-align: center; }
+/* Tablets (Impeccable, 7 Dec, fix 4): the button is a button, not a bar across the page, the same rule as the top of the page. */
+@media (max-width: 600px) { .lw.is-home #how .lw-how-next .lw-btn { display: block; } }
+@media (min-width: 601px) and (max-width: 900px) { .lw.is-home #how .lw-how-next .lw-btn { min-width: 300px; } }
+@media (max-width: 480px) { .lw.is-home #how .lw-how-next { display: none; } }
