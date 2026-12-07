@@ -295,7 +295,7 @@ export function FixHome({ pictures = 'painted', photos = {} }: { pictures?: Pict
 // scene and tilt are only used by the polaroid look (scene is the painting shown when a step has no photo).
 const steps: { n: string; title: string; line: string; scene: Scene; cap: string; tilt: number; alt: string }[] = [
   { n: '1', title: 'Tell Us the Slow Part', line: 'A free 20-minute call with our team, on the phone. You tell us what eats your week. We ask how the work moves, from a customer’s first call to the paid invoice.', scene: 'morning', cap: 'what am I signing up for?', tilt: 0, alt: 'Two hands holding a phone at a table, with a laptop and a coffee beside them.' },
-  { n: '2', title: 'Read the Plan, Then Decide', line: 'Within three business days you get a one‑page plan, with the price in writing. It’s yours to keep, whether you hire us or not.', scene: 'midday', cap: 'what will it cost me?', tilt: 0, alt: 'Two hands holding a pen over an open notebook, in the sun.' },
+  { n: '2', title: 'Read the Plan, Then Decide', line: 'Within three business days you get a one‑page plan, with the price in writing. It’s yours to keep, whether you hire us or not.', scene: 'midday', cap: 'what will it cost me?', tilt: 0, alt: 'One hand holding a pen over an open notebook, the other holding the notebook, in the sun.' },
   { n: '3', title: 'We Build It, You Sign Off', line: 'If you say yes, our engineers build it, and you see progress every week. We show your team how to use it, and nothing goes live until you sign off.', scene: 'evening', cap: 'what if it’s not right?', tilt: 0, alt: 'Hands typing on a laptop at a wooden desk by a window.' },
 ]
 

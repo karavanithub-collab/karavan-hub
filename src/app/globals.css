@@ -2350,3 +2350,12 @@ button:focus-visible,
 @media (max-width: 600px) { .lw.is-home #how .lw-how-next .lw-btn { display: block; } }
 @media (min-width: 601px) and (max-width: 900px) { .lw.is-home #how .lw-how-next .lw-btn { min-width: 300px; } }
 @media (max-width: 480px) { .lw.is-home #how .lw-how-next { display: none; } }
+
+/* How It Goes on wide computers (7 Dec; Nyah, on her desktop: "why is the image not centred in the container... it looks
+   on the left"). The picture system's 340px cap left the frame at the left of a wider card (26px on one side, 63px on the
+   other at 1440). On computers the frame now fills its card up to 440px and sits in the middle of the card beyond that, so
+   the two sides are equal at every width, as they already were at 1280 and under. Tablets (picture beside the words) and
+   phones are unchanged. */
+@media (min-width: 901px) {
+  .lw.is-home #how .lw-step .lw-pola { max-width: 440px; justify-self: center; }
+}
