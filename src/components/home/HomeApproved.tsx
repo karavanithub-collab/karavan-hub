@@ -388,6 +388,10 @@ export function AboutHome({ pictures = 'painted', photos = {} }: { pictures?: Pi
 // 7. Questions. The list lives in src/content/home-faq.ts so the page and the FAQ data for Google read the same words.
 const faqs = homeFaqs
 
+// The first sentence of each answer stands on its own line, a little heavier: it is the answer (d79, 8 Dec 2026). The
+// words stay one string in home-faq.ts, so the FAQ data is unchanged by the split.
+const cut = (a: string) => { const m = a.match(/^(.+?[.?!])\s+([\s\S]+)$/); return m ? [m[1], m[2]] : [a] }
+
 export function FaqHome({ mark = false }: { mark?: boolean } = {}) {
   const heading = (
     <h2 className="lw-display lw-h2">
@@ -408,7 +412,7 @@ export function FaqHome({ mark = false }: { mark?: boolean } = {}) {
           {faqs.map((f) => (
             <details key={f.q}>
               <summary>{f.q}</summary>
-              <p>{f.a}</p>
+              {cut(f.a).map((t, i, all) => <p key={i} className={all.length > 1 && i === 0 ? 'lw-faq-lead' : undefined}>{t}</p>)}
             </details>
           ))}
         </div>

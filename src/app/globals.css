@@ -2413,3 +2413,30 @@ button:focus-visible,
   .lw.is-home #who .lw-p-index a:hover .lw-p-index-art,
   .lw.is-home #who .lw-p-index a:focus-visible .lw-p-index-art { transform: translateY(-3px); }
 }
+
+/* The homepage questions (d75 the eight questions, d78 the answers, d79 made real; 8 Dec 2026; Nyah: "Yes, make it
+   real"). Impeccable read the first draft at 22/28 on a computer and tablet, 21 on a phone
+   (.impeccable/critique/2026-12-08T05-00-00Z__homepage-questions-eight.md); these are its fixes that change no words:
+   answers in full ink, the first sentence on its own line, a little heavier (it is the answer); on computers the
+   heading and the question mark stay beside the list while it scrolls, as in Who We Help; questions break evenly; the
+   whole row band opens the answer (the 16px above and below did nothing); the plus sign is silent for screen readers
+   and does not shift; on very wide screens the rows stop at 920px; under the mouse the question and its plus turn teal.
+   .lw-faq is shared with the service and trade pages: every rule here is the homepage section only. */
+.lw.is-home #faq { overflow: clip; }
+.lw.is-home #faq .lw-faq p { color: var(--ink); }
+.lw.is-home #faq .lw-faq p + p { margin-top: 10px; }
+.lw.is-home #faq .lw-faq .lw-faq-lead { font-weight: 500; }
+@media (min-width: 901px) {
+  .lw.is-home #faq .lw-faq > :first-child { position: sticky; top: 96px; align-self: start; }
+}
+.lw.is-home #faq .lw-faq summary { text-wrap: balance; padding: 16px 0; min-height: 76px; }
+.lw.is-home #faq .lw-faq details { padding: 0; }
+.lw.is-home #faq .lw-faq summary + p { margin-top: -8px; }
+.lw.is-home #faq .lw-faq details[open] { padding-bottom: 16px; }
+.lw.is-home #faq .lw-faq summary::after { content: "+"; content: "+" / ""; flex: none; width: 14px; text-align: center; }
+.lw.is-home #faq .lw-faq details[open] summary::after { content: "–"; content: "–" / ""; }
+@media (min-width: 1600px) { .lw.is-home #faq .lw-faq > :last-child { max-width: 920px; } }
+@media (hover: hover) {
+  .lw.is-home #faq .lw-faq summary:hover,
+  .lw.is-home #faq .lw-faq summary:hover::after { color: var(--teal-deep); }
+}
