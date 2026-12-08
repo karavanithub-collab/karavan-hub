@@ -2359,3 +2359,57 @@ button:focus-visible,
 @media (min-width: 901px) {
   .lw.is-home #how .lw-step .lw-pola { max-width: 440px; justify-self: center; }
 }
+
+/* Who We Help on the homepage, with a small hand-drawn picture per trade (d76 and d77, 8 Dec 2026; Nyah: "a hand-drawn
+   illustration of the different industry sectors", "A, hand-drawn", then "Yes, make it real"). Homepage only: the Who We
+   Help page is untouched. Impeccable: 21/28 before; 25 on a computer and 24 on a phone after (the last report is
+   .impeccable/critique/2026-12-08T04-00-00Z__homepage-who-we-help-A-after-three-fixes.md).
+   Type and colour: each trade name carries a faint teal underline (it reads as a door, also on a phone, where nothing
+   hovers; teal, not lilac, so lilac on this screen stays the heading stroke and the button); the selling line is full ink,
+   not grey; the hairlines are the warm rule of the cream panels; on computers the names are a little bigger and the
+   heading stays beside the rows while they scroll past. */
+.lw.is-home #who { overflow: clip; }
+.lw.is-home #who .lw-p-index, .lw.is-home #who .lw-p-index a { border-color: var(--rule); }
+.lw.is-home #who .lw-p-index a { -webkit-tap-highlight-color: color-mix(in srgb, var(--pop) 35%, transparent); }
+.lw.is-home #who .lw-p-index-name { text-wrap: balance; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; text-decoration-color: color-mix(in srgb, var(--teal-ink) 32%, transparent); }
+.lw.is-home #who .lw-p-index-line { color: var(--ink); margin-top: 6px; }
+@media (hover: hover) {
+  .lw.is-home #who .lw-p-index a:hover .lw-p-index-name { text-decoration-thickness: 1.5px; text-underline-offset: 6px; text-decoration-color: var(--teal-ink); }
+}
+@media (min-width: 901px) {
+  .lw.is-home #who { scroll-margin-top: 24px; }
+  .lw.is-home #who .lw-p-split > .lw-p-body:first-child { position: sticky; top: 96px; align-self: start; }
+  .lw.is-home #who .lw-p-index-name { font-size: clamp(24px, 2.5vw, 34px); }
+}
+
+/* The drawings (TradeSketch in Sketches.tsx). The drawing sits left of the words, never above the name, never in a circle
+   or a tile. One pen at every size. Sizes: 104px on wide computers, 88 on laptops, 64 on tablets, 60 on phones, where it
+   hangs 10px to the left so its ink starts on the heading's left edge and the words keep their room. The van alone sits
+   5px to the right on phones: its ladder is longer than its roof and would poke past the row lines. */
+.lw.is-home #who .lw-p-index.is-drawn a { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 28px; padding: 14px 0; }
+.lw.is-home #who .lw-p-index-art { grid-column: 1; grid-row: 1 / span 2; align-self: center; width: 88px; height: 88px; transition: transform .18s ease-out; }
+.lw.is-home #who .lw-p-index-art svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.lw.is-home #who .lw-p-index-art svg path { vector-effect: non-scaling-stroke; stroke-width: 2px; }
+.lw.is-home #who .is-drawn .lw-p-index-name { grid-column: 2; align-self: end; }
+.lw.is-home #who .is-drawn .lw-p-index-line { grid-column: 2; align-self: start; }
+@media (min-width: 601px) and (max-width: 900px) {
+  .lw.is-home #who .lw-p-index.is-drawn a { grid-template-columns: 64px minmax(0, 1fr); column-gap: 20px; }
+  .lw.is-home #who .lw-p-index-art { width: 64px; height: 64px; }
+}
+@media (max-width: 600px) {
+  .lw.is-home #who .lw-p-index.is-drawn a { grid-template-columns: 50px minmax(0, 1fr); column-gap: 12px; }
+  .lw.is-home #who .lw-p-index-art { width: 60px; height: 60px; align-self: start; margin: 2px 0 0 -10px; }
+  .lw.is-home #who .lw-p-index-art svg path { stroke-width: 1.6px; }
+  .lw.is-home #who .lw-p-index li:last-child .lw-p-index-art svg { transform: translateX(5px); }
+}
+@media (min-width: 901px) { .lw.is-home #who .lw-p-index.is-drawn a { padding: 6px 0; } }
+@media (min-width: 1200px) {
+  .lw.is-home #who .lw-p-index.is-drawn a { grid-template-columns: 104px minmax(0, 1fr); padding: 4px 0; }
+  .lw.is-home #who .lw-p-index-art { width: 104px; height: 104px; }
+}
+/* The drawing answers the mouse: on a row under the mouse, or reached with the Tab key, it lifts 3px. A lift, never a
+   tilt (only the five snapshots in What We Fix tilt). Off for people who ask for less motion. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lw.is-home #who .lw-p-index a:hover .lw-p-index-art,
+  .lw.is-home #who .lw-p-index a:focus-visible .lw-p-index-art { transform: translateY(-3px); }
+}

@@ -89,3 +89,39 @@ export function TierSketch({ n }: { n: number }) {
     </svg>
   )
 }
+
+// One small drawing per trade, for the Who We Help list on the homepage (d76 and d77, 8 Dec 2026; Nyah: "a hand-drawn
+// illustration of the different industry sectors ... not perfect or human-like", "A, hand-drawn", "Yes, make it real"; for
+// clinics "the sign for first aid", for restaurants "a coffee, a cafe or something like that").
+//
+// The same hand as the plants above. One teal line, curves, corners left a little loose, one object from the owner’s day
+// standing on a short ground stroke. No fill, no second colour, no shape behind, no people, no words.
+// Never: a dollar sign, keys (they mean the Security Check here), a glass or a bottle (the alcohol rule), crossed tools.
+// The first aid cross is teal, never red. Earlier rounds are kept as paths in
+// design/homepage-who-we-help-2026-12-07/hand-drawn-preview/ (round-1, round-2 and round-3 json files). The second look she
+// asked to see (shapes built like the logo mark; Impeccable 19/28) is kept in
+// design/homepage-who-we-help-2026-12-07/two-variations-2026-12-07/variation-B-logo-shapes-code.tsx.txt.
+const tradeDrawings: Record<string, string> = {
+  // a first aid kit: a soft case with a handle and the cross
+  'clinics-and-care': 'M20 81 c14 -3 38 -3 52 0 M22 37 C37 35 54 34 69 35 M70 34 C71 47 71 60 70 72 M71 73 C55 74 38 75 22 73 M21 74 C20 62 20 49 21 36 M36 35 C36 27 39 24 45 24 C51 24 54 27 54 34 M41 43 L49 42.5 L49.5 50 L56.5 50 L56 58 L49 58.5 L49 65.5 L41 65 L41.5 58 L34 58 L34 50.5 L41 50 Z',
+  // a long till receipt, torn at the top, bending a little, its end rolling up
+  'accounting-and-tax': 'M22 81 c12 -3 34 -3 46 0 M30 16 L33.5 12 L37 16.5 L41 12.5 L45 17 L49 13 L53 17 L56 13.5 M30 16 C28 30 32 44 30 58 C29 66 32 73 39 75 M56 13.5 C58 28 55 42 57 55 C57.5 58 57.5 60 58 61 M39 75 C47 77.5 57 78 62 74 C67 70 66 62 60 61 C55 60.5 53 65.5 56 68.5 M35 25 C40 24 46 25 51 24 M35 32 C39 31 43 32 47 31 M36 39 C41 38 46 39 52 38 M36 50 C39 49 42 50 44 49 M48 49 C50 49 51 49 53 48',
+  // a front door standing a little open, a window pane, a letter slot, a round handle
+  'real-estate': 'M22 80 c12 -2 32 -2 46 0 M29 79 C28 58 29 37 30 15 M30 15 C40 13 50 13 61 15 M61 15 C62 36 61 58 62 79 M33 19 C41 20 49 22 55 24 C56 41 55 58 55 74 C48 76 40 77 33 78 M38 27 C42 27.5 46 28.5 50 29.5 C50 34 50 39 50 43 C46 43 42 43 38 42.5 C38 37 38 32 38 27 M51 51 a1.8 1.8 0 1 0 0.1 0 M39 58 C42 58 45 58.3 48 58.6',
+  // a reception desk bell on the counter, three short strokes for the ring
+  'hospitality-and-tourism': 'M20 81 c14 -2 38 -2 50 0 M24 68 C24 50 34 40 45 40 C57 40 66 51 66 67 M31 60 C32 53 36 48 41 46 M20 69 C35 67 55 67 70 69 C70 72 69 75 67 76 C53 77.5 38 77.5 26 76.5 M45 40 L45.5 34 M41 33.5 C43 32.5 47.5 32.5 50 33.5 M62 29 L69 20 M70 40 L77 36 M27 30 L23 24',
+  // a cup of coffee on its saucer, steam rising
+  'restaurants-and-cafes': 'M20 71 C33 75 57 75 70 71 M27 76 C39 79 51 79 63 76 M29 44 C29 56 33 68 45 69 C57 68 61 56 61 43 M28 44 C38 41 52 41 62 43 C52 47 38 47 28 44 M61 49 C69 47 71 57 64 60 C62 61 60 61 58 61 M39 34 C36 29 42 26 39 20 M48 35 C45 29 52 26 48 18 M56 33 C54 29 58 27 56 23',
+  // a work van from the side, its wheels two open loops, a ladder a little askew on the roof
+  'trades-and-home-services': 'M14 79 c16 -2 42 -2 60 0 M20 67 C17 67 15 67 14 66 C14 56 14 47 15 39 C28 38 42 37 54 38 C60 39 64 45 67 51 C72 52 76 55 77 59 C77 62 77 65 76 67 C74 67.5 73 67.5 71 67.5 M34 67.5 C42 68.5 49 68.5 56 67.5 M33 68 C33 60 20 60 20 68 C20 76 32 76 33 69 M70 68 C70 60 57 60 57 68 C57 76 69 76 70 69 M53 43 C57 43 60 46 62 51 C59 51.5 56 51.5 53 51.5 C53 48 53 45 53 43 M8 35 C24 32 41 30 57 29 M9 27.5 C24 24.5 40 22.5 56 21.5 M16 26.5 L16.5 33.5 M28 24.5 L28.5 31.5 M40 23 L40.5 30 M51 22 L51.5 29.3 M22 32.5 L22 38 M47 30.5 L47 37.5',
+}
+
+export function TradeSketch({ slug }: { slug: string }) {
+  const d = tradeDrawings[slug]
+  if (!d) return null
+  return (
+    <svg viewBox="0 0 90 90" aria-hidden="true" fill="none" stroke="var(--teal-ink)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} />
+    </svg>
+  )
+}

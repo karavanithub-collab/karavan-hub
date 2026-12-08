@@ -1,14 +1,18 @@
 import Link from 'next/link'
 import { Underlined } from '@/components/home/marks'
 import { sectors, sectorPath, whoWeHelp } from '@/content/sectors'
+import { TradeSketch } from './Sketches'
 
 // The six sectors as a ruled list of links. Used on /who-we-help and in the homepage band.
-export function SectorList() {
+// `drawn` (d77, 8 Dec 2026): each row starts with the trade’s small hand-drawn picture. The homepage band passes it; the
+// Who We Help page does not, so that page is unchanged.
+export function SectorList({ drawn = false }: { drawn?: boolean }) {
   return (
-    <ul className="lw-p-index">
+    <ul className={`lw-p-index${drawn ? ' is-drawn' : ''}`}>
       {sectors.map((s) => (
         <li key={s.slug}>
           <Link href={sectorPath(s.slug)}>
+            {drawn && <span className="lw-p-index-art"><TradeSketch slug={s.slug} /></span>}
             <span className="lw-p-index-name">{s.name}</span>
             <span className="lw-p-index-line">{s.line}</span>
           </Link>
@@ -18,7 +22,9 @@ export function SectorList() {
   )
 }
 
-// The "Who We Help" band on the homepage (copy deck, Part 1, section 4). On /v3 only.
+// The "Who We Help" band on the homepage (copy deck, Part 1, section 4), with a drawing per trade (d76 and d77, 8 Dec 2026;
+// Nyah: "A, hand-drawn", then "Yes, make it real"). Its styles are the "Who We Help on the homepage" block at the end of
+// globals.css: names that look tappable, the selling line in full ink, warm hairlines, the heading follows on computers.
 export function WhoWeHelp() {
   return (
     <section id="who" className="lw-section is-pale">
@@ -28,7 +34,7 @@ export function WhoWeHelp() {
           <p>{whoWeHelp.intro}</p>
         </div>
         <div className="lw-p-body">
-          <SectorList />
+          <SectorList drawn />
           <p><a href="#call">{whoWeHelp.bandClose}</a></p>
         </div>
       </div>
