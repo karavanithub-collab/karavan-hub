@@ -49,7 +49,7 @@ export const about = {
       'A big company has the staff and the budget to put the right systems in place. A small business has the owner, usually in the evening, after the real work is done.',
       "Nyah, our founder, worked as a nurse and Care Coordinator in Ontario's public health system. The data was there, but getting an answer out of it meant matching records by hand. She learned how those systems worked, and how much better they'd run with the right setup.",
       'That led her to build her own E-Commerce brand from scratch, and then to a Property Management company, where she helped automate parts of the daily work. In each one she found the same disconnect. The tools that could save time and cut costs were available, and nobody had set them up around how the business worked.',
-      "AI has added more tools, and it only helps when it's used on the right job. Nyah has been learning which is which ever since. In 2024 she started Karavan with a team of experienced engineers and a designer, to build those systems for small businesses. We learn how your business runs, tell you what's worth paying for and what isn't, and build what makes it easier to run.",
+      "AI has added more tools, and it only helps when it's used on the right job. Nyah has been learning which is which ever since. In 2025 she started Karavan with a team of experienced engineers and a designer, to build those systems for small businesses. We learn how your business runs, tell you what's worth paying for and what isn't, and build what makes it easier to run.",
     ],
   },
 

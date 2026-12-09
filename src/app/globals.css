@@ -2440,3 +2440,89 @@ button:focus-visible,
   .lw.is-home #faq .lw-faq summary:hover,
   .lw.is-home #faq .lw-faq summary:hover::after { color: var(--teal-deep); }
 }
+
+/* TRY, 8 Dec 2026 (the Who We Help words in the words owners search; dev server only, waiting for Nyah’s yes).
+   The draft lines are longer than the live ones, so each breaks into two even lines instead of leaving one or two words
+   alone on the second line (Impeccable, 8 Dec: 24/28 with the draft lines, 25 live). The section carries is-words-try
+   only outside a built site (WhoWeHelp.tsx), so none of this can reach the live site before her yes. */
+.lw.is-home #who.is-words-try .lw-p-index-line { text-wrap: balance; }
+
+/* TRY, 8 Dec (the AI consulting page, d85; PREVIEW ONLY, the page gives not-found on a built site).
+   The service pages' price sheet with two columns (the free call beside the full plan), and the
+   "What We Look At" list, which is the "Which Option" list without an answer in bold. */
+.lw.is-site .lw-tiers.is-sheet.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; }
+@media (max-width: 900px) {
+  .lw.is-site .lw-tiers.is-sheet.is-two { grid-template-columns: 1fr; }
+}
+@media (min-width: 1040px) {
+  @supports (grid-template-rows: subgrid) {
+    .lw.is-site .lw-tiers.is-sheet.is-two { grid-template-columns: minmax(150px, 0.4fr) repeat(2, minmax(0, 1fr)); }
+  }
+}
+.lw.is-site .lw-p-pick.is-look { margin-top: 0; }
+.lw.is-site .lw-p-pick.is-look > p:first-child { color: var(--ink); font-size: 19px; line-height: 29px; }
+.lw.is-site .lw-p-pick.is-look li small { white-space: nowrap; }
+@media (max-width: 700px) {
+  .lw.is-site .lw-p-pick.is-look li small { white-space: normal; }
+}
+
+/* The AI consulting page, after Impeccable's read (22 / 21 / 20; fixes a1 to a6; still PREVIEW ONLY). */
+/* a1: the price line a step brighter than the keyword line; on phones the first paragraph, the price, then the button. */
+.lw.is-site .lw-p-hero.is-consult .lw-p-lead + .lw-p-label { color: var(--on-teal); font-weight: 500; }
+.lw.is-site .lw-p-hero.is-consult .lw-p-lead + .lw-p-lead { margin-top: 0; }
+@media (max-width: 600px) {
+  .lw.is-site .lw-p-hero.is-consult .lw-p-hero-in .lw-p-lead + .lw-p-label { order: 0; }
+  .lw.is-site .lw-p-hero.is-consult .lw-p-hero-in .lw-p-h1 + .lw-p-label { order: 2; }
+}
+/* a2: tablets show the two options side by side with their rows lined up. */
+@media (min-width: 640px) and (max-width: 1039px) {
+  @supports (grid-template-rows: subgrid) {
+    .lw.is-site .lw-tiers.is-sheet.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lw.is-site .is-sheet.is-two .lw-tier { display: grid; grid-template-rows: subgrid; grid-row: 1 / span var(--tier-all); }
+    .lw.is-site .is-sheet.is-two .lw-tier + .lw-tier { border-top: 0; border-left: 1px solid var(--rule); }
+    .lw.is-site .is-sheet.is-two .lw-tier dl { display: grid; grid-template-rows: subgrid; grid-row: span var(--tier-rows); padding: 0; border-top: 0; }
+    .lw.is-site .is-sheet.is-two .lw-tier dl > div { border-top: 1px solid var(--rule); padding: 12px 20px 14px; }
+    .lw.is-site .is-sheet.is-two .lw-tier dt { margin-top: 0; }
+  }
+}
+/* a3: the small service names at the site's 15px floor, with room to sit on one line. */
+.lw.is-site .lw-p-pick.is-look li small { font-size: 15px; line-height: 22px; }
+@media (min-width: 701px) { .lw.is-site .lw-p-pick.is-look li { grid-template-columns: minmax(0, 1fr) max-content; } }
+/* a5: the whole row opens the service page. */
+.lw.is-site #next .lw-p-others li { position: relative; }
+.lw.is-site #next .lw-p-others a::after { content: ""; position: absolute; inset: 0; }
+/* a6: the caption breaks evenly; the breadcrumb link is easier to tap. */
+.lw.is-site .lw-p-hero.is-consult .lw-p-hero-pola .lw-pola-cap { text-wrap: balance; }
+.lw.is-site .lw-p-hero.is-consult .lw-p-crumb a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+
+/* The AI consulting page: "How We Work Out Your Plan", three steps and a drawn map (8 Dec; still PREVIEW ONLY). */
+.lw.is-site .lw-how-steps { list-style: none; margin: 0; padding: 0; counter-reset: how; display: grid; gap: 24px; max-width: 640px; }
+.lw.is-site .lw-how-steps li { counter-increment: how; display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 16px; }
+.lw.is-site .lw-how-steps li::before { content: counter(how); font-family: var(--font-display-lw); font-size: 30px; line-height: 30px; color: var(--teal-ink); }
+.lw.is-site .lw-how-steps h3 { margin: 0 0 6px; font-size: 22px; line-height: 28px; font-weight: 500; text-wrap: balance; }
+.lw.is-site .lw-how-steps p { margin: 0; font-size: 17px; line-height: 27px; }
+.lw.is-site .lw-map { margin: 4px 0 36px; padding: 34px 24px 22px; background: #FFFCF7; border: 1px solid var(--rule); border-radius: 18px; }
+.lw.is-site .lw-map ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.lw.is-site .lw-map li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 0 6px; }
+.lw.is-site .lw-map svg { fill: none; stroke: var(--teal-ink); stroke-linecap: round; stroke-linejoin: round; }
+.lw.is-site .lw-map-dot { position: relative; z-index: 1; width: 34px; height: 34px; stroke-width: 2.4; background: #FFFCF7; border-radius: 50%; }
+.lw.is-site .lw-map-line { position: absolute; stroke-width: 2; }
+.lw.is-site .lw-map-line.is-h { top: 11px; right: 50%; width: 100%; height: 12px; }
+.lw.is-site .lw-map-line.is-v { display: none; }
+.lw.is-site .lw-map-name { font-size: 16px; line-height: 22px; font-weight: 500; color: var(--ink); }
+.lw.is-site .lw-map .has-leak .lw-map-dot { stroke: var(--pop-text-on-cream); }
+.lw.is-site .lw-map-leak { font-size: 22px; line-height: 22px; color: var(--pop-text-on-cream); max-width: 150px; transform: rotate(-2deg); text-wrap: balance; }
+.lw.is-site .lw-map figcaption { margin-top: 22px; font-size: 20px; line-height: 24px; color: var(--ink); }
+@media (max-width: 760px) {
+  .lw.is-site .lw-map { padding: 24px 20px 18px; margin-bottom: 28px; }
+  .lw.is-site .lw-map ol { grid-template-columns: minmax(0, 1fr); }
+  .lw.is-site .lw-map li { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: center; text-align: left; padding: 0; }
+  .lw.is-site .lw-map li + li { margin-top: 26px; }
+  .lw.is-site .lw-map-line.is-h { display: none; }
+  .lw.is-site .lw-map-line.is-v { display: block; left: 11px; bottom: 100%; width: 12px; height: 30px; margin-bottom: -2px; }
+  .lw.is-site .lw-map-dot { grid-row: 1; grid-column: 1; }
+  .lw.is-site .lw-map-name { grid-column: 2; font-size: 17px; }
+  .lw.is-site .lw-map-leak { grid-column: 2; max-width: none; transform: rotate(-1deg); transform-origin: left center; }
+}
+/* The map on phones: the joining line reaches past a handwritten note (Impeccable, fix a1). PREVIEW ONLY. */
+@media (max-width: 760px) { .lw.is-site .lw-map .has-leak + li .lw-map-line.is-v { height: 54px; } }

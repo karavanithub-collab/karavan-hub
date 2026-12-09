@@ -25,7 +25,7 @@ export const businessLd = {
   logo: `${SITE_URL}/icon.svg`,
   image: `${SITE_URL}/opengraph-image`,
   description: SITE_DESCRIPTION,
-  foundingDate: '2024',
+  foundingDate: '2025-08',
   address: { '@type': 'PostalAddress', addressLocality: 'Pelham', addressRegion: 'ON', addressCountry: 'CA' },
   areaServed: [{ '@type': 'Country', name: 'Canada' }, { '@type': 'Country', name: 'United States' }],
   knowsAbout: ['Website design', 'Branding', 'AI and workflow automation', 'Custom software', 'Security checks for small businesses'],

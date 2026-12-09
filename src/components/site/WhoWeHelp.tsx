@@ -25,9 +25,14 @@ export function SectorList({ drawn = false }: { drawn?: boolean }) {
 // The "Who We Help" band on the homepage (copy deck, Part 1, section 4), with a drawing per trade (d76 and d77, 8 Dec 2026;
 // Nyah: "A, hand-drawn", then "Yes, make it real"). Its styles are the "Who We Help on the homepage" block at the end of
 // globals.css: names that look tappable, the selling line in full ink, warm hairlines, the heading follows on computers.
+// TRY, 8 Dec 2026 (the Who We Help words in the words owners search; waiting for Nyah’s yes): the draft lines in
+// src/content/sectors/drafts.ts are longer, so in the dev server only the section carries is-words-try and its lines break
+// evenly (last block of globals.css). A built site never has the class. Remove both when the last trade is made real.
+const WORDS_TRY = process.env.NODE_ENV !== 'production'
+
 export function WhoWeHelp() {
   return (
-    <section id="who" className="lw-section is-pale">
+    <section id="who" className={`lw-section is-pale${WORDS_TRY ? ' is-words-try' : ''}`}>
       <div className="lw-p-split">
         <div className="lw-p-body">
           <h2 className="lw-display lw-h2" style={{ marginBottom: 22 }}><Underlined>{whoWeHelp.h}</Underlined></h2>

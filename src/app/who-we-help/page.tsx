@@ -12,7 +12,8 @@ import { callForm } from '@/content/call-form'
 
 export const metadata: Metadata = {
   title: { absolute: 'Who We Help | Karavan IT Hub, Niagara' },
-  description: `Websites, connected tools and custom software for six kinds of owner-run business: clinics, accounting firms, property managers, B&Bs, restaurants and trades. ${SERVING_LINE}`,
+  // The words live in src/content/sectors/index.ts (whoWeHelp.description), with the serving line at the end.
+  description: whoWeHelp.description,
   alternates: { canonical: '/who-we-help' },
 }
 
