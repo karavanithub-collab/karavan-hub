@@ -60,6 +60,9 @@ const photos: Photos = {
   about: `${H}/niagara-falls.jpg`, // Niagara Falls with the tour boat. Nyah, 5 Dec: "that picture ... was perfect". Leave it.
 }
 
+// The photo beside the questions (d90, made real 9 Dec). Kaboompics 38983, free for commercial use; computers only.
+const FAQ_PHOTO = { src: '/images/home/faq-on-a-call-window-light.jpg', alt: 'A woman on a phone call, standing in a patch of sunlight by a doorway, her face turned away.', caption: 'ask us on the free call' }
+
 export default function Home() {
   return (
     <div className="lw is-v2 is-site is-home" data-accent="lilac">
@@ -69,8 +72,9 @@ export default function Home() {
       <FixHome pictures="polaroid" photos={photos} />
       <WhoWeHelp />
       <StepsHome pictures="polaroid" photos={photos} />
-      <AboutHome pictures="polaroid" photos={photos} />
-      <FaqHome mark />
+      {/* TRY, 9 Dec: the price list and the work as two sections. Dev preview only; a built site keeps the live section. */}
+      <AboutHome pictures="polaroid" photos={photos} draft={process.env.NODE_ENV !== 'production'} />
+      <FaqHome mark photo={FAQ_PHOTO} />
       <CallTap heading="Tell Us the Slow Part of Your Week." />
       <SiteFooter />
       <StickyBook />

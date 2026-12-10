@@ -38,3 +38,4 @@ next-env.d.ts
 /public/preview-photos/
 /src/app/polaroids/
 
+src/app/photo-try/

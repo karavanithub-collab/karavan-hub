@@ -6,7 +6,7 @@ import { articles, articlePath } from '@/content/insights'
 
 // Built from the same lists the pages are built from, so a new service or trade page is added here by itself.
 // A real date, changed by hand when pages change. A date that moves on every build teaches Google to ignore it.
-const LAST_CHANGED = '2026-12-08'
+const LAST_CHANGED = '2026-12-09'
 const page = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({
   url: `${SITE_URL}${path}`,
   lastModified: LAST_CHANGED,
