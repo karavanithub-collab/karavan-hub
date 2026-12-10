@@ -73,7 +73,7 @@ export default function Home() {
       <WhoWeHelp />
       <StepsHome pictures="polaroid" photos={photos} />
       {/* TRY, 9 Dec: the price list and the work as two sections. Dev preview only; a built site keeps the live section. */}
-      <AboutHome pictures="polaroid" photos={photos} draft={process.env.NODE_ENV !== 'production'} />
+      <AboutHome pictures="polaroid" photos={photos} />
       <FaqHome mark photo={FAQ_PHOTO} />
       <CallTap heading="Tell Us the Slow Part of Your Week." />
       <SiteFooter />

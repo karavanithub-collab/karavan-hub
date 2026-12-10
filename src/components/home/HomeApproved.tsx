@@ -332,10 +332,10 @@ export function StepsHome({ pictures = 'painted', photos = {} }: { pictures?: Pi
 const quotes: { text: string; who: string }[] = []
 
 // TRY, 9 Dec (Nyah: "the pricelist and what we have built section needs work ... really needs to stand out"; "Yes, split it").
-// Dev preview only: src/app/page.tsx passes draft outside a built site. Two sections: prices, then the work.
+// Two sections: prices, then the work (d93, 10 Dec).
 // The Niagara picture is untouched (same Art call as the live section). New words are Arthur's drafts: priceLead,
 // priceGets and the consulting row. Everything in the work section is read from src/content/work.ts (approved Work page).
-const priceLead = 'These are starting prices. After the free call you get your own price in writing.'
+const priceLead = 'These are starting prices, with what each one buys.'
 const priceGets: Record<string, string> = {
   'websites-and-branding': 'A website of up to three pages, your logo tidied, and a contact or quote form.',
   automation: 'One job handed to software, such as a text back for the calls you miss or invoices that chase themselves.',
@@ -343,7 +343,7 @@ const priceGets: Record<string, string> = {
   'security-check': 'A check of your logins, backups and who still has access, with a one-page report in plain words.',
 }
 // Set apart from the four services as the way in (Impeccable, 9 Dec). "Credited ... within 60 days" is the approved Services line.
-const priceConsult = { h: 'Not Sure Which One?', text: 'Start with a written plan for your whole business: what to fix first and what each step costs. From $950, credited to any build you sign within 60 days.', link: 'How the plan works' }
+const priceConsult = { h: 'Not Sure Which One?', text: 'Start with a written plan for your whole business: what to fix first and what each step costs. From $950. If we build it within 60 days, the plan’s price comes off.', link: 'How the plan works' }
 // Round 2 (Nyah, 9 Dec: "just use a placeholder for now"; "a bit tentative about Aegean Escape"): the villa brand is not named
 // here, as on the live homepage. Each result has a painted placeholder in the paper frame until a real picture is chosen.
 // Round 3 (Nyah, 9 Dec): NySense added, without "Our Founder's Own Brand" on the homepage ("dont add founders own brand").
@@ -362,10 +362,10 @@ const workMore: { name: string; kind: string; built: string; link?: { label: str
 // The first sentence of a result is its headline; the rest follows in plain type.
 const first = (t: string) => { const m = t.match(/^(.+?[.?!])\s+([\s\S]+)$/); return m ? [m[1], m[2]] : [t, ''] }
 
-function PriceAndWorkDraft({ pictures, photos }: { pictures: Pictures; photos: Photos }) {
+function PriceAndWork({ pictures, photos }: { pictures: Pictures; photos: Photos }) {
   return (
     <>
-      <section id="about" className="lw-section is-pale is-try" style={{ minHeight: 720 }}>
+      <section id="about" className="lw-section is-pale is-split" style={{ minHeight: 720 }}>
         <div className="lw-about">
           {/* Nyah, 5 Dec: "that picture and the way it was presented was perfect". Large, on the left, its own shape and colour: leave it. */}
           <Art scene="morning" caption={about.why.picture} ratio="4 / 5" polaroid={pictures === 'polaroid'} tilt={0} asShot src={pictures === 'polaroid' ? photos.about : undefined} />
@@ -397,7 +397,7 @@ function PriceAndWorkDraft({ pictures, photos }: { pictures: Pictures; photos: P
         </div>
       </section>
 
-      <section id="work" className="lw-section is-teal is-try">
+      <section id="work" className="lw-section is-teal is-split">
         <div className="lw-hw">
           <div className="lw-hw-head">
             <h2 className="lw-display lw-h2">{work.h1}</h2>
@@ -447,61 +447,10 @@ function PriceAndWorkDraft({ pictures, photos }: { pictures: Pictures; photos: P
   )
 }
 
-export function AboutHome({ pictures = 'painted', photos = {}, draft = false }: { pictures?: Pictures; photos?: Photos; draft?: boolean }) {
-  if (draft) return <PriceAndWorkDraft pictures={pictures} photos={photos} />
-  return (
-    <section id="about" className="lw-section is-pale" style={{ minHeight: 720 }}>
-      <div className="lw-about">
-        {/* Nyah, 5 Dec: "that picture and the way it was presented was perfect". Large, on the left, its own shape and colour: leave it. */}
-        <Art scene="morning" caption={about.why.picture} ratio="4 / 5" polaroid={pictures === 'polaroid'} tilt={0} asShot src={pictures === 'polaroid' ? photos.about : undefined} />
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
-          <h2 className="lw-display" style={{ fontSize: 'clamp(34px, 4.4vw, 56px)', lineHeight: 1.04 }}>
-            You Get <Circled><span style={{ whiteSpace: 'nowrap' }}>a Price in Writing</span></Circled> Before We Start.
-          </h2>
-          <p className="lw-muted" style={{ margin: 0, fontSize: 16, lineHeight: '25px', maxWidth: 480 }}>
-            {TEAM_BLOCK.paras[0]} Our engineers do the building.{' '}
-            <Link href={ROUTES.about} className="lw-contact-link">{TEAM_BLOCK.link}</Link>
-          </p>
-          <div style={{ overflowX: 'auto' }}>
-            <table id="price" className="lw-price">
-              <thead>
-                <tr><th scope="col"><span className="lw-sr">Service</span></th><th scope="col">From</th></tr>
-              </thead>
-              <tbody>
-                {services.map((s) => (
-                  <tr key={s.slug}><td><Link href={servicePath(s.slug)} className="lw-fix-link">{serviceNames[s.slug]}</Link></td><td>{fromPrice(s.slug)}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="lw-muted" style={{ margin: 0, fontSize: 15, lineHeight: '23px' }}>
-            {PRICE_LINE}<br />
-            All prices plus HST. Each service has three options. <Link href={ROUTES.services} className="lw-contact-link">See the options</Link>
-          </p>
-        </div>
-      </div>
-
-      <div className="lw-worklist-v2">
-        <h2 className="lw-mono lw-muted lw-work-label">{about.work.h2}</h2>
-        <div className="lw-work-list">
-          {about.work.items.map((w: { what: string; how: string; link?: { label: string; href: string } }, i: number) => (
-            <div key={w.what} className={`lw-work-item${i === 0 ? ' is-named' : ''}`}>{w.what}<small>{w.how}{w.link && <>{' '}<a className="lw-contact-link" href={w.link.href} target="_blank" rel="noopener noreferrer">{w.link.label}</a></>}</small></div>
-          ))}
-        </div>
-        <p className="lw-muted" style={{ margin: '22px 0 0', fontSize: 16 }}>
-          <Link href={ROUTES.work} className="lw-contact-link">See what changed for each business</Link>
-        </p>
-        {/* Real client quotes only (PRODUCT.md: never invent one). The block shows itself once one is added here. */}
-        {quotes.length > 0 && (
-          <div className="lw-quotes">
-            {quotes.map((q) => (
-              <div key={q.text} className="lw-quote">&ldquo;{q.text}&rdquo;<div className="lw-mono lw-muted" style={{ marginTop: 12 }}>{q.who}</div></div>
-            ))}
-          </div>
-        )}
-      </div>
-    </section>
-  )
+// The price list and the work are two sections (d93, made real 10 Dec). The section this replaced is in
+// website-current/2026-12-10_before-prices-and-work-split/ and commit f2c22b5.
+export function AboutHome({ pictures = 'painted', photos = {} }: { pictures?: Pictures; photos?: Photos }) {
+  return <PriceAndWork pictures={pictures} photos={photos} />
 }
 
 // 7. Questions. The list lives in src/content/home-faq.ts so the page and the FAQ data for Google read the same words.

@@ -57,7 +57,7 @@ export const work = {
       name: 'NySense',
       kind: "Online Shop · Our Founder's Own Brand",
       built: 'The name, the brand, the labels, the product photos and the shop itself, on Etsy and on its own site. Every order was packed and shipped by hand.',
-      result: 'Sold to customers in four countries without paid advertising. 26 of its 27 reviews gave five stars.',
+      result: 'Sold to customers in the UK, Japan, Australia, Europe and the United States without paid advertising. 26 of its 27 reviews gave five stars.',
       picture: "Nyah's product photos.",
       scene: 'morning',
       caption: 'Heal the Senses.',
