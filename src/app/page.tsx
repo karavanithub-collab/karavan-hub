@@ -54,9 +54,9 @@ const photos: Photos = {
   // no faces (d59), nothing drawn on a screen. Sources: design/homepage-how-it-goes-2026-12-06/round-2-real-photos-2026-12-07/candidates.md.
   // The three made pictures they replace (our example drawn on a phone, a page and a laptop) were never pushed; they are kept in
   // design/homepage-how-it-goes-2026-12-06/pictures-in-your-hands/.
-  step1: `${H}/step-1-hands-on-phone.jpg`, // two hands on a phone at a table, a laptop and a coffee beside them
-  step2: `${H}/step-2-hands-writing-notebook.jpg`, // two hands and a pen over an open notebook in the sun
-  step3: `${H}/step-3-hands-typing-by-window.jpg`, // hands typing on a laptop by a window, a mustard sweater
+  step1: `${H}/step-1-phone-in-sunlit-hand.jpg`, // Kaboompics 38981 (Nyah picked it): a hand holding a phone, sun on the hand, a dark ribbed wall
+    step2: `${H}/step-2-hands-typing-laptop.jpg`, // Kaboompics 38976: two hands typing on a laptop, a cream sleeve
+    step3: `${H}/step-3-laptop-by-window.jpg`, // Kaboompics 38972 (Nyah picked it): a laptop on a wooden desk by a window, a hand on the keys; the site name on the screen is softened
   about: `${H}/niagara-falls.jpg`, // Niagara Falls with the tour boat. Nyah, 5 Dec: "that picture ... was perfect". Leave it.
 }
 

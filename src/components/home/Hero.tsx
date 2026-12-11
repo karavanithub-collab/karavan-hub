@@ -2,7 +2,8 @@ import { Circled } from './marks'
 import { RightNow } from './RightNow'
 
 // One button phrase everywhere on the page (design-handoff.md, fix 2).
-export const CTA = 'Book a free call'
+// d98, Nyah, 10 Dec 2026: 'Book a 20-minute call' on every page (was 'Book a free call'; she dislikes the word free).
+export const CTA = 'Book a 20-minute call'
 const PROMISE = '20 minutes. No pitch. A founder joins.'
 
 // v2 nav: friendlier wording, one sticky bar, a real phone menu (no JavaScript: a <details>).

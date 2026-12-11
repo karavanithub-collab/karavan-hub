@@ -39,3 +39,6 @@ next-env.d.ts
 /src/app/polaroids/
 
 src/app/photo-try/
+
+# 10 Dec: the overnight homepage preview (dev server only).
+src/app/home-next/

@@ -2730,9 +2730,77 @@ button:focus-visible,
 }
 @media (max-width: 600px) { .lw.is-home #work.is-split .lw-hw-short .lw-hw-link { padding: 6px 0; margin-top: 0; } }
 
-/* The photo beside the questions, bigger and straight (d92, 10 Dec; Nyah: "the picture should be slightly bigger. It could be straight"). */
-@media (min-width: 901px) {
-  .lw.is-home #faq.has-photo .lw-faq-photo { width: min(360px, 92%); margin-left: 0; transform: none; }
+
+/* TRY, 10 Dec (overnight, the /home-next preview only): every rule is under .lw.is-next, a class only that preview page
+   carries, so none of this can show on a live page. Delete this block and src/app/home-next/ if she says no. */
+/* 1. The work panel stands out: each result leads with its figure. */
+.lw.is-next #work.is-standout .lw-hw-big { margin: 0 0 4px; display: flex; flex-direction: column; gap: 2px; color: var(--on-teal); }
+.lw.is-next #work.is-standout .lw-hw-big span { font-weight: 300; font-size: clamp(56px, 6.2vw, 92px); line-height: .98; letter-spacing: -.01em; white-space: nowrap; }
+.lw.is-next #work.is-standout .lw-hw-big small { font-size: 15px; line-height: 22px; color: var(--mono-on-teal); }
+.lw.is-next #work.is-standout .lw-hw-case.is-words { background: rgba(255,255,255,.055); border: 0; border-radius: 16px; padding: 28px 26px 26px; }
+.lw.is-next #work.is-standout .lw-hw-result { font-size: clamp(21px, 1.7vw, 25px); line-height: 1.22; }
+@media (min-width: 1101px) { .lw.is-next #work.is-standout .lw-hw-case.is-words .lw-hw-kind { min-height: 44px; display: block; } }
+@media (max-width: 600px) {
+  .lw.is-next #work.is-standout .lw-hw-big span { font-size: 64px; }
+  .lw.is-next #work.is-standout .lw-hw-case.is-words { padding: 22px 20px; }
 }
-@media (min-width: 901px) and (max-height: 780px) { .lw.is-home #faq.has-photo .lw-faq-photo { width: min(270px, 86%); } }
-@media (min-width: 1600px) and (min-height: 781px) { .lw.is-home #faq.has-photo .lw-faq-photo { width: 400px; } }
+/* 2. The photo beside the questions also shows on phones and tablets, smaller, under the heading. */
+@media (max-width: 900px) {
+  .lw.is-next #faq.has-photo .lw-faq-mark.is-with-photo { display: none; }
+  .lw.is-next #faq.has-photo .lw-faq-photo { display: block; width: 210px; margin: 22px 0 6px 4px; padding: 9px 9px 12px; background: #FFFCF7; border-radius: 6px; box-shadow: 3px 4px 0 rgba(27,43,45,.10), 0 10px 24px rgba(27,43,45,.14); transform: rotate(-1.5deg); }
+  .lw.is-next #faq.has-photo .lw-faq-photo img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 3px; }
+  .lw.is-next #faq.has-photo .lw-faq-photo .lw-pola-cap { font-size: 20px; }
+}
+@media (min-width: 601px) and (max-width: 900px) { .lw.is-next #faq.has-photo .lw-faq-photo { width: 250px; } }
+/* 3. The footer in columns. */
+.lw.is-next .lw-footer.is-next { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px 56px; padding: 40px 24px 12px; align-items: start; }
+.lw.is-next .lw-footer.is-next .lw-ft-brand { display: flex; flex-direction: column; gap: 10px; }
+.lw.is-next .lw-footer.is-next .lw-footer-about { margin: 0; max-width: 520px; }
+.lw.is-next .lw-footer.is-next .lw-ft-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; padding-top: 18px; }
+.lw.is-next .lw-footer.is-next .lw-ft-cols > div { display: flex; flex-direction: column; }
+.lw.is-next .lw-footer.is-next .lw-ft-h { margin: 0 0 8px; font-family: inherit; font-size: 15px; line-height: 22px; font-weight: 600; color: var(--ink); }
+.lw.is-next .lw-footer.is-next .lw-ft-cols a { display: block; margin: 0; padding: 7px 0; font-size: 15px; line-height: 22px; color: var(--ink); text-decoration: none; }
+.lw.is-next .lw-footer.is-next .lw-ft-cols a:hover { text-decoration: underline; text-decoration-color: var(--accent, #7A5FD0); text-underline-offset: 4px; }
+.lw.is-next .lw-footer.is-next .lw-ft-end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-top: 16px; border-top: 1px solid rgba(38,33,30,.14); font-size: 14px; }
+.lw.is-next .lw-footer.is-next .lw-ft-end a { margin: 0 0 0 20px; }
+@media (max-width: 760px) {
+  .lw.is-next .lw-footer.is-next { grid-template-columns: 1fr; gap: 22px; padding: 28px 20px 12px; }
+  .lw.is-next .lw-footer.is-next .lw-ft-cols { padding-top: 0; }
+  .lw.is-next .lw-footer.is-next .lw-ft-cols a { padding: 10px 0; }
+  .lw.is-next .lw-footer.is-next .lw-ft-end a { margin: 0 20px 0 0; }
+}
+/* 4. How It Goes, step 2 photo (Kaboompics 38519): cut tighter so the cards at its lower left edge are out. */
+
+/* 5. Impeccable's all-sections read, 10 Dec (footer 21/22, call form 22/23, prices phone 23, work 24): its no-decision fixes,
+      still only on the /home-next preview. */
+.lw.is-next .lw-footer.is-next { padding: 44px 44px 24px; }
+@media (max-width: 760px) { .lw.is-next .lw-footer.is-next { padding: 32px 24px 96px; } }
+.lw.is-next #work.is-split .lw-hw { max-width: none; }
+.lw.is-next #work.is-standout .lw-hw-top { gap: 20px; border-top: 0; padding-top: 0; }
+.lw.is-next #work.is-standout .lw-hw-change { font-size: 32px; line-height: 36px; }
+.lw.is-next #work.is-standout .lw-hw-result { text-wrap: balance; }
+@media (min-width: 1101px) { .lw.is-next #work.is-standout .lw-hw-result { min-height: calc(3 * 1.22em); } }
+.lw.is-next #work.is-split .lw-hw-draw { width: 84px; height: 84px; color: var(--on-teal-soft, var(--on-teal-muted)); }
+@media (max-width: 600px) { .lw.is-next #work.is-split .lw-hw-draw { width: 60px; height: 60px; } }
+@media (min-width: 901px) { .lw.is-next .lw-call { align-items: center; min-height: 0; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.lw.is-next .lw-p-call-lines:empty { display: none; }
+.lw.is-next #about.is-split .lw-pl-row { position: relative; border-top: 0; }
+.lw.is-next #about.is-split .lw-pl-row::before { content: ""; position: absolute; top: 0; left: 10px; right: 10px; height: 1px; background: var(--rule-teal); }
+
+/* Homepage top: the result stands on its own under the button (d97, d98; Nyah, 10 Dec 2026). */
+.lw.is-home .lw-hero.is-easier .lw-hero-proof { display: flex; flex-direction: column; gap: 4px; margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255,252,247,.22); color: var(--on-teal); text-decoration: none; max-width: 420px; position: relative; z-index: 3; }
+.lw.is-home .lw-hero.is-easier .lw-hero-proof .lw-display { font-size: 34px; line-height: 1.1; letter-spacing: -.01em; }
+.lw.is-home .lw-hero.is-easier .lw-hero-proof span + span { font-size: 15px; line-height: 22px; color: var(--on-teal-soft); }
+.lw.is-home .lw-hero.is-easier .lw-hero-proof:hover .lw-display { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+@media (max-width: 600px) { .lw.is-home .lw-hero.is-easier .lw-hero-proof { margin-top: 18px; padding-top: 14px; } .lw.is-home .lw-hero.is-easier .lw-hero-proof .lw-display { font-size: 27px; } .lw.is-home .lw-hero.is-easier .lw-hero-proof span + span { font-size: 14px; line-height: 20px; } }
+/* Impeccable's craft fixes for the try above (10 Dec): the small line shows it is a link, a focus ring, room before the serving line. */
+.lw.is-home .lw-hero.is-easier .lw-hero-proof span + span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(255,252,247,.45); }
+.lw.is-home .lw-hero.is-easier .lw-hero-proof:focus-visible { outline: 2px solid var(--on-teal); outline-offset: 6px; border-radius: 4px; }
+.lw.is-home .lw-hero.is-easier .lw-hero-cta.is-under .lw-hero-proof + .lw-p-serving { margin-top: 18px; }
+/* The result at the top of the homepage is Peach (d97, Nyah, 10 Dec: "Peach"). The Niagara line under it stays the soft tone. */
+.lw.is-home .lw-hero.is-easier .lw-hero-proof .lw-display { color: var(--peach); }
+.lw.is-home .lw-hero.is-easier .lw-hero-proof span + span { text-wrap: balance; }
+/* Re-score craft fixes (10 Dec): the hairline is the button's width on tablets and computers; on phones the Niagara line sits a little higher. */
+@media (min-width: 601px) { .lw.is-home .lw-hero.is-easier .lw-hero-proof { border-top: 0; position: relative; } .lw.is-home .lw-hero.is-easier .lw-hero-proof::before { content: ""; position: absolute; left: 0; top: 0; width: 260px; height: 1px; background: rgba(255,252,247,.22); } }
+@media (min-width: 601px) and (max-width: 900px) { .lw.is-home .lw-hero.is-easier .lw-hero-proof::before { width: 300px; } }
+@media (max-width: 600px) { .lw.is-home .lw-hero.is-easier .lw-hero-cta.is-under .lw-hero-proof + .lw-p-serving { margin-top: 10px; } .lw.is-home .lw-hero.is-easier .lw-hero-proof { margin-top: 14px; padding-top: 12px; } }

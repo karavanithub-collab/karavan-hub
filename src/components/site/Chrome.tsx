@@ -42,7 +42,46 @@ export function SiteNav() {
   )
 }
 
-export function SiteFooter() {
+// next (TRY, 10 Dec; Nyah: "the footer definitely needs improvement"): the same words and links, set in columns.
+// Only the /home-next preview passes it; every live page keeps the footer below.
+const footServices: [string, string][] = [['/services/websites-and-branding', 'Websites and Branding'], ['/services/automation', 'AI and Workflow Automation'], ['/services/custom-software', 'Custom Software'], ['/services/security-check', 'Security Check']]
+function SiteFooterNext() {
+  return (
+    <footer className="lw-footer is-next">
+      <div className="lw-ft-brand">
+        <Link href={HOME} className="lw-footer-logo" aria-label="Karavan IT Hub, home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="is-line" src="/images/logo/karavan-logo-tagline-handwritten-on-light.svg" alt="" width={973} height={283} loading="lazy" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="is-plain" src="/images/logo/karavan-logo-on-light.svg" alt="" width={955} height={283} loading="lazy" />
+        </Link>
+        <p className="lw-footer-about"><strong>{OFFER_LINE}</strong><br />{AREA_LINE}</p>
+      </div>
+      <nav className="lw-ft-cols" aria-label="Footer">
+        <div>
+          <h2 className="lw-ft-h">Services</h2>
+          {footServices.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
+          <Link href={ROUTES.services}>All Services</Link>
+        </div>
+        <div>
+          <h2 className="lw-ft-h">Company</h2>
+          <Link href={ROUTES.whoWeHelp}>Who We Help</Link>
+          <Link href={ROUTES.work}>Work</Link>
+          <Link href={ROUTES.about}>About</Link>
+          <Link href={ROUTES.insights}>Insights</Link>
+          <Link href={ROUTES.contact}>Contact</Link>
+        </div>
+      </nav>
+      <div className="lw-ft-end">
+        <span>© 2026 Karavan IT Hub · Pelham, Ontario · Canadian-owned</span>
+        <span><Link href={ROUTES.privacy}>Privacy</Link><Link href={ROUTES.terms}>Terms</Link></span>
+      </div>
+    </footer>
+  )
+}
+
+export function SiteFooter({ next = false }: { next?: boolean } = {}) {
+  if (next) return <SiteFooterNext />
   return (
     <footer className="lw-footer">
       <Link href={HOME} className="lw-footer-logo" aria-label="Karavan IT Hub, home">

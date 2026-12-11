@@ -121,7 +121,10 @@ export function HeroHome({ photo, photoRatio, photoStyle, photoLayout, words, ma
                 Automation for small businesses. The calls you miss, the details you type twice, the numbers you can't find: we take that
                 work off your week." Second sentence changed 6 Dec (Nyah: "C, built to do"; the old one, "...that make that every day.",
                 did not make sense to her). */}
-            <p className="lw-hero-lead">Close up with nothing left to type and no call left unanswered. That&rsquo;s what our Websites, Custom Software and AI Automation are built to do.</p>
+            {/* 10 Dec (d95, Nyah: "I agree with A", "Small Businesses" with capitals): a plain promise, then one result
+                from the Work page as proof. The line before it was "Close up with nothing left to type and no call left
+                unanswered. That's what our Websites, Custom Software and AI Automation are built to do." */}
+            <p className="lw-hero-lead">We build Websites, AI Automation and Custom Software for Small Businesses, so more customers reach you and less of your week goes to admin.</p>
           </>
         ) : (
           <>
@@ -135,7 +138,9 @@ export function HeroHome({ photo, photoRatio, photoStyle, photoLayout, words, ma
         )}
         <div className="lw-hero-cta is-under">
           <a href={BOOK_HREF} className="lw-btn">{CTA}</a>
-          <span className="lw-mono">{TEAM_PROMISE}</span>
+          {/* 10 Dec (d96, Nyah: "Yes, shorten it"): homepage top only. Other pages keep TEAM_PROMISE. */}
+          {/* 10 Dec (d97, d98): the result is its own piece under the button, in Peach, linking to the Work page. */}
+          <a href={ROUTES.work} className="lw-hero-proof"><span className="lw-display">Four Days to One.</span><span>One client now pays its landlords in one day. It took four.</span></a>
           <span className="lw-p-serving">{SERVING_LINE}</span>
         </div>
       </div>
@@ -296,9 +301,9 @@ export function FixHome({ pictures = 'painted', photos = {} }: { pictures?: Pict
 // website-copy/2026-12-07_how-it-goes-what-it-should-hold.md (in the project folder). The words these replace are in commit d036f2e.
 // scene and tilt are only used by the polaroid look (scene is the painting shown when a step has no photo).
 const steps: { n: string; title: string; line: string; scene: Scene; cap: string; tilt: number; alt: string }[] = [
-  { n: '1', title: 'Tell Us the Slow Part', line: 'A free 20-minute call with our team, on the phone. You tell us what eats your week. We ask how the work moves, from a customer’s first call to the paid invoice.', scene: 'morning', cap: 'what am I signing up for?', tilt: 0, alt: 'Two hands holding a phone at a table, with a laptop and a coffee beside them.' },
-  { n: '2', title: 'Read the Plan, Then Decide', line: 'Within three business days you get a one‑page plan, with the price in writing. It’s yours to keep, whether you hire us or not.', scene: 'midday', cap: 'what will it cost me?', tilt: 0, alt: 'One hand holding a pen over an open notebook, the other holding the notebook, in the sun.' },
-  { n: '3', title: 'We Build It, You Sign Off', line: 'If you say yes, our engineers build it, and you see progress every week. We show your team how to use it, and nothing goes live until you sign off.', scene: 'evening', cap: 'what if it’s not right?', tilt: 0, alt: 'Hands typing on a laptop at a wooden desk by a window.' },
+  { n: '1', title: 'Tell Us the Slow Part', line: 'A free 20-minute call with our team, on the phone. You tell us what eats your week. We ask how the work moves, from a customer’s first call to the paid invoice.', scene: 'morning', cap: 'what am I signing up for?', tilt: 0, alt: 'A hand holding a phone in a patch of sunlight.' },
+  { n: '2', title: 'Read the Plan, Then Decide', line: 'Within three business days you get a one‑page plan, with the price in writing. It’s yours to keep, whether you hire us or not.', scene: 'midday', cap: 'what will it cost me?', tilt: 0, alt: 'Two hands typing on a laptop.' },
+  { n: '3', title: 'We Build It, You Sign Off', line: 'If you say yes, our engineers build it, and you see progress every week. We show your team how to use it, and nothing goes live until you sign off.', scene: 'evening', cap: 'what if it’s not right?', tilt: 0, alt: 'A laptop on a wooden desk by a window, with a hand on the keys.' },
 ]
 
 export function StepsHome({ pictures = 'painted', photos = {} }: { pictures?: Pictures; photos?: Photos }) {
@@ -343,16 +348,17 @@ const priceGets: Record<string, string> = {
   'security-check': 'A check of your logins, backups and who still has access, with a one-page report in plain words.',
 }
 // Set apart from the four services as the way in (Impeccable, 9 Dec). "Credited ... within 60 days" is the approved Services line.
-const priceConsult = { h: 'Not Sure Which One?', text: 'Start with a written plan for your whole business: what to fix first and what each step costs. From $950. If we build it within 60 days, the plan’s price comes off.', link: 'How the plan works' }
+// 10 Dec (Nyah: "I don't know what you're exactly offering there"): the box points to the free call; the paid plan lives on the AI Consulting page.
+const priceConsult = { h: 'Not Sure Which One?', text: 'Let’s start with a conversation to see what your business needs. Tell us what slows you down, and we tell you which of these fits, or that none does.', link: 'Start the conversation' }
 // Round 2 (Nyah, 9 Dec: "just use a placeholder for now"; "a bit tentative about Aegean Escape"): the villa brand is not named
 // here, as on the live homepage. Each result has a painted placeholder in the paper frame until a real picture is chosen.
 // Round 3 (Nyah, 9 Dec): NySense added, without "Our Founder's Own Brand" on the homepage ("dont add founders own brand").
 // The property management company and the three portfolio jobs never get a picture: they keep their drawings.
 type Scn = 'dawn' | 'morning' | 'evening' | 'midday' | 'dusk'
-const workTop: { name: string; kind: string; result?: string; built: string; change?: { before: string; after: string }; scene?: Scn; doodle?: 'house' | 'counter' | 'screen' | 'laptop' }[] = [
-  { ...work.unnamed.items[0], doodle: 'house' },
-  { ...work.cards[1], name: 'A Five-Villa Vacation Rental Brand', kind: 'Direct booking', scene: 'dawn' },
-  { ...work.cards[2], kind: 'Online Shop', scene: 'morning' },
+const workTop: { name: string; kind: string; result?: string; built: string; change?: { before: string; after: string }; scene?: Scn; doodle?: 'house' | 'counter' | 'screen' | 'laptop'; big?: { n: string; l: string } }[] = [
+  { ...work.unnamed.items[0], doodle: 'house', big: { n: '4 → 1', l: 'days to pay landlords' } },
+  { ...work.cards[1], name: 'A Five-Villa Vacation Rental Brand', kind: 'Direct booking', scene: 'dawn', big: { n: '60%', l: 'more bookings' } },
+  { ...work.cards[2], kind: 'Online Shop', scene: 'morning', big: { n: '26 of 27', l: 'reviews gave five stars' } },
 ]
 const workMore: { name: string; kind: string; built: string; link?: { label: string; href: string }; doodle?: 'house' | 'counter' | 'screen' | 'laptop' | 'call'; scene?: Scn }[] = [
   { name: work.cards[0].name, kind: work.cards[0].kind, built: work.cards[0].built, link: work.cards[0].link, doodle: 'call' as const },
@@ -362,7 +368,9 @@ const workMore: { name: string; kind: string; built: string; link?: { label: str
 // The first sentence of a result is its headline; the rest follows in plain type.
 const first = (t: string) => { const m = t.match(/^(.+?[.?!])\s+([\s\S]+)$/); return m ? [m[1], m[2]] : [t, ''] }
 
-function PriceAndWork({ pictures, photos }: { pictures: Pictures; photos: Photos }) {
+// standout (TRY, 10 Dec; Nyah: the work "needs to stand out a little bit more"): each result leads with its figure, set large.
+// Every figure is already in the result's own words. Only the /home-next preview passes it.
+function PriceAndWork({ pictures, photos, standout = false }: { pictures: Pictures; photos: Photos; standout?: boolean }) {
   return (
     <>
       <section id="about" className="lw-section is-pale is-split" style={{ minHeight: 720 }}>
@@ -391,13 +399,13 @@ function PriceAndWork({ pictures, photos }: { pictures: Pictures; photos: Photos
             </p>
             <div className="lw-pl-start">
               <h3 className="lw-display">{priceConsult.h}</h3>
-              <p>{priceConsult.text} <Link href={ROUTES.services} className="lw-contact-link">{priceConsult.link}</Link></p>
+              <p>{priceConsult.text} <Link href="#call" className="lw-contact-link">{priceConsult.link}</Link></p>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="work" className="lw-section is-teal is-split">
+      <section id="work" className={`lw-section is-teal is-split${standout ? ' is-standout' : ''}`}>
         <div className="lw-hw">
           <div className="lw-hw-head">
             <h2 className="lw-display lw-h2">{work.h1}</h2>
@@ -407,6 +415,7 @@ function PriceAndWork({ pictures, photos }: { pictures: Pictures; photos: Photos
               <article key={w.name} className="lw-hw-case is-words">
                 {/* Round 7, 9 Dec: words only. The two "picture to come" frames could not ship; real pictures come later with Nyah's yes. */}
                 <div className="lw-hw-words">
+                {standout && w.big && <p className="lw-hw-big" aria-hidden="true"><span className="lw-display">{w.big.n}</span><small>{w.big.l}</small></p>}
                 <p className="lw-hw-kind">{w.name} · {w.kind}</p>
                 <h3 className="lw-display lw-hw-result"><Link href={ROUTES.work} className="lw-hw-resultlink">{first(w.result ?? '')[0]}</Link></h3>
                 {w.change && (
@@ -449,8 +458,8 @@ function PriceAndWork({ pictures, photos }: { pictures: Pictures; photos: Photos
 
 // The price list and the work are two sections (d93, made real 10 Dec). The section this replaced is in
 // website-current/2026-12-10_before-prices-and-work-split/ and commit f2c22b5.
-export function AboutHome({ pictures = 'painted', photos = {} }: { pictures?: Pictures; photos?: Photos }) {
-  return <PriceAndWork pictures={pictures} photos={photos} />
+export function AboutHome({ pictures = 'painted', photos = {}, standout = false }: { pictures?: Pictures; photos?: Photos; standout?: boolean }) {
+  return <PriceAndWork pictures={pictures} photos={photos} standout={standout} />
 }
 
 // 7. Questions. The list lives in src/content/home-faq.ts so the page and the FAQ data for Google read the same words.
