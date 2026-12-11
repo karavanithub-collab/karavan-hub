@@ -26,11 +26,16 @@ type Props = {
   voice?: 'team' | 'nyah'
   // Up to three promises shown beside the form, where the owner decides (28 Nov).
   promises?: string[]
+  // TRY, 11 Dec (the /home-next preview only): the tap questions to show in place of the usual three, and a line under the heading.
+  taps?: { name: string; question: string; options: string[] }[]
+  lead?: string
+  // An optional one-line box, shown once one of these answers is tapped (Nyah, 11 Dec: like an intake form, "it's not required").
+  more?: { label: string; after: string[] }
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-export function CallTap({ heading, note, anyBusiness = false, keepPlan = false, voice = 'team', promises }: Props) {
+export function CallTap({ heading, note, anyBusiness = false, keepPlan = false, voice = 'team', promises, taps = callForm.taps, lead, more }: Props) {
   const nyah = voice === 'nyah'
   const pathname = usePathname()
   const id = useId()
@@ -38,6 +43,8 @@ export function CallTap({ heading, note, anyBusiness = false, keepPlan = false, 
   const [name, setName] = useState('')
   const [contact, setContact] = useState('')
   const [website, setWebsite] = useState('')
+  const [extra, setExtra] = useState('')
+  const showMore = !!more && Object.values(picks).some((v) => more.after.includes(v))
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
   const [errors, setErrors] = useState<{ name?: string; contact?: string }>({})
   const nameRef = useRef<HTMLInputElement>(null)
@@ -66,7 +73,7 @@ export function CallTap({ heading, note, anyBusiness = false, keepPlan = false, 
       const res = await fetch('/api/call', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name.trim(), contact: contact.trim(), ...picks, page: pathname, website }),
+        body: JSON.stringify({ name: name.trim(), contact: contact.trim(), ...picks, ...(showMore && extra.trim() ? { note: extra.trim() } : {}), page: pathname, website }),
       })
       setState(res.ok ? 'sent' : 'failed')
     } catch {
@@ -79,6 +86,7 @@ export function CallTap({ heading, note, anyBusiness = false, keepPlan = false, 
       <div className="lw-call lw-p-call">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <h2 className="lw-display">{heading}</h2>
+          {lead && <p className="lw-call-lead">{lead}</p>}
           {note && <div><span className="lw-p-missing">{note}</span></div>}
           <div className="lw-p-call-lines">
             {/* Shown only once a business phone number is set in src/content/site.ts (Nyah, 30 Nov: no number until the VoIP line exists). */}
@@ -109,7 +117,7 @@ export function CallTap({ heading, note, anyBusiness = false, keepPlan = false, 
           </div>
         ) : (
           <form className="lw-form lw-tapform" onSubmit={submit} noValidate>
-            {callForm.taps.map((tap) => (
+            {taps.map((tap) => (
               <fieldset key={tap.name} className="lw-tap-set">
                 <legend>{tap.question}</legend>
                 <div className="lw-tap-row">
@@ -121,6 +129,8 @@ export function CallTap({ heading, note, anyBusiness = false, keepPlan = false, 
                         value={option}
                         checked={picks[tap.name] === option}
                         onChange={() => setPicks((p) => ({ ...p, [tap.name]: option }))}
+                        // A second tap on a chosen answer clears it (11 Dec, Impeccable): the question can be skipped.
+                        onClick={() => { if (picks[tap.name] === option) setPicks((p) => { const n = { ...p }; delete n[tap.name]; return n }) }}
                       />
                       <span>{option}</span>
                     </label>
@@ -128,6 +138,16 @@ export function CallTap({ heading, note, anyBusiness = false, keepPlan = false, 
                 </div>
               </fieldset>
             ))}
+            {more && (
+              <div className="lw-tap-live" aria-live="polite">
+                {showMore && (
+                  <label className="lw-tap-more">
+                    {more.label}
+                    <input type="text" value={extra} maxLength={300} onChange={(e) => setExtra(e.target.value)} />
+                  </label>
+                )}
+              </div>
+            )}
             <label>
               {callForm.nameLabel}
               <input ref={nameRef} type="text" value={name} autoComplete="name" required

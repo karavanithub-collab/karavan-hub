@@ -39,7 +39,7 @@ export const whoWeHelp = {
   pageH1: "Six Kinds of Business We've Studied Closely",
   pageIntro: "We work with any owner-run business. For these six we've done the homework: the problems owners name most, what we'd set up first and what it costs. Don't see yours? Book a free call anyway.",
   // The line the homepage band ends on (copy deck wording).
-  bandClose: "Don't see your business? Book a free call anyway.",
+  bandClose: "Not on the list? We work with other Small Businesses too.", // 10 Dec (Nyah: the minor fixes; no "free", no "anyway"). Was "Don't see your business? Book a free call anyway."
   // The line the index page and every sector page end on (sector drafts, section 8).
   indexClose: "Don't see your business here? Book a call anyway.",
   // The Who We Help page's Google description, without the serving line (the page adds it). The draft one shows in the dev server only.

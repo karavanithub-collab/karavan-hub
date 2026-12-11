@@ -82,6 +82,7 @@ export async function POST(req: NextRequest) {
             ${row('Fix first', clean(body.fixFirst, 80))}
             ${row('When', clean(body.when, 80))}
             ${row('First step budget', clean(body.budget, 80))}
+            ${row('In their words', clean(body.note, 300))}
           </table>
         </div>`,
     })

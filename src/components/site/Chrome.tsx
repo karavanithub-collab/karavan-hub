@@ -43,11 +43,12 @@ export function SiteNav() {
 }
 
 // next (TRY, 10 Dec; Nyah: "the footer definitely needs improvement"): the same words and links, set in columns.
-// Only the /home-next preview passes it; every live page keeps the footer below.
+// Made real on the homepage, 11 Dec (Nyah: "Yes, make real"): the homepage passes `cols`; the other pages keep the footer below
+// until she says yes to the column footer on every page.
 const footServices: [string, string][] = [['/services/websites-and-branding', 'Websites and Branding'], ['/services/automation', 'AI and Workflow Automation'], ['/services/custom-software', 'Custom Software'], ['/services/security-check', 'Security Check']]
 function SiteFooterNext() {
   return (
-    <footer className="lw-footer is-next">
+    <footer className="lw-footer is-cols">
       <div className="lw-ft-brand">
         <Link href={HOME} className="lw-footer-logo" aria-label="Karavan IT Hub, home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -55,16 +56,22 @@ function SiteFooterNext() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="is-plain" src="/images/logo/karavan-logo-on-light.svg" alt="" width={955} height={283} loading="lazy" />
         </Link>
-        <p className="lw-footer-about"><strong>{OFFER_LINE}</strong><br />{AREA_LINE}</p>
+        {/* 11 Dec (Nyah: "Yes, drop it"): no bold services line here; the Services column says it. */}
+        <p className="lw-footer-about">{AREA_LINE}</p>
+        {/* 11 Dec (Nyah: "showcase proudly Canadian on there with the Canadian flag"). The flag is drawn, so it shows on every device. */}
+        <p className="lw-ft-ca">
+          <svg viewBox="0 0 9600 4800" width="36" height="18" role="img" aria-label="The Canadian flag"><path fill="#d52b1e" d="m0 0h2400l99 99h4602l99-99h2400v4800h-2400l-99-99h-4602l-99 99H0z" /><path fill="#fff" d="m2400 0h4800v4800h-4800zm2490 4430-45-863a95 95 0 0 1 111-98l859 151-116-320a65 65 0 0 1 20-73l941-762-212-99a65 65 0 0 1-34-79l186-572-542 115a65 65 0 0 1-73-38l-105-247-423 454a65 65 0 0 1-111-57l204-1052-327 189a65 65 0 0 1-91-27l-332-652-332 652a65 65 0 0 1-91 27l-327-189 204 1052a65 65 0 0 1-111 57l-423-454-105 247a65 65 0 0 1-73 38l-542-115 186 572a65 65 0 0 1-34 79l-212 99 941 762a65 65 0 0 1 20 73l-116 320 859-151a95 95 0 0 1 111 98l-45 863z" /></svg>
+          <span>Proudly Canadian</span>
+        </p>
       </div>
       <nav className="lw-ft-cols" aria-label="Footer">
         <div>
-          <h2 className="lw-ft-h">Services</h2>
+          <p className="lw-ft-h">Services</p>
           {footServices.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
           <Link href={ROUTES.services}>All Services</Link>
         </div>
         <div>
-          <h2 className="lw-ft-h">Company</h2>
+          <p className="lw-ft-h">Company</p>
           <Link href={ROUTES.whoWeHelp}>Who We Help</Link>
           <Link href={ROUTES.work}>Work</Link>
           <Link href={ROUTES.about}>About</Link>
@@ -73,15 +80,15 @@ function SiteFooterNext() {
         </div>
       </nav>
       <div className="lw-ft-end">
-        <span>© 2026 Karavan IT Hub · Pelham, Ontario · Canadian-owned</span>
+        <span>© 2026 Karavan IT Hub · Pelham, Ontario</span>
         <span><Link href={ROUTES.privacy}>Privacy</Link><Link href={ROUTES.terms}>Terms</Link></span>
       </div>
     </footer>
   )
 }
 
-export function SiteFooter({ next = false }: { next?: boolean } = {}) {
-  if (next) return <SiteFooterNext />
+export function SiteFooter({ cols = false }: { cols?: boolean } = {}) {
+  if (cols) return <SiteFooterNext />
   return (
     <footer className="lw-footer">
       <Link href={HOME} className="lw-footer-logo" aria-label="Karavan IT Hub, home">

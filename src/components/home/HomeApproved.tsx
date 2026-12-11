@@ -519,13 +519,16 @@ export function StickyBook() {
     const hero = document.getElementById('top')
     const call = document.getElementById('call')
     if (!hero || !call || typeof IntersectionObserver === 'undefined') return
-    const seen = { hero: true, call: false }
+    // 11 Dec (Impeccable): the bar also hides while the footer is on screen, so it never covers the last lines.
+    const foot = document.querySelector('footer')
+    const seen = { hero: true, call: false, foot: false }
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.target === hero) seen.hero = e.isIntersecting; else seen.call = e.isIntersecting })
-      setShow(!seen.hero && !seen.call)
+      entries.forEach((e) => { if (e.target === hero) seen.hero = e.isIntersecting; else if (e.target === call) seen.call = e.isIntersecting; else seen.foot = e.isIntersecting })
+      setShow(!seen.hero && !seen.call && !seen.foot)
     })
     io.observe(hero)
     io.observe(call)
+    if (foot) io.observe(foot)
     return () => io.disconnect()
   }, [])
   return (

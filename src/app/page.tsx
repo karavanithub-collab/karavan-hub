@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { SiteNav, SiteFooter } from '@/components/site/Chrome'
 import { WhoWeHelp } from '@/components/site/WhoWeHelp'
 import { CallTap } from '@/components/site/CallTap'
+import { InsightsHome } from '@/components/home/InsightsHome'
 import { HeroHome, StatementHome, FixHome, StepsHome, AboutHome, FaqHome, StickyBook, type Photos } from '@/components/home/HomeApproved'
 import { SERVING_LINE } from '@/content/site'
 import { JsonLd, websiteLd, faqLd } from '@/components/site/JsonLd'
@@ -72,11 +73,18 @@ export default function Home() {
       <FixHome pictures="polaroid" photos={photos} />
       <WhoWeHelp />
       <StepsHome pictures="polaroid" photos={photos} />
-      {/* TRY, 9 Dec: the price list and the work as two sections. Dev preview only; a built site keeps the live section. */}
       <AboutHome pictures="polaroid" photos={photos} />
+      {/* Insights, the form and the footer (11 Dec 2026; Nyah: "Yes, make real"; Impeccable 26 / 26 / 25).
+          Insights sits above the questions, so the page ends questions, then the form.
+          The form asks one thing, what they are looking for (sent as fixFirst, so the email needs no change), with an
+          optional line for "Not Sure Yet" and "Something Else"; no budget question (Nyah: "No budget").
+          The footer is in columns with "Proudly Canadian"; the other pages keep the old footer until she says yes. */}
+      <InsightsHome />
       <FaqHome mark photo={FAQ_PHOTO} />
-      <CallTap heading="Tell Us the Slow Part of Your Week." />
-      <SiteFooter />
+      <CallTap heading="Tell Us What You’re Looking For." lead="Leave your name and a phone number or email, and our team gets back to you within one business day."
+        taps={[{ name: 'fixFirst', question: 'Pick the closest one (you can skip this)', options: ['Website Design', 'Custom Software', 'Dashboards', 'Workflow Automation', 'AI Consulting', 'Cybersecurity', 'Not Sure Yet', 'Something Else'] }]}
+        more={{ label: 'Tell us in a line (optional)', after: ['Not Sure Yet', 'Something Else'] }} />
+      <SiteFooter cols />
       <StickyBook />
       <JsonLd data={websiteLd} />
       <JsonLd data={faqLd(homeFaqs)} />
