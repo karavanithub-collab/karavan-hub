@@ -44,3 +44,6 @@ src/app/photo-try/
 src/app/home-next/
 
 # 11 Dec: the new Services page preview (dev server only).
+
+# 14 Dec: the Services page second round preview (dev server only).
+src/app/services-next/

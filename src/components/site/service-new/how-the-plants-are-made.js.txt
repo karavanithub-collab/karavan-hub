@@ -1,0 +1,52 @@
+// Makes the three brush-ink plants (seedling, sapling, tree) as plain SVG path strings. Seeded, so a re-run gives the same drawing.
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+const f=n=>Math.round(n*10)/10
+function brush(pts,w0,w1,r){ // a tapered stroke as a filled shape, edges a little uneven
+  const L=[],R=[];const n=pts.length
+  for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)];let dx=b[0]-a[0],dy=b[1]-a[1];const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d
+    const t=i/(n-1);let w=(w0+(w1-w0)*t)*(0.85+0.3*r());if(i===n-1)w*=0.35
+    L.push([pts[i][0]-dy*w/2,pts[i][1]+dx*w/2]);R.push([pts[i][0]+dy*w/2,pts[i][1]-dx*w/2])}
+  const all=L.concat(R.reverse());return 'M'+all.map(p=>f(p[0])+' '+f(p[1])).join('L')+'Z'}
+function quad(a,c,b,n=10){const o=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;o.push([u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]])}return o}
+function dab(x,y,ang,len,wid){ // one press of the brush: an almond
+  const c=Math.cos(ang),s=Math.sin(ang);const P=(u,v)=>f(x+u*c-v*s)+' '+f(y+u*s+v*c)
+  return `M${P(0,0)}Q${P(len*0.45,-wid)} ${P(len,0)}Q${P(len*0.55,wid*0.8)} ${P(0,0)}Z`}
+function plant(seed,o){const r=rng(seed);const r2=rng(seed+101);const ink=[],leaves=[],soft=[],fruit=[],hi=[],wash=[],cloud=[]
+  function grow(x,y,ang,len,w,depth){
+    const bend=(r()-0.5)*o.bend*2-o.lean*0.25
+    const ex=x+Math.cos(ang)*len,ey=y+Math.sin(ang)*len
+    const mx=(x+ex)/2-Math.sin(ang)*len*bend,my=(y+ey)/2+Math.cos(ang)*len*bend
+    const pts=quad([x,y],[mx,my],[ex,ey]);ink.push(brush(pts,w,w*(depth===o.depth?0.62:0.5),r))
+    if(w>1.6){wash.push(brush(pts.map(p=>[p[0]+w*0.45,p[1]+w*0.15]),w*2.2,w*1.3,r2))}
+    if(depth>=o.depth-1&&w>4){const sh=pts.slice(1,-2).map((p,i)=>[p[0]+w*0.16*(i%2?1:0.6),p[1]]);hi.push(brush(sh,w*0.13,w*0.05,r));if(depth===o.depth){const s2=pts.slice(2,-3).map(p=>[p[0]-w*0.2,p[1]]);hi.push(brush(s2,w*0.08,w*0.04,r))}}
+    const endAng=Math.atan2(ey-my,ex-mx)
+    if(depth===0||w<0.9){const k=o.leafMin+Math.floor(r()*o.leafVar)
+      for(let i=0;i<k;i++){const t=0.35+0.65*r();const p=pts[Math.min(pts.length-1,Math.round(t*(pts.length-1)))]
+        const la=endAng+(r()-0.5)*1.9;const ll=o.leaf*(0.75+0.5*r());const d=dab(p[0]+(r()-0.5)*5,p[1]+(r()-0.5)*5,la,ll,ll*0.36)
+        ;(r()<0.3?soft:leaves).push(d)}
+      cloud.push([f(ex),f(ey),f(Math.min(o.leaf*1.2,10.5)*(0.85+0.5*r2()))])
+      if(o.fruit&&r()<o.fruit)fruit.push([f(ex+(r()-0.5)*8),f(ey+4+r()*5)])
+      return}
+    const kids=r()<o.three?3:2
+    for(let i=0;i<kids;i++){const spread=(i-(kids-1)/2)*o.spread*(0.8+0.5*r())
+      grow(ex,ey,endAng+spread-o.lean*(0.6+0.6*r()),len*(o.shrink+0.12*(r()-0.5)),w*0.6,depth-1)}
+    if(depth>=2&&r()<0.6){const p=pts[5];grow(p[0],p[1],ang+(r()<0.5?-1:1)*(0.7+0.4*r())-o.lean*0.5,len*0.55,w*0.42,Math.max(0,depth-2))}
+  }
+  grow(o.x,160,-Math.PI/2+o.tilt,o.len,o.w,o.depth)
+  // roots: two short flicks at the foot
+  ink.push(brush(quad([o.x-1,157],[o.x-o.w*1.2,160],[o.x-o.w*2.6,163]),o.w*0.55,0.6,r))
+  ink.push(brush(quad([o.x+1,157],[o.x+o.w*1.1,161],[o.x+o.w*2.4,162]),o.w*0.5,0.6,r))
+  // the ground: one long sweep of the brush, then a dry second pass
+  const g1=brush(quad([o.gx0,170],[(o.gx0+o.gx1)/2,157],[o.gx1,161],22),1,4.6,r).replace(/Z$/,'Z')
+  const g2=brush(quad([o.gx0+18,173],[(o.gx0+o.gx1)/2,165],[o.gx1-26,166],14),0.6,1.8,r)
+  wash.push(brush(quad([o.gx0+14,173],[(o.gx0+o.gx1)/2,165],[o.gx1-4,168],14),3,10,r2))
+  return {wash:wash.join(''),cloud,hi:hi.join(""),ink:ink.join(''),leaves:leaves.join(''),soft:soft.join(''),ground:g1+g2,fruit}}
+const out=[
+  plant(11,{x:112,len:34,w:5,depth:1,bend:0.34,lean:0.3,tilt:-0.14,spread:1.1,shrink:0.85,three:0,leaf:21,leafMin:2,leafVar:2,gx0:40,gx1:172}),
+  plant(53,{x:120,len:48,w:8.5,depth:2,bend:0.4,lean:0.26,tilt:-0.12,spread:0.85,shrink:0.78,three:0.35,leaf:13.5,leafMin:3,leafVar:3,gx0:26,gx1:182}),
+  plant(7,{x:120,len:46,w:16,depth:4,bend:0.5,lean:0.26,tilt:-0.1,spread:0.8,shrink:0.76,three:0.25,leaf:9.5,leafMin:3,leafVar:3,fruit:0.16,gx0:12,gx1:196}),
+]
+require('fs').writeFileSync('brush.json',JSON.stringify(out));
+const svg=p=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="400"><rect width="200" height="180" fill="#FFFCF7"/><path d="${p.soft}" fill="#7FAE93"/><path d="${p.ground}${p.ink}${p.leaves}" fill="#0F4C52"/>${p.fruit.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="2.6" fill="#E08F6E"/>`).join('')}</svg>`
+require('fs').writeFileSync('brush-test.html','<body style="margin:0;display:flex;background:#EBDDD0">'+out.map(svg).join('')+'</body>')
+console.log(out.map(p=>[p.ink.length,p.leaves.length,p.fruit.length]))

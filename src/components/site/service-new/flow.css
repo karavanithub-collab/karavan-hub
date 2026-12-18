@@ -1,0 +1,254 @@
+/* TRY, 14 Dec 2026: one worked example, Cohere's pattern in our look. Dev-only (this folder is git-ignored). */
+.fx-page #example { background: var(--canvas, #EAE1D6); padding: 150px 44px 96px; }
+.fx-page .fx-head { max-width: 1280px; margin: 0 auto 44px; }
+.fx-page .fx-kicker { font-size: 15px; font-weight: 600; color: var(--teal-ink, #1F5F5E); margin: 0 0 12px; }
+.fx-page .fx-head h2 { margin: 0; max-width: 16ch; text-wrap: balance; }
+.fx-page .fx-lead { margin: 18px 0 0; max-width: 56ch; font-size: 19px; line-height: 29px; }
+
+/* Round 2: one leaf block that holds everything (Cohere's block, our look). */
+.fx-block { position: relative; max-width: 1280px; margin: 0 auto; border-radius: 16px; overflow: hidden; background: #1d4a36; color: #FFFCF7; padding: 28px 40px 28px; }
+.fx-leaf { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.74) saturate(.9); }
+.fx-block::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(8,32,23,.62), rgba(8,32,23,.30) 55%, rgba(8,32,23,.12)); }
+.fx-block > :not(.fx-leaf) { position: relative; z-index: 2; }
+
+.fx-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin: 0 0 40px; }
+.fx-tabs button { position: relative; display: flex; align-items: center; gap: 10px; padding: 14px 8px 14px 0; background: none; border: 0; border-top: 2px solid rgba(255,252,247,.28); color: rgba(255,252,247,.72); font: inherit; font-size: 15.5px; font-weight: 600; text-align: left; cursor: pointer; }
+.fx-tabs button:hover { color: #FFFCF7; }
+.fx-tabs button.is-done, .fx-tabs button.is-on { border-top-color: #FFFCF7; }
+.fx-tabs button.is-on { color: #FFFCF7; }
+.fx-tabs button:focus-visible { outline: 2px solid #FFFCF7; outline-offset: 3px; border-radius: 4px; }
+.fx-num { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; font-size: 13.5px; }
+.fx-tabs .is-on .fx-num { background: #FFFCF7; border-color: #FFFCF7; color: #173F2E; }
+
+.fx-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; min-height: 430px; }
+@media (prefers-reduced-motion: no-preference) { .fx-body { animation: fx-in .26s ease-out both; } @keyframes fx-in { from { opacity: 0; transform: translateY(8px); } } }
+.fx-stepname { margin: 0 0 18px; font-size: 44px; line-height: 1.05; color: #FFFCF7; }
+.fx-stepname span { display: block; font-family: var(--font-sans, inherit); font-size: 14px; line-height: 20px; font-weight: 600; color: rgba(255,252,247,.78); margin-bottom: 8px; }
+.fx-note { display: inline-block; margin: 0 0 22px; max-width: 330px; padding: 12px 16px 14px; background: var(--peach); color: var(--ink); font-size: 24px; line-height: 1.1; border-radius: 3px; transform: rotate(-1.5deg); box-shadow: 0 6px 14px rgba(8,32,23,.3); }
+.fx-words p.fx-before, .fx-words p.fx-now { margin: 0 0 14px; max-width: 44ch; font-size: 17.5px; line-height: 27px; }
+.fx-words p b { display: block; font-size: 13px; line-height: 18px; font-weight: 600; margin-bottom: 2px; color: rgba(255,252,247,.78); }
+.fx-before { color: rgba(255,252,247,.84); }
+.fx-now { color: #FFFCF7; }
+.fx-check { display: flex; align-items: center; gap: 8px; width: fit-content; margin: 6px 0 0; padding: 9px 14px; border-radius: 10px; background: #FFFCF7; color: var(--ink); font-weight: 600; font-size: 15.5px; line-height: 22px; }
+.fx-check svg { width: 15px; height: 15px; color: #1F5F5E; flex: none; }
+.fx-screenwrap { width: min(460px, 100%); justify-self: center; }
+
+.fx-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 36px; }
+.fx-cap { margin: 0; font-size: 21px; color: #FFFCF7; }
+.fx-nav { display: flex; gap: 10px; }
+.fx-nav button { padding: 11px 20px; border-radius: 999px; border: 1.5px solid rgba(255,252,247,.6); background: none; color: #FFFCF7; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.fx-nav button:disabled { opacity: .4; cursor: default; }
+.fx-nav button.is-next { background: #FFFCF7; border-color: #FFFCF7; color: #173F2E; }
+.fx-nav button:focus-visible { outline: 2px solid #FFFCF7; outline-offset: 3px; }
+
+.fx-screen { --ex: #3F4E8C; --ex-soft: #E4E7F4; background: #FFFCF7; color: var(--ink); border-radius: 16px; padding: 16px 18px 18px; box-shadow: 0 2px 0 rgba(27,43,45,.06), 0 14px 30px rgba(10,36,26,.28); display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 21px; }
+.fx-bar { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(27,43,45,.12); font-size: 13.5px; font-weight: 600; color: rgba(27,43,45,.66); }
+.fx-bar span { font-weight: 400; }
+.fx-chip { margin: 0; align-self: center; font-size: 13px; padding: 4px 12px; border-radius: 999px; background: var(--ex-soft); }
+.fx-thread { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.fx-thread li { max-width: 86%; padding: 10px 13px; border-radius: 16px; }
+.fx-thread .is-us { align-self: flex-end; background: var(--ex); color: #FFFCF7; border-bottom-right-radius: 5px; }
+.fx-thread .is-them { align-self: flex-start; background: var(--blush, #F3E1DA); border-bottom-left-radius: 5px; }
+.fx-rows { list-style: none; margin: 0; padding: 0; }
+.fx-rows li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; }
+.fx-rows li + li { border-top: 1px solid rgba(27,43,45,.12); }
+.fx-rows span { font-weight: 600; }
+.fx-rows small { display: block; font-weight: 400; font-size: 13px; line-height: 18px; color: rgba(27,43,45,.66); }
+.fx-rows b { font-weight: 600; text-align: right; }
+.fx-rows em { font-style: normal; font-weight: 600; font-size: 13px; padding: 3px 11px; border-radius: 999px; background: var(--blush, #F3E1DA); white-space: nowrap; }
+.fx-rows em.is-fine { background: var(--ex-soft); }
+.fx-btn { margin: 0; align-self: flex-end; padding: 9px 18px; border-radius: 999px; background: var(--ex); color: #FFFCF7; font-weight: 600; font-size: 14px; }
+.fx-day { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.fx-day li { display: flex; gap: 12px; align-items: baseline; padding: 10px 12px; border-radius: 10px; background: #F6F1EA; }
+.fx-day i { font-style: normal; font-size: 13px; color: rgba(27,43,45,.66); width: 38px; flex: none; }
+.fx-day span { font-weight: 600; }
+.fx-day small { display: block; font-weight: 400; font-size: 13px; color: rgba(27,43,45,.7); }
+.fx-day .is-new { background: var(--ex-soft); box-shadow: inset 3px 0 0 var(--ex); }
+.fx-ticks { list-style: none; margin: 0; padding: 10px 0 0; border-top: 1px solid rgba(27,43,45,.12); display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
+.fx-ticks li { display: inline-flex; align-items: center; gap: 6px; }
+.fx-ticks svg { width: 14px; height: 14px; color: var(--ex); }
+
+@media (max-width: 1100px) { .fx-tabname { font-size: 14px; } .fx-body { gap: 32px; } .fx-stepname { font-size: 38px; } }
+@media (max-width: 900px) {
+  .fx-page #example { padding: 120px 16px 72px; }
+  .fx-block { padding: 20px 18px 22px; }
+  .fx-tabs { margin-bottom: 22px; gap: 6px; }
+  .fx-tabs button { padding: 12px 0 4px; justify-content: center; }
+  .fx-tabname { display: none; }
+  .fx-num { width: 34px; height: 34px; font-size: 15px; }
+  .fx-body { grid-template-columns: 1fr; gap: 22px; min-height: 0; }
+  .fx-stepname { font-size: 34px; margin-bottom: 14px; }
+  .fx-note { font-size: 21px; margin-bottom: 16px; }
+  .fx-foot { flex-direction: column-reverse; align-items: stretch; margin-top: 22px; gap: 12px; }
+  .fx-nav button { flex: 1; }
+  .fx-cap { text-align: center; font-size: 19px; }
+}
+
+/* After Impeccable's read (24 / 21 / 20 as built): its craft fixes A1 to A5. */
+.fx-block { scroll-margin-top: 76px; }
+.fx-tabs { display: flex; }
+.fx-tabs button { flex: 1 1 auto; }
+.fx-tabname { white-space: nowrap; }
+@media (max-height: 760px) and (min-width: 901px) { .fx-tabs { margin-bottom: 22px; } .fx-body { min-height: 380px; } .fx-foot { margin-top: 20px; } }
+/* tablets keep two columns and the tab names */
+@media (min-width: 701px) and (max-width: 900px) {
+  .fx-tabs button { justify-content: flex-start; padding: 12px 6px 12px 0; gap: 7px; font-size: 13.5px; }
+  .fx-tabname { display: inline; font-size: 13.5px; }
+  .fx-num { width: 26px; height: 26px; font-size: 13px; }
+  .fx-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; min-height: 470px; align-items: center; }
+  .fx-foot { flex-direction: row; align-items: center; }
+  .fx-nav button { flex: none; }
+  .fx-cap { text-align: left; }
+}
+/* phones: Back and Next stay at the foot of the screen while the block is on it */
+@media (max-width: 700px) {
+  .fx-block { overflow: clip; }
+  .fx-nav { position: sticky; bottom: 12px; z-index: 3; padding: 8px; border-radius: 999px; background: rgba(12,40,28,.86); }
+  .fx-nav button { white-space: nowrap; padding: 12px 16px; }
+  .fx-nav button:not(.is-next) { flex: none; }
+  .fx-foot { flex-direction: column; }
+  .fx-cap { order: -1; }
+}
+/* the sticky row has to be the block's own child, or it has nowhere to travel */
+@media (max-width: 700px) {
+  .fx-foot { display: contents; }
+  .fx-cap { position: relative; z-index: 2; margin-top: 18px; }
+  .fx-nav { margin-top: 12px; }
+}
+/* Phones (Nyah, 14 Dec: "Yes, screen first"): the step name, the peach note, then the example screen, then Before and Now. */
+@media (max-width: 700px) {
+  .fx-body { display: flex; flex-direction: column; gap: 0; }
+  .fx-words { display: contents; }
+  .fx-stepname { order: 1; }
+  .fx-note { order: 2; align-self: flex-start; margin-bottom: 18px; }
+  .fx-screenwrap { order: 3; width: 100%; margin-bottom: 20px; }
+  .fx-before { order: 4; }
+  .fx-now { order: 5; }
+  .fx-check { order: 6; }
+}
+/* For a higher score (the review's B items that are only craft): the "person still checks" line is a quiet outline,
+   so the one white thing on the left no longer competes with the white screen and the white Next button; and the
+   pretend buttons inside the example read as a status, not as something to tap. */
+.fx-check { background: rgba(255,252,247,.10); border: 1.5px solid rgba(255,252,247,.55); color: #FFFCF7; }
+.fx-check svg { color: #FFFCF7; }
+.fx-btn { align-self: flex-start; padding: 5px 12px; border-radius: 8px; background: var(--ex-soft); color: var(--ink); font-size: 13.5px; }
+@media (max-width: 700px) { .fx-body { align-items: stretch; } .fx-check { align-self: flex-start; } }
+/* After the re-score (26 / 25 / 23): its remaining craft fixes. */
+@media (max-width: 700px) { .fx-nav { background: #0F2E21; box-shadow: 0 0 0 1px rgba(255,252,247,.14), 0 10px 24px rgba(6,24,17,.45); } .fx-nav button:not(.is-next) { background: #0F2E21; } }
+@media (min-width: 701px) { .fx-words { align-self: start; } }
+@media (max-width: 345px) { .fx-nav { margin-inline: -10px; gap: 6px; } .fx-nav button { padding: 12px; font-size: 14px; } }
+/* Nyah, 14 Dec: "Yes, no box": the "person still checks" line is a tick and words. */
+.fx-check { border: 0; background: none; padding: 0; }
+/* TRY (her yes owed): on phones the six steps are named chips in a row that slides sideways. */
+@media (max-width: 700px) {
+  .fx-tabs { gap: 8px; margin: 0 -18px 20px; padding: 2px 18px 4px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .fx-tabs::-webkit-scrollbar { display: none; }
+  .fx-tabs button { flex: none; scroll-snap-align: center; border: 1.5px solid rgba(255,252,247,.45); border-radius: 999px; padding: 6px 14px 6px 6px; gap: 8px; font-size: 15px; }
+  .fx-tabs button.is-done { border-color: rgba(255,252,247,.8); }
+  .fx-tabs button.is-on { background: #FFFCF7; border-color: #FFFCF7; color: #173F2E; }
+  .fx-tabs .is-on .fx-num { background: #173F2E; border-color: #173F2E; color: #FFFCF7; }
+  .fx-tabname { display: inline; font-size: 15px; }
+  .fx-num { width: 28px; height: 28px; font-size: 13.5px; }
+  .fx-stepname span { display: none; }
+}
+/* After the third read (27 / 27 / 25): the craft fixes left. */
+@media (max-width: 700px) {
+  .fx-tabs { padding-block: 6px; }
+  .fx-tabs button:focus-visible { border-radius: 999px; outline: 2px solid #F3C9B5; outline-offset: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .fx-tabs { scroll-behavior: auto; } }
+@media (min-width: 701px) and (max-width: 760px) { .fx-num { width: 22px; height: 22px; font-size: 12px; } .fx-tabname, .fx-tabs button { font-size: 12.5px; } .fx-tabs button { gap: 5px; } }
+@media (min-width: 701px) { .fx-nav button.is-next { min-width: 190px; } }
+
+/* 15 Dec: the Custom Software block. Its example is another business, so its screens get their own colour
+   (warm clay; never green on the green leaf, never our lilac). */
+.fx-block[data-flow="software"] .fx-screen { --ex: #9A532B; --ex-soft: #F5E6D8; }
+
+/* 15 Dec, after Impeccable's read of the Custom Software block (24 / 25 / 24). Its craft fixes A1 to A5:
+   A1 a pill that needs attention is clay, so "Low" no longer looks like "Fine";
+   A2 the words keep one width on computers, so the block stays one height from part to part;
+   A3 the parts have no order, so an earlier tab is not drawn as "done";
+   A5 on small phones the screen's top bar stays on one line. */
+.fx-block[data-flow="software"] .fx-rows em:not(.is-fine) { background: var(--ex); color: #FFFCF7; }
+@media (min-width: 901px) {
+  .fx-block[data-flow="software"] .fx-note { max-width: 440px; }
+  .fx-block[data-flow="software"] .fx-before, .fx-block[data-flow="software"] .fx-now { max-width: 52ch; }
+}
+.fx-block[data-flow="software"] .fx-tabs button.is-done { border-top-color: rgba(255,252,247,.28); }
+@media (max-width: 700px) { .fx-block[data-flow="software"] .fx-tabs button.is-done { border-color: rgba(255,252,247,.45); } }
+@media (max-width: 400px) {
+  .fx-block[data-flow="software"] .fx-bar { font-size: 12.5px; gap: 8px; }
+  .fx-block[data-flow="software"] .fx-bar span { text-align: right; white-space: nowrap; }
+}
+
+/* 15 Dec (Nyah: "Yes, remove them"): the Custom Software block has no step numbers. Its tabs are plain names;
+   on phones the chips get even padding now that no number sits at their left. */
+@media (max-width: 700px) { .fx-block[data-flow="software"] .fx-tabs button { padding: 8px 16px; } }
+
+
+/* 16 Dec 2026: the Website Design block. Rosewood screens (not our lilac, not green on the green leaf),
+   a search listing and a small first screen of the example site. */
+.fx-block[data-flow="websites"] .fx-screen { --ex: #8C3A4A; --ex-soft: #F6E3E4; }
+.fx-serp { border: 1px solid rgba(27,43,45,.12); border-radius: 12px; padding: 12px 14px; display: grid; gap: 4px; }
+.fx-serp p { margin: 0; }
+.fx-serp-url { font-size: 12.5px; opacity: .7; }
+.fx-serp-title { font-size: 17px; line-height: 23px; font-weight: 600; color: var(--ex); text-wrap: balance; }
+.fx-serp-desc { font-size: 14px; line-height: 20px; }
+.fx-site { background: var(--ex); color: #FFFCF7; border-radius: 12px; padding: 22px 18px; display: grid; gap: 10px; justify-items: start; }
+.fx-site p { margin: 0; }
+.fx-site-h { font-family: var(--font-display-lw), Georgia, serif; font-weight: 400; font-size: 24px; line-height: 28px; text-wrap: balance; }
+.fx-site-p { font-size: 14.5px; line-height: 21px; opacity: .92; }
+.fx-site-b { margin-top: 4px !important; background: #FFFCF7; color: var(--ex); font-weight: 600; font-size: 14px; padding: 8px 16px; border-radius: 999px; }
+@media (max-width: 400px) { .fx-block[data-flow="websites"] .fx-bar { font-size: 12.5px; gap: 8px; } .fx-block[data-flow="websites"] .fx-bar span { text-align: right; white-space: nowrap; } }
+
+/* After Impeccable (26 / 26 / 25), 16 Dec: A1 a pill that is not done reads differently from one that is; A2 the six
+   tabs fit a tablet; A3 Back does not shift on step 1; A4 tab names not chosen pass contrast on this lighter leaf. */
+.fx-block[data-flow="websites"] .fx-rows em:not(.is-fine) { background: var(--ex); color: #FFFCF7; }
+@media (min-width: 701px) and (max-width: 820px) { .fx-block[data-flow="websites"] .fx-tabs { gap: 2px; } .fx-block[data-flow="websites"] .fx-tabs button { gap: 5px; padding-right: 2px; } }
+@media (min-width: 701px) { .fx-block[data-flow="websites"] .fx-nav button.is-next { min-width: 204px; } }
+.fx-block[data-flow="websites"] .fx-tabs button:not(.is-on) { color: rgba(255,252,247,.86); }
+
+/* 16 Dec 2026: the Cybersecurity Check block. Deep blue screens (the same colour as its example on the Services
+   page), and the Custom Software block's rules for a block whose parts have no order. */
+.fx-block[data-flow="security"] .fx-screen { --ex: #1F5F73; --ex-soft: #D9EAEE; }
+.fx-block[data-flow="security"] .fx-rows em:not(.is-fine) { background: var(--ex); color: #FFFCF7; }
+@media (min-width: 901px) { .fx-block[data-flow="security"] .fx-note { max-width: 440px; } .fx-block[data-flow="security"] .fx-before, .fx-block[data-flow="security"] .fx-now { max-width: 52ch; } }
+.fx-block[data-flow="security"] .fx-tabs button.is-done { border-top-color: rgba(255,252,247,.28); }
+@media (max-width: 700px) { .fx-block[data-flow="security"] .fx-tabs button.is-done { border-color: rgba(255,252,247,.45); } .fx-block[data-flow="security"] .fx-tabs button { padding: 8px 16px; } }
+@media (max-width: 400px) { .fx-block[data-flow="security"] .fx-bar { font-size: 12.5px; gap: 8px; } .fx-block[data-flow="security"] .fx-bar span { text-align: right; white-space: nowrap; } }
+
+/* After Impeccable (25 / 25 / 24), 16 Dec: tab names not chosen pass contrast on this leaf; the report's top bar stays on one line at 320. */
+.fx-block[data-flow="security"] .fx-tabs button:not(.is-on) { color: rgba(255,252,247,.9); }
+@media (max-width: 345px) { .fx-block[data-flow="security"] .fx-bar { font-size: 11.5px; gap: 6px; } }
+
+/* 16 Dec 2026: the AI Consulting block. Ochre screens (the same colour as its example on the Services page). */
+.fx-block[data-flow="consulting"] .fx-screen { --ex: #8A6312; --ex-soft: #F6EBCD; }
+.fx-block[data-flow="consulting"] .fx-rows em:not(.is-fine) { background: var(--ex); color: #FFFCF7; }
+.fx-block[data-flow="consulting"] .fx-tabs button:not(.is-on) { color: rgba(255,252,247,.9); }
+@media (min-width: 901px) { .fx-block[data-flow="consulting"] .fx-note { max-width: 440px; } .fx-block[data-flow="consulting"] .fx-before, .fx-block[data-flow="consulting"] .fx-now { max-width: 52ch; } }
+@media (min-width: 701px) { .fx-block[data-flow="consulting"] .fx-nav button.is-next { min-width: 204px; } }
+@media (max-width: 400px) { .fx-block[data-flow="consulting"] .fx-bar { font-size: 12.5px; gap: 8px; } .fx-block[data-flow="consulting"] .fx-bar span { text-align: right; white-space: nowrap; } }
+
+/* After Impeccable (24 / 25 / 24), 16 Dec: one height at 1024 (the note sat 4px too low). */
+@media (min-width: 901px) and (max-width: 1100px) { .fx-block[data-flow="consulting"] .fx-note { margin-bottom: 16px; } }
+
+/* After Impeccable's read of the rebuilt Cybersecurity block (26 / 26 / 24), 16 Dec: A1 one height on short and
+   narrow computers; A2 a tighter phone, so the example screen and the "after" line are seen with less scrolling. */
+@media (max-height: 760px) and (min-width: 901px) { .fx-block[data-flow="security"] .fx-body { min-height: 412px; } }
+@media (min-width: 901px) and (max-width: 1000px) { .fx-block[data-flow="security"] .fx-body { min-height: 456px; } }
+@media (max-width: 700px) {
+  .fx-block[data-flow="security"] .fx-stepname { margin-bottom: 10px; }
+  .fx-block[data-flow="security"] .fx-note { margin-bottom: 14px; padding: 10px 14px 12px; }
+  .fx-block[data-flow="security"] .fx-screen { padding: 12px 16px 14px; gap: 8px; }
+  .fx-block[data-flow="security"] .fx-rows li { padding: 7px 0; }
+  .fx-block[data-flow="security"] .fx-screenwrap { margin-bottom: 16px; }
+  .fx-block[data-flow="security"] .fx-before, .fx-block[data-flow="security"] .fx-now { font-size: 16.5px; line-height: 25px; margin-bottom: 10px; }
+}
+
+/* TRY, 17 Dec: the block inside a real service page (services-next/automation). Less room above it: the page's own top sits there. */
+.fx-page.is-svc-page #example { padding-top: 88px; }
+.fx-page.is-svc-page .lw-sp-back { margin: 0 0 18px; font-size: 15px; }
+.fx-page.is-svc-page .lw-sp-back a { color: inherit; opacity: .8; text-underline-offset: 4px; }
+@media (max-width: 700px) { .fx-page.is-svc-page #example { padding-top: 56px; } }
+@media (min-width: 901px) { .fx-page.is-svc-page .fx-head h2 { max-width: 24ch; } }
+html.fx-on-screen .lw-stickybook { transform: translateY(140%); opacity: 0; pointer-events: none; }

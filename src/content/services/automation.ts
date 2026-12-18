@@ -11,11 +11,14 @@ export const automation: Service = {
     title: 'AI and Workflow Automation for Small Businesses | Karavan IT Hub, Niagara',
     // Ends with SERVING_LINE (src/content/site.ts). Keep the two the same.
     description:
-      'AI and workflow automation for owner-run businesses. We connect the tools you already pay for. Based in Niagara, Ontario. Serving businesses across Canada and the United States.',
+      // 18 Dec (keyword pass): opens with the phrase owners search, "AI automation for small business" (research Part 2, section 4).
+      'AI automation for Small Businesses: missed calls texted back, invoices that chase themselves, details typed once. From $2,000, plus HST. Based in Niagara, Ontario. Serving businesses across Canada and the United States.',
   },
   h1: 'Type It Once. The Rest Runs on Its Own.',
   label: 'AI and Workflow Automation · AI Chatbots and Assistants · API Integration',
-  lead: 'For owners who are still typing things in twice and chasing invoices at night. We connect the tools you already pay for, so those jobs happen on their own. Where AI saves time, we use it and tell you where. Anything that needs judgement goes to a person.',
+  // 18 Dec (Nyah: "Where AI saves time, we use it and tell you where. That doesn't make any sense"; shown to her, then "Yes, replace it").
+  // Before: 'For owners who are still typing things in twice and chasing invoices at night. We connect the tools you already pay for, so those jobs happen on their own. Where AI saves time, we use it and tell you where. Anything that needs judgement goes to a person.'
+  lead: "Still typing the same job in twice and chasing invoices at night? We connect the tools you already pay for, so a job is typed once, the invoice goes out, and the reminder sends itself. That's AI automation for Small Businesses, with a person making every decision that needs one.",
   card: "You type the same thing into two systems, and texts get buried while you're with a customer. We connect what you already pay for, so the work moves along on its own.",
   familiar: [
     'I type the same thing into two systems.',
@@ -89,6 +92,15 @@ export const automation: Service = {
   // "What We Won't Do" was folded into countOn on 28 Nov (d47 row 7).
   extras: [],
   faq: [
+    // 18 Dec (keyword pass): the two questions Google shows under "AI automation for small business". Prices are the tiers above; $199 is the support price.
+    {
+      q: 'Can you give me some examples of AI automation?',
+      a: "A missed call gets a text back that says it's automatic, and a person calls them back. An invoice is made from the quote, and a polite reminder follows if it isn't paid. A job's details are typed once and passed to your calendar and your books. Anything that needs judgement still goes to a person.",
+    },
+    {
+      q: 'How much does AI automation cost?',
+      a: 'Start is from $2,000, for one job that eats your week. Grow is from $5,500, for two or three jobs that connect. Both are plus HST, and bigger work gets a Custom quote. Monthly support is optional, from $199 a month, and the fees for your own tools stay in your name. Your own price comes in writing before any work starts.',
+    },
     {
       q: 'How will AI help my business?',
       a: "It takes the repeat work off your team, so they spend the day on the jobs only people can do. Most of it runs quietly in the background: details typed once and passed to every tool, invoices chased, the weekly report pulled together. Some of it talks to your customers, like a reply to an enquiry at 9 pm. Those are only examples. On the free call we look at your week and tell you where AI would save you time, and where it wouldn't be worth paying for. A person on your team can always step in, and when a customer is talking to an assistant, it says so.",

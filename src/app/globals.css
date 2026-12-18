@@ -3348,3 +3348,62 @@ button:focus-visible,
 .lw.is-svc-next .lw-sx-photo.is-bg-leaf[data-leaf="websites"] > img { filter: brightness(.84) saturate(.84); }
 .lw.is-svc-next .lw-sx-photo.is-bg-leaf[data-leaf="software"] > img { filter: brightness(.98) saturate(.86); }
 .lw.is-svc-next .lw-sx-photo.is-bg-leaf::after { background: rgba(20,40,30,.16); }
+
+
+/* TRY, 14 Dec 2026 (Services page, second round; PREVIEW ONLY at /services-next, every rule under .lw.is-svc-try).
+   Nyah on the live page: the fee band should be a proper FAQ and 'looks all spread out'; the form is 'so spread out,
+   elongated'; the top photo should 'pop up more'. 1 = the questions (the homepage questions' rules, copied by script). */
+.lw.is-svc-try #faq { overflow: clip; }
+.lw.is-svc-try #faq .lw-faq p { color: var(--ink); }
+.lw.is-svc-try #faq .lw-faq p + p { margin-top: 10px; }
+.lw.is-svc-try #faq .lw-faq .lw-faq-lead { font-weight: 500; }
+@media (min-width: 901px) {
+  .lw.is-svc-try #faq .lw-faq > :first-child { position: sticky; top: 96px; align-self: start; }
+}
+.lw.is-svc-try #faq .lw-faq summary { text-wrap: balance; padding: 16px 0; min-height: 76px; }
+.lw.is-svc-try #faq .lw-faq details { padding: 0; }
+.lw.is-svc-try #faq .lw-faq summary + p { margin-top: -8px; }
+.lw.is-svc-try #faq .lw-faq details[open] { padding-bottom: 16px; }
+.lw.is-svc-try #faq .lw-faq summary::after { content: "+"; content: "+" / ""; flex: none; width: 14px; text-align: center; }
+.lw.is-svc-try #faq .lw-faq details[open] summary::after { content: "–"; content: "–" / ""; }
+@media (min-width: 1600px) { .lw.is-svc-try #faq .lw-faq > :last-child { max-width: 920px; } }
+@media (hover: hover) {
+  .lw.is-svc-try #faq .lw-faq summary:hover,
+  .lw.is-svc-try #faq .lw-faq summary:hover::after { color: var(--teal-deep); }
+}
+.lw.is-svc-try #faq .lw-sn-founding { margin: 28px 0 0; max-width: 620px; }
+/* 2 = the form: one compact column beside its heading, not stretched across the panel. */
+@media (min-width: 901px) {
+  .lw.is-svc-try #call .lw-call { grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: 72px; max-width: 1080px; margin-inline: auto; }
+}
+/* 3 = the top: the leaf fills the right half of the panel edge to edge, brighter, and the price card floats on it
+   with the leaf showing all round (the homepage's top photo rule, d50). */
+.lw.is-svc-try .lw-sn-stage-pic { filter: brightness(1.2) saturate(1.2) contrast(1.04); }
+@media (min-width: 901px) {
+  .lw.is-svc-try #top { min-height: 720px; display: flex; align-items: center; }
+  .lw.is-svc-try .lw-sn-top { position: static; width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .lw.is-svc-try .lw-sn-top-words { position: relative; z-index: 3; padding-right: 24px; }
+  .lw.is-svc-try .lw-sn-stage { position: absolute; z-index: 2; top: 0; right: 0; bottom: 0; width: 50%; min-height: 0; border-radius: 0; padding: 150px 72px 64px; display: flex; align-items: center; justify-content: center; }
+  .lw.is-svc-try .lw-sn-stage .lw-sn-list { width: 100%; max-width: 440px; padding: 22px 24px 18px; }
+  .lw.is-svc-try .lw-sn-stage .lw-sn-list a { font-size: 16px; padding: 11px 0; }
+  .lw.is-svc-try .lw-sn-stage-note { top: 96px; left: 72px; color: #FFFCF7; text-shadow: 0 1px 12px rgba(10,40,20,.6); font-size: 28px; }
+}
+/* ?top=cream: the same top on warm paper, so the green leaf is the only dark thing on the screen. */
+.lw.is-svc-try[data-top="cream"] #top .lw-hero-bg { background: #FBF6EE; }
+.lw.is-svc-try[data-top="cream"] #top .lw-hero-h1, .lw.is-svc-try[data-top="cream"] #top .lw-p-lead { color: var(--ink); }
+.lw.is-svc-try[data-top="cream"] #top .lw-promise, .lw.is-svc-try[data-top="cream"] #top .lw-p-serving { color: var(--ink-muted); border-color: var(--rule); }
+@media (min-width: 901px) and (max-width: 1199px) {
+  .lw.is-svc-try .lw-sn-stage { padding: 140px 32px 48px; }
+  .lw.is-svc-try .lw-sn-stage-note { left: 32px; }
+}
+/* Services second round, after Impeccable's read (14 Dec; 26 / 26 / 26 as built): its no-decision fixes. */
+.lw.is-svc-try .lw-sn-stage.is-leaf .lw-sn-stage-pic { filter: brightness(1.16) saturate(1.06) contrast(1.04); }
+@media (min-width: 901px) {
+  .lw.is-svc-try .lw-sn-stage.is-leaf::before { content: ""; position: absolute; inset: 0 0 60% 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(12,40,28,.38), rgba(12,40,28,0)); }
+  .lw.is-svc-try .lw-sn-stage .lw-sn-list, .lw.is-svc-try .lw-sn-stage-note { z-index: 2; }
+  .lw.is-svc-try #call .lw-call { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 56px; max-width: none; margin-inline: 0; }
+  .lw.is-svc-try #call .lw-call > :last-child { max-width: 470px; }
+}
+@media (min-width: 1200px) { .lw.is-svc-try .lw-sn-stage .lw-sn-list { max-width: 490px; } }
+.lw.is-svc-try #faq .lw-sn-founding { border-top: 0; padding-top: 0; margin-top: 24px; }
+@media (max-width: 900px) { .lw.is-svc-try #faq .lw-faq { padding-top: 28px; } }

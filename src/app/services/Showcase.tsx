@@ -127,6 +127,16 @@ export function Showcase({ blocks }: { blocks: Block[] }) {
   }, [blocks])
   // Fetch the other leaf photos ahead, so a tap never shows an empty frame.
   useEffect(() => { Object.values(LEAF).forEach((src) => { const im = new Image(); im.src = src }) }, [])
+  // Phones and tablets (Nyah, 14 Dec: "I have to scroll up again to look at it"): the row above closes when another
+  // opens, so the page used to slide and leave the reader in the middle of the new one. Bring its name to the top.
+  const pick = (id: string) => {
+    setOpen(id)
+    if (!window.matchMedia('(max-width: 900px)').matches) return
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const el = document.getElementById(id)
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 84, behavior: 'auto' })
+    }))
+  }
   const now = blocks.find((b) => b.id === open) ?? blocks[0]
   return (
     <div className="lw-sx">
@@ -137,7 +147,7 @@ export function Showcase({ blocks }: { blocks: Block[] }) {
           return (
             <li key={b.id} id={b.id} className={on ? 'is-open' : undefined}>
               <h2 className="lw-sx-name">
-                <button type="button" aria-expanded={on} aria-controls={`${b.id}-more`} onClick={() => setOpen(b.id)}>
+                <button type="button" aria-expanded={on} aria-controls={`${b.id}-more`} onClick={() => pick(b.id)}>
                   <span className="lw-sx-nm"><span className="lw-display">{b.name}</span><span className="lw-sx-from">from {b.from}</span></span>
                   <span className="lw-sx-plus" aria-hidden="true" />
                 </button>
