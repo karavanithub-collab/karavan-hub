@@ -9,7 +9,8 @@ export const websitesAndBranding: Service = {
     title: 'Website Design for Small Businesses | Karavan IT Hub, Niagara',
     // Ends with SERVING_LINE (src/content/site.ts). Keep the two the same.
     description:
-      'Websites and branding for owner-run businesses. We design the site and write the words. Based in Niagara, Ontario. Serving businesses across Canada and the United States.',
+      // 18 Dec (keyword pass): opens with the phrase owners search and the price (research Part 2, section 3).
+      'Website design for Small Businesses, from $2,500, plus HST. We write the words and set up your Google profile. Based in Niagara, Ontario. Serving businesses across Canada and the United States.',
   },
   h1: 'A Brand and Website That Bring Calls',
   label: 'Website Design · E-Commerce · Branding · Local SEO',
@@ -80,6 +81,15 @@ export const websitesAndBranding: Service = {
     "If you mostly need people to trust you and call, choose Start. If you want bookings, quotes or sales on the site, choose Grow. If the site needs to run part of your business, it's Custom.",
   extras: [],
   faq: [
+    // 18 Dec (keyword pass): the two cost questions owners type. Prices are the tiers and the care plan above.
+    {
+      q: 'How much does a website cost for a Small Business?',
+      a: 'Start is from $2,500 and Grow is from $5,500, plus HST. A full online store or a bigger site gets a Custom quote. That price covers the design, the words and your Google profile set up. Your own price comes in writing before any work starts.',
+    },
+    {
+      q: 'What does a website cost each month?',
+      a: 'Nothing, unless you choose the care plan. Care is from $129 a month, plus HST, and covers hosting, fixes, backups and one small update. Your domain name is billed at cost and registered in your name.',
+    },
     {
       q: 'Do I have to write the words myself?',
       a: 'No. We write them after the free call, in your voice, and you approve every line before launch.',

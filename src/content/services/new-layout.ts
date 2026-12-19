@@ -14,6 +14,16 @@ export type NewLayout = {
 }
 
 export const newLayout: Record<string, NewLayout> = {
+  // Website Design: made real 18 Dec 2026 (Nyah: "Yes, replace it"). The six steps of its example are Arthur's drafts, live "for now".
+  'websites-and-branding': {
+    flow: 'websites',
+    leaf: '/images/services/leaf-websites.jpg',
+    head: {
+      h2: 'One Visitor, From the Search to Your Phone.',
+      lead: 'Follow one visitor through a landscaping business’s new website. Pick a step to see what used to happen, and what happens now.',
+    },
+    label: 'Website Design for Small Businesses',
+  },
   automation: {
     flow: 'automation',
     leaf: '/images/services/leaf-automation.jpg',
